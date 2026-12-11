@@ -29,9 +29,12 @@ jobs:
               assert (root/i['fallback']).is_file(), i['id']
           header=re.search(r'<header\b[\s\S]*?</header>',html)[0]
           assert 'shade-mobile-nav' not in header and 'shade-menu-toggle' not in header
-          for target in ['about','future','sponsor-equipment','impact','contact']:
+          for target in ['about','corporate-sponsorship','sponsor-equipment','impact','contact']:
               assert f'href="#{target}"' in header
               assert html.count(f'id="{target}"')==1
+          assert html.count('id="future"')==1 and 'href="#future"' in html
+          hero=re.search(r'<section\b[^>]*id="home"[\s\S]*?</section>',html)[0]
+          assert 'href="#corporate-sponsorship"' in hero and 'href="#sponsor-equipment"' in hero and "openModal('request')" in hero
           for body in re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',html):
               if body.strip():
                   pathlib.Path('/tmp/shade-inline.js').write_text(body)

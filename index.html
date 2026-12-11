@@ -430,7 +430,19 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 #shade-faq details>p{font-size:.82rem;color:#596653;line-height:1.6;padding:0 14px 13px;margin:0}
 #shade-faq .shade-faq-contact{display:inline-flex;align-items:center;gap:8px;color:#53643a;font-size:.83rem;font-weight:750;margin-top:13px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:639px){#shade-faq .shade-faq-list{grid-template-columns:1fr}}
-</style></head>
+</style><style id="shade-csr-header-hero-styles">
+header .shade-nav .shade-csr-nav{font-weight:800;color:#3e4d30}
+header .shade-csr-header-cta{background:#3e4d30;color:#fff}
+#home .shade-csr-hero-message{color:#53643a;font-weight:600;font-size:.9rem;line-height:1.5;margin-top:12px}
+#home .shade-csr-hero-actions{gap:8px 10px;padding-top:0;margin-top:10px;align-items:stretch}
+#home .shade-csr-hero-actions>a{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:44px;padding:10px 14px;font-weight:750;font-size:.86rem;border-radius:10px;border:1px solid #71834b;line-height:1.4}
+#home .shade-csr-hero-primary{background:#3e4d30;color:#fff}
+#home .shade-csr-hero-secondary{background:#fff;color:#3e4d30}
+#home .shade-csr-hero-secondary i{color:#71834b;font-size:1rem}
+#home .shade-csr-hero-actions>button{min-height:40px;padding:8px 12px;font-size:.8rem;line-height:1.4;border-radius:10px}
+@media(max-width:639px){#home .shade-csr-hero-actions>a{flex:1 1 135px;padding:9px 8px;font-size:.8rem}#home .shade-csr-hero-actions>button{flex:1 1 100%}}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
 <div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
@@ -469,13 +481,13 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <!-- Desktop Navigation Links -->
 <nav aria-label="Main navigation" class="shade-nav">
 <a class="hover:text-shadeNavy transition" href="#about" x-text="t('nav_about')">About SHADE</a>
-<a class="hover:text-shadeNavy transition" href="#future" x-text="t('nav_future')">Future Vision</a>
+<a class="hover:text-shadeNavy transition shade-csr-nav" href="#corporate-sponsorship" data-central-en="CSR Partnership" data-central-ml="CSR പങ്കാളിത്തം">CSR Partnership</a>
 <a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
 <!-- Action CTAs -->
 <div class="shade-header-actions flex items-center gap-3">
-<a class="bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#sponsor-equipment">
-<i class="fa-solid fa-heart text-rose-400"></i>
-<span x-text="t('cta_donate')">Support &amp; Donate</span>
+<a class="shade-csr-header-cta bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#corporate-sponsorship">
+<i class="fa-solid fa-handshake" aria-hidden="true"></i>
+<span data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</span>
 </a>
 </div>
 </div>
@@ -512,8 +524,10 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 </div>
 </div>
 <!-- CTA Buttons -->
-<div class="flex flex-wrap gap-4 pt-4">
-<a class="bg-shadeNavy hover:bg-slate-900 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-shadeNavy/20 transition flex items-center gap-3 text-base" href="#sponsor-equipment">
+<p class="shade-csr-hero-message" data-central-en="Together with corporate and institutional partners, we aim to build accessible and sustainable healthcare for our community." data-central-ml="കോർപ്പറേറ്റ്, സ്ഥാപന പങ്കാളികളോടൊപ്പം നമ്മുടെ സമൂഹത്തിന് ലഭ്യവും സുസ്ഥിരവുമായ ആരോഗ്യപരിചരണം ഒരുക്കുകയാണ് ലക്ഷ്യം.">Together with corporate and institutional partners, we aim to build accessible and sustainable healthcare for our community.</p>
+<div class="flex flex-wrap gap-4 pt-4 shade-csr-hero-actions">
+<a class="shade-csr-hero-primary" href="#corporate-sponsorship"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</span></a>
+<a class="shade-csr-hero-secondary bg-white text-shadeNavy font-bold rounded-xl transition flex items-center gap-3" href="#sponsor-equipment">
 <i class="fa-solid fa-hand-holding-heart text-shadeLime text-xl"></i>
 <span x-text="t('btn_support')">Support &amp; Donate Now</span>
 </a>
