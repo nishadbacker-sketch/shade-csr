@@ -245,6 +245,10 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 
 @supports (grid-template-rows:subgrid){#shade-journey .journey-track{grid-template-rows:41px auto auto auto;row-gap:0}#shade-journey .journey-track li{grid-row:span 4;grid-template-rows:subgrid}#shade-journey h3{min-height:0}}
 </style>
+<style id="shade-healthcare-media-styles">
+#services .shade-healthcare-media{height:163px;min-height:163px;background:#fff;overflow:hidden;box-sizing:border-box;padding:8px}
+#services .shade-healthcare-media img{display:block;width:100%;height:145px;max-width:250px;object-fit:contain;object-position:center}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -471,7 +475,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <!-- Service 1: Dialysis Center -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card" id="dialysis">
 <div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center">
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
 <img alt="Shade Pookoya Thangal Dialysis Center logo" class="w-full max-w-[250px] max-h-[145px] object-contain" decoding="async" height="1024" loading="lazy" src="assets/dialysis-logo.webp" width="1536"/>
 </div>
 <span class="text-xs font-bold text-shadeCyan uppercase tracking-wider block mb-1">Healthcare initiative of SHADE Charity Cell</span>
@@ -488,10 +492,10 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <!-- Service 2: 24/7 Ambulance -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
 <div>
-<div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-<i class="fa-solid fa-truck-medical"></i>
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
+<img src="assets/shade-ambulance.webp" alt="SHADE free ambulance photograph from the organisation brochure" class="w-full max-w-[250px] max-h-[145px] object-contain" width="200" height="144" loading="lazy" decoding="async"/>
 </div>
-<span class="text-xs font-bold text-shadeEmerald uppercase tracking-wider block mb-1">Since 2015 (8th+ Year)</span>
+<span class="text-xs font-bold text-shadeEmerald uppercase tracking-wider block mb-1">Since 2015</span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv2_title')">24/7 Free Ambulance Service</h3>
 <p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv2_desc')">Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.</p>
 </div>
@@ -505,8 +509,8 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <!-- Service 3: Alto Dedicated Transport -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
 <div>
-<div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-<i class="fa-solid fa-car-side"></i>
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
+<img src="assets/shade-alto.webp" alt="SHADE Alto patient transport photograph from the organisation brochure" class="w-full max-w-[250px] max-h-[145px] object-contain" width="200" height="133" loading="lazy" decoding="async"/>
 </div>
 <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Free Pickup &amp; Drop">Free Pickup &amp; Drop</span></span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv3_title')">Alto Dialysis Patient Transport</h3>
