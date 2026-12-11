@@ -216,6 +216,15 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #eqcompleted>div{background:#f8faf5;border-color:#dfe6d5;border-radius:10px;padding:14px;font-size:13px;line-height:1.6}
 @media(max-width:899px){.shade-impact-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:479px){.shade-impact-steps article{padding:12px;gap:8px}.shade-impact-empty{align-items:flex-start;padding:12px}.shade-impact-header h3{font-size:20px}}
+</style><style id="shade-merged-diagnostics">
+#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(42px,auto) minmax(32px,auto) minmax(58px,auto) minmax(30px,auto) auto 20px auto auto auto minmax(44px,1fr)}
+#eqcards .eq-purpose{font-size:12px;color:#5d6658;line-height:1.45;min-height:48px;margin:0}
+.shade-expansion{background:#f8faf5;border-color:#dfe6d5}
+.shade-expansion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shade-expansion-grid article{border-color:#dfe6d5;min-width:0}
+#diagnostics{scroll-margin-top:12px}
+@media(max-width:639px){.shade-expansion-grid{grid-template-columns:1fr}}
+@media(max-width:479px){#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{grid-template-rows:repeat(10,auto) minmax(44px,1fr)}#eqcards .eq-purpose{min-height:0}}
 </style></head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -544,161 +553,19 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 </div>
 </section>
-<!-- DIAGNOSTIC & LABORATORY SYSTEMS SHOWCASE -->
-<section class="py-20 bg-white shade-section" id="diagnostics">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-12">
-<span class="text-xs font-bold text-shadeNavy uppercase tracking-widest block mb-2" x-text="t('diag_sub')">Planned healthcare development</span>
-<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('diag_title')">Proposed Diagnostic &amp; Laboratory Wing</h2>
-<p class="text-slate-600 mt-3 text-base" x-text="t('diag_desc')">The brochure outlines a planned diagnostic and imaging facility, including laboratory, X-ray, ultrasound, CT, MRI and cardiac testing equipment. These are presented as proposed facilities, not as a confirmation that every service is currently operational.</p>
-<div class="w-20 h-1.5 bg-gradient-to-r from-shadeLime to-shadeEmerald mx-auto mt-4 rounded-full"></div>
-<div class="mt-6 inline-flex items-start gap-2 text-left bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-xs leading-relaxed">
-<i class="fa-solid fa-circle-info mt-0.5"></i>
-<span><strong><span data-shade-i18n="Project proposal:">Project proposal:</span></strong> Equipment shown in the brochure represents the planned diagnostic wing. Please confirm availability and commissioning status before publishing this as an active patient service.</span>
+<!-- TRANSPARENT DONATION & SPONSORSHIP PORTAL -->
+<section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><span id="diagnostics" class="block" aria-hidden="true"></span><p class="mt-4 text-xs font-semibold uppercase tracking-widest text-shadeLime" data-central-en="Planned healthcare development" data-central-ml="ആസൂത്രിത ആരോഗ്യ വികസനം">Planned healthcare development</p><h2 class="text-3xl md:text-4xl font-bold mt-2" data-central-en="Proposed Diagnostic &amp; Laboratory Wing" data-central-ml="നിർദ്ദിഷ്ട രോഗനിർണ്ണയ ലബോറട്ടറി വിഭാഗം">Proposed Diagnostic &amp; Laboratory Wing</h2><p class="text-xl md:text-2xl font-semibold text-shadeLime mt-3"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></p><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-3 text-sm text-slate-200" data-central-en="The proposed facility includes laboratory, imaging and cardiac diagnostic systems. These are planned facilities, not currently confirmed operational services." data-central-ml="ലബോറട്ടറി, ഇമേജിംഗ്, ഹൃദയ പരിശോധനാ സംവിധാനങ്ങൾ ഉൾപ്പെടുന്ന നിർദ്ദിഷ്ട പദ്ധതിയാണിത്. നിലവിൽ പ്രവർത്തിക്കുന്ന സേവനങ്ങളായി ഇവ സ്ഥിരീകരിച്ചിട്ടില്ല.">The proposed facility includes laboratory, imaging and cardiac diagnostic systems. These are planned facilities, not currently confirmed operational services.</p><p class="mt-5 text-sm text-shadeLime"><span data-central-en="Equipment sponsorship · Estimated costs" data-central-ml="ഉപകരണ സ്പോൺസർഷിപ്പ് · കണക്കാക്കിയ ചെലവ്">Equipment sponsorship · Estimated costs</span></p></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6" id="eqsummary"></div><p class="text-sm text-slate-600 mb-5"><span data-central-en="Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval." data-central-ml="11 ഉപകരണങ്ങൾക്കായി ജി.എസ്.ടി ഉൾപ്പെടെ ₹84,89,000 സമാഹരിക്കാൻ ലക്ഷ്യമിടുന്നു. പുതുക്കിയ ക്വട്ടേഷനുകൾക്കും ട്രസ്റ്റിന്റെ അംഗീകാരത്തിനും വിധേയമാണ്.">Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval.</span></p><div class="flex flex-wrap gap-2 items-center mb-6" id="eqfilters"></div><div class="grid gap-4" id="eqcards"></div><section class="shade-expansion mt-8 rounded-2xl border p-5 md:p-6" aria-labelledby="future-expansion-title"><h3 id="future-expansion-title" class="text-xl font-bold text-shadeNavy" data-central-en="Future Expansion" data-central-ml="ഭാവി വികസനം">Future Expansion</h3><p class="text-sm text-slate-600 mt-2" data-central-en="Additional proposed systems — not included in the current ₹84,89,000 equipment collection. Separate quotations and approvals are required." data-central-ml="അധിക നിർദ്ദിഷ്ട സംവിധാനങ്ങൾ — നിലവിലെ ₹84,89,000 ഉപകരണ സമാഹരണത്തിൽ ഉൾപ്പെടുന്നില്ല. പ്രത്യേക ക്വട്ടേഷനും അംഗീകാരവും ആവശ്യമാണ്.">Additional proposed systems — not included in the current ₹84,89,000 equipment collection. Separate quotations and approvals are required.</p><div class="shade-expansion-grid mt-4"><article class="rounded-xl border bg-white p-4 flex items-center gap-3"><i class="fa-solid fa-circle-radiation text-shadeNavy text-xl" aria-hidden="true"></i><div><h4 class="font-bold" data-central-en="CT Scan" data-central-ml="സി.ടി. സ്കാൻ">CT Scan</h4><p class="text-xs text-slate-500" data-central-en="Proposed · quotation pending" data-central-ml="നിർദ്ദിഷ്ടം · ക്വട്ടേഷൻ ലഭിക്കാനുണ്ട്">Proposed · quotation pending</p></div></article><article class="rounded-xl border bg-white p-4 flex items-center gap-3"><i class="fa-solid fa-magnet text-shadeNavy text-xl" aria-hidden="true"></i><div><h4 class="font-bold" data-central-en="MRI Scan" data-central-ml="എം.ആർ.ഐ. സ്കാൻ">MRI Scan</h4><p class="text-xs text-slate-500" data-central-en="Proposed · quotation pending" data-central-ml="നിർദ്ദിഷ്ടം · ക്വട്ടേഷൻ ലഭിക്കാനുണ്ട്">Proposed · quotation pending</p></div></article><article class="rounded-xl border bg-white p-4 flex items-center gap-3"><i class="fa-solid fa-flask-vial text-shadeNavy text-xl" aria-hidden="true"></i><div><h4 class="font-bold" data-central-en="Urine Analyzer" data-central-ml="മൂത്ര പരിശോധനാ ഉപകരണം">Urine Analyzer</h4><p class="text-xs text-slate-500" data-central-en="Proposed · quotation pending" data-central-ml="നിർദ്ദിഷ്ടം · ക്വട്ടേഷൻ ലഭിക്കാനുണ്ട്">Proposed · quotation pending</p></div></article></div></section><section id="impact" class="shade-impact-panel" aria-labelledby="shade-impact-title">
+<div class="shade-impact-header"><span class="shade-impact-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span><div><p class="shade-impact-kicker" data-central-en="TRANSPARENCY & ACCOUNTABILITY" data-central-ml="സുതാര്യതയും ഉത്തരവാദിത്തവും">TRANSPARENCY &amp; ACCOUNTABILITY</p><h3 id="shade-impact-title" class="text-2xl font-bold"><span data-shade-i18n="Your donations in action">Your donations in action</span></h3></div></div>
+<p class="shade-impact-intro"><span data-central-en="Follow verified funding, procurement, invoice confirmation and installation updates as they become available." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം, വാങ്ങൽ, ഇൻവോയ്സ്, സ്ഥാപിക്കൽ എന്നിവയുടെ വിവരങ്ങൾ ലഭ്യമാകുമ്പോൾ ഇവിടെ കാണാം.">Follow verified funding, procurement, invoice confirmation and installation updates as they become available.</span></p>
+<div class="shade-impact-steps" aria-label="Planned reporting milestones">
+<article><span aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span><div><h4 data-central-en="Funding completed" data-central-ml="സമാഹരണം പൂർത്തിയായി">Funding completed</h4><p data-central-en="Verified collection meets target" data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം ലക്ഷ്യത്തിലെത്തുന്നു">Verified collection meets target</p></div></article>
+<article><span aria-hidden="true"><i class="fa-solid fa-box"></i></span><div><h4 data-central-en="Procurement" data-central-ml="ഉപകരണങ്ങൾ വാങ്ങൽ">Procurement</h4><p data-central-en="Purchase progress and updates" data-central-ml="വാങ്ങലിന്റെ പുരോഗതിയും വിവരങ്ങളും">Purchase progress and updates</p></div></article>
+<article><span aria-hidden="true"><i class="fa-solid fa-file-invoice"></i></span><div><h4 data-central-en="Invoice confirmation" data-central-ml="ഇൻവോയ്സ് സ്ഥിരീകരണം">Invoice confirmation</h4><p data-central-en="Verified purchase documentation" data-central-ml="സ്ഥിരീകരിച്ച വാങ്ങൽ രേഖകൾ">Verified purchase documentation</p></div></article>
+<article><span aria-hidden="true"><i class="fa-solid fa-camera"></i></span><div><h4 data-central-en="Installation" data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിക്കൽ">Installation</h4><p data-central-en="Actual installation photographs" data-central-ml="സ്ഥാപിച്ചതിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ">Actual installation photographs</p></div></article>
 </div>
-</div>
-<!-- Filter Tabs -->
-<div class="flex justify-center mb-10 overflow-x-auto no-scrollbar py-2">
-<div class="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1">
-<button :class="diagTab === 'all' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'all'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
-<span x-text="t('tab_all')">All Systems</span>
-</button>
-<button :class="diagTab === 'lab' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'lab'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
-<i class="fa-solid fa-microscope mr-1.5"></i> <span x-text="t('tab_lab')">Laboratory Systems</span>
-</button>
-<button :class="diagTab === 'imaging' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'imaging'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
-<i class="fa-solid fa-x-ray mr-1.5"></i> <span x-text="t('tab_imaging')">Imaging &amp; Scans</span>
-</button>
-<button :class="diagTab === 'cardiac' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'cardiac'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
-<i class="fa-solid fa-heart-pulse mr-1.5"></i> <span x-text="t('tab_cardiac')">Cardiac Tests</span>
-</button>
-</div>
-</div>
-<!-- Equipment Cards Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 shade-card-grid">
-<!-- Item 1: Blood Analyzer -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-vial"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-sky-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq1_name')">Blood Analyzer</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq1_desc')">Analyzes RBC, WBC count, Hemoglobin, and Platelet levels to identify early signs of blood disorders.</p>
-</div>
-<!-- Item 2: Digital Biochemistry Analyzer -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-<svg aria-hidden="true" fill="none" height="25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="25">
-<path d="M9 3h6M10 3v6l-5.2 8.7A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 1.9-3.3L14 9V3"></path>
-<path d="M7.5 15h9M9 12h6"></path>
-</svg>
-</div>
-<div>
-<span class="text-[10px] font-bold text-emerald-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq2_name')">Digital Biochemistry Analyzer</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq2_desc')">High precision testing for Glucose, Uric Acid, Cholesterol, LFT (Liver Function), and KFT (Kidney Function).</p>
-</div>
-<!-- Item 3: Electrolyte Analyzer -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-atom"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-purple-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq3_name')">Electrolyte Analyzer</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq3_desc')">Measures Sodium, Potassium, Chloride, Calcium, and Bicarbonate levels to detect dehydration and kidney diseases.</p>
-</div>
-<!-- Item 4: Urine Analyzer -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-vials"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-amber-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq4_name')">Urine Analyzer</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq4_desc')">Screens for Diabetes, Kidney conditions, UTI infections, Glucose, Protein, and pH levels.</p>
-</div>
-<!-- Item 5: Digital X-Ray Unit -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-bone"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-indigo-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq5_name')">Digital X-Ray Unit</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq5_desc')">Rapid detection of bone fractures, dislocations, Pneumonia, and TB chest infections.</p>
-</div>
-<!-- Item 6: Ultrasound Scanning (USG) -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-wave-square"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-teal-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq6_name')">Ultrasound Scanning (USG)</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq6_desc')">Radiation-free imaging for liver, kidney, gallbladder stones, fetal health, and thyroid evaluation.</p>
-</div>
-<!-- Item 7: CT Scan (Computed Tomography) -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-dharmachakra"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-rose-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq7_name')">CT Scan (Computed Tomography)</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq7_desc')">Provides cross-sectional 3D images of brain, trauma injuries, tumors, and internal bleeding.</p>
-</div>
-<!-- Item 8: MRI Scan -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-magnet"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-blue-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq8_name')">MRI Scan (3D Imaging)</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq8_desc')">High-field magnetic scanning for brain, spine, nervous system, joint, and muscle diagnostics.</p>
-</div>
-<!-- Item 9: Cardiac Wing (ECG, Echo, TMT) -->
-<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'cardiac'">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold">
-<i class="fa-solid fa-heart-pulse"></i>
-</div>
-<div>
-<span class="text-[10px] font-bold text-red-700 uppercase" x-text="t('cat_cardiac')">Cardiac Diagnostics</span>
-<h4 class="text-lg font-bold text-slate-900" x-text="t('eq9_name')">Cardiac Suite (ECG, Echo, TMT)</h4>
-</div>
-</div>
-<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq9_desc')">ECG, Echocardiogram, and Treadmill Test (TMT) for detecting early heart conditions and blood flow issues.</p>
-</div>
-</div>
-</div>
-</section>
+<div class="shade-impact-results"><div class="shade-impact-results-heading"><h4 data-central-en="Equipment updates" data-central-ml="ഉപകരണ വിവരങ്ങൾ">Equipment updates</h4></div><div id="eqcompleted" aria-live="polite"></div><div class="shade-impact-empty"><i class="fa-solid fa-box-open" aria-hidden="true"></i><div><strong id="impact-empty-title">Verified equipment updates are currently unavailable</strong><p data-central-en="Only confirmed funding and documented equipment updates will be published here." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണവും രേഖപ്പെടുത്തിയ ഉപകരണ വിവരങ്ങളും മാത്രമേ ഇവിടെ പ്രസിദ്ധീകരിക്കൂ.">Only confirmed funding and documented equipment updates will be published here.</p></div></div></div>
+</section><p class="text-xs text-slate-500 mt-6"><span data-shade-i18n="Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.">Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.</span></p></div></section>
+
 <!-- FUTURE VISION: SUSTAINABLE BUILDING COMPLEX -->
 <section class="py-20 bg-gradient-to-br from-slate-900 via-shadeNavy to-slate-950 text-white relative overflow-hidden shade-section" id="future">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -751,18 +618,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 </div>
 </section>
-<!-- TRANSPARENT DONATION & SPONSORSHIP PORTAL -->
-<section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><h2 class="text-4xl md:text-5xl font-bold mt-4"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></h2><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-5 text-sm text-shadeLime"><span data-central-en="Equipment sponsorship · Estimated costs" data-central-ml="ഉപകരണ സ്പോൺസർഷിപ്പ് · കണക്കാക്കിയ ചെലവ്">Equipment sponsorship · Estimated costs</span></p></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6" id="eqsummary"></div><p class="text-sm text-slate-600 mb-5"><span data-central-en="Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval." data-central-ml="11 ഉപകരണങ്ങൾക്കായി ജി.എസ്.ടി ഉൾപ്പെടെ ₹84,89,000 സമാഹരിക്കാൻ ലക്ഷ്യമിടുന്നു. പുതുക്കിയ ക്വട്ടേഷനുകൾക്കും ട്രസ്റ്റിന്റെ അംഗീകാരത്തിനും വിധേയമാണ്.">Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval.</span></p><div class="flex flex-wrap gap-2 items-center mb-6" id="eqfilters"></div><div class="grid gap-4" id="eqcards"></div><section id="impact" class="shade-impact-panel" aria-labelledby="shade-impact-title">
-<div class="shade-impact-header"><span class="shade-impact-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span><div><p class="shade-impact-kicker" data-central-en="TRANSPARENCY & ACCOUNTABILITY" data-central-ml="സുതാര്യതയും ഉത്തരവാദിത്തവും">TRANSPARENCY &amp; ACCOUNTABILITY</p><h3 id="shade-impact-title" class="text-2xl font-bold"><span data-shade-i18n="Your donations in action">Your donations in action</span></h3></div></div>
-<p class="shade-impact-intro"><span data-central-en="Follow verified funding, procurement, invoice confirmation and installation updates as they become available." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം, വാങ്ങൽ, ഇൻവോയ്സ്, സ്ഥാപിക്കൽ എന്നിവയുടെ വിവരങ്ങൾ ലഭ്യമാകുമ്പോൾ ഇവിടെ കാണാം.">Follow verified funding, procurement, invoice confirmation and installation updates as they become available.</span></p>
-<div class="shade-impact-steps" aria-label="Planned reporting milestones">
-<article><span aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span><div><h4 data-central-en="Funding completed" data-central-ml="സമാഹരണം പൂർത്തിയായി">Funding completed</h4><p data-central-en="Verified collection meets target" data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം ലക്ഷ്യത്തിലെത്തുന്നു">Verified collection meets target</p></div></article>
-<article><span aria-hidden="true"><i class="fa-solid fa-box"></i></span><div><h4 data-central-en="Procurement" data-central-ml="ഉപകരണങ്ങൾ വാങ്ങൽ">Procurement</h4><p data-central-en="Purchase progress and updates" data-central-ml="വാങ്ങലിന്റെ പുരോഗതിയും വിവരങ്ങളും">Purchase progress and updates</p></div></article>
-<article><span aria-hidden="true"><i class="fa-solid fa-file-invoice"></i></span><div><h4 data-central-en="Invoice confirmation" data-central-ml="ഇൻവോയ്സ് സ്ഥിരീകരണം">Invoice confirmation</h4><p data-central-en="Verified purchase documentation" data-central-ml="സ്ഥിരീകരിച്ച വാങ്ങൽ രേഖകൾ">Verified purchase documentation</p></div></article>
-<article><span aria-hidden="true"><i class="fa-solid fa-camera"></i></span><div><h4 data-central-en="Installation" data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിക്കൽ">Installation</h4><p data-central-en="Actual installation photographs" data-central-ml="സ്ഥാപിച്ചതിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ">Actual installation photographs</p></div></article>
-</div>
-<div class="shade-impact-results"><div class="shade-impact-results-heading"><h4 data-central-en="Equipment updates" data-central-ml="ഉപകരണ വിവരങ്ങൾ">Equipment updates</h4></div><div id="eqcompleted" aria-live="polite"></div><div class="shade-impact-empty"><i class="fa-solid fa-box-open" aria-hidden="true"></i><div><strong id="impact-empty-title">Verified equipment updates are currently unavailable</strong><p data-central-en="Only confirmed funding and documented equipment updates will be published here." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണവും രേഖപ്പെടുത്തിയ ഉപകരണ വിവരങ്ങളും മാത്രമേ ഇവിടെ പ്രസിദ്ധീകരിക്കൂ.">Only confirmed funding and documented equipment updates will be published here.</p></div></div></div>
-</section><p class="text-xs text-slate-500 mt-6"><span data-shade-i18n="Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.">Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.</span></p></div></section>
+
 <dialog id="donation-contact" class="rounded-2xl p-6 w-full max-w-md" aria-labelledby="donation-contact-title"><h3 id="donation-contact-title" class="text-xl font-bold" data-central-en="Contact SHADE to contribute" data-central-ml="സംഭാവന നൽകാൻ ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക">Contact SHADE to contribute</h3><p id="donation-contact-fund" class="mt-3 font-semibold"></p><p id="donation-contact-amount" class="text-2xl font-bold mt-2"></p><p class="mt-4 text-sm" data-central-en="Online donation processing is not yet available. Contact SHADE for approved donation instructions." data-central-ml="ഓൺലൈൻ സംഭാവന സംവിധാനം ഇപ്പോൾ ലഭ്യമല്ല. അംഗീകൃത സംഭാവനാ വിവരങ്ങൾക്ക് ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക.">Online donation processing is not yet available. Contact SHADE for approved donation instructions.</p><a class="block mt-4 p-3 rounded-xl text-center bg-shadeNavy text-white font-bold" href="tel:+919846217070">+91 984 621 70 70</a><a class="block mt-2 p-3 rounded-xl text-center border" href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a><button class="mt-4 w-full p-3 border rounded-xl" type="button" onclick="document.getElementById('donation-contact').close()" data-central-en="Close" data-central-ml="അടയ്ക്കുക">Close</button></dialog>
 <!-- FOOTER & CONTACT -->
 <footer class="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-800" id="contact">
