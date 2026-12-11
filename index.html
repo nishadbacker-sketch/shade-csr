@@ -248,6 +248,9 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <style id="shade-healthcare-media-styles">
 #services .shade-healthcare-media{height:163px;min-height:163px;background:#fff;overflow:hidden;box-sizing:border-box;padding:8px}
 #services .shade-healthcare-media img{display:block;width:100%;height:145px;max-width:250px;object-fit:contain;object-position:center}
+#services .shade-vehicle-media{flex-direction:column;gap:1px;justify-content:center}
+#services .shade-vehicle-media img.shade-vehicle-illustration{height:132px;max-width:100%;width:100%;object-fit:contain;min-height:0}
+#services .shade-vehicle-caption{font-size:10px;line-height:12px;color:#596653;display:block;text-align:center;flex-shrink:0}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
@@ -492,8 +495,8 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <!-- Service 2: 24/7 Ambulance -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
 <div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
-<img src="assets/shade-ambulance.webp" alt="SHADE free ambulance photograph from the organisation brochure" class="w-full max-w-[250px] max-h-[145px] object-contain" width="200" height="144" loading="lazy" decoding="async"/>
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media shade-vehicle-media">
+<img src="assets/shade-ambulance-illustration.webp" alt="Illustrative recreation of SHADE ambulance based on the brochure" class="w-full object-contain shade-vehicle-illustration" width="400" height="286" loading="lazy" decoding="async"/><span class="shade-vehicle-caption" data-central-en="Illustrative visual" data-central-ml="പ്രതീകാത്മക ചിത്രം">Illustrative visual</span>
 </div>
 <span class="text-xs font-bold text-shadeEmerald uppercase tracking-wider block mb-1">Since 2015</span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv2_title')">24/7 Free Ambulance Service</h3>
@@ -509,8 +512,8 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <!-- Service 3: Alto Dedicated Transport -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
 <div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
-<img src="assets/shade-alto.webp" alt="SHADE Alto patient transport photograph from the organisation brochure" class="w-full max-w-[250px] max-h-[145px] object-contain" width="200" height="133" loading="lazy" decoding="async"/>
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media shade-vehicle-media">
+<img src="assets/shade-alto-illustration.webp" alt="Illustrative recreation of SHADE Alto patient transport based on the brochure" class="w-full object-contain shade-vehicle-illustration" width="400" height="295" loading="lazy" decoding="async"/><span class="shade-vehicle-caption" data-central-en="Illustrative visual" data-central-ml="പ്രതീകാത്മക ചിത്രം">Illustrative visual</span>
 </div>
 <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Free Pickup &amp; Drop">Free Pickup &amp; Drop</span></span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv3_title')">Alto Dialysis Patient Transport</h3>
