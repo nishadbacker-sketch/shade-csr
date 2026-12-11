@@ -645,7 +645,7 @@ header .shade-header-row>a span.hidden{display:none!important}
 <!-- TRANSPARENT DONATION & SPONSORSHIP PORTAL -->
 <section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><h2 class="text-4xl md:text-5xl font-bold mt-4"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></h2><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-5 text-sm text-shadeLime"><span data-shade-i18n="REVIEW PROTOTYPE · Historical quotations · No real payments">REVIEW PROTOTYPE · Historical quotations · No real payments</span></p></div><section id="shade-central-summary" aria-labelledby="shade-central-title" class="mt-6 rounded-2xl border p-6 bg-white">
 <h3 id="shade-central-title" class="text-xl font-bold" data-central-en="Central verified collection" data-central-ml="കേന്ദ്ര സ്ഥിരീകരിച്ച സമാഹരണം">Central verified collection</h3>
-<p id="shade-central-status" class="text-sm mt-2 text-slate-600" role="status">Checking central ledger availability…</p>
+<p id="shade-central-status" class="text-sm mt-2 text-slate-600" role="status">Central verified balances are not available until the ledger is configured.</p>
 <div id="shade-central-funds" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4" hidden></div>
 <p class="text-xs text-slate-600 mt-3" data-central-en="Central figures are separate from the demonstration below. No payment is collected on this page." data-central-ml="കേന്ദ്ര കണക്കുകളും താഴെയുള്ള ഡെമോ കണക്കുകളും വെവ്വേറെയാണ്. ഈ പേജിൽ യഥാർത്ഥ പണം സ്വീകരിക്കുന്നില്ല.">Central figures are separate from the demonstration below. No payment is collected on this page.</p>
 <button id="shade-central-refresh" type="button" class="mt-3 text-sm underline text-shadeNavy" data-central-en="Refresh central figures" data-central-ml="കേന്ദ്ര കണക്കുകൾ പുതുക്കുക">Refresh central figures</button>
@@ -862,12 +862,23 @@ function render(){
   if(target!==null&&target>0){const bar=document.createElement('progress');bar.max=target;bar.value=Math.min(v,target);bar.style.cssText='width:100%;accent-color:#71834B';bar.setAttribute('aria-label',name);card.append(bar);}
   const pendingText=document.createElement('p');pendingText.className='text-xs text-slate-600';pendingText.textContent=label('Awaiting verification: ','സ്ഥിരീകരണം ബാക്കി: ')+money(p);card.append(pendingText);grid.append(card);
  }
+ const equipmentDetails=document.createElement('div');equipmentDetails.className='col-span-full rounded-xl border p-4';
+ const eqTitle=document.createElement('h4');eqTitle.className='font-bold mb-3';eqTitle.textContent=label('Verified progress by equipment','ഉപകരണങ്ങൾ തിരിച്ചുള്ള സ്ഥിരീകരിച്ച പുരോഗതി');equipmentDetails.append(eqTitle);
+ for(const f of equipment){
+  const item=typeof eqItems!=='undefined'?eqItems.find(i=>i.id===f.id):null;
+  const name=item?(typeof tr==='function'?tr(item.name):item.name):f.id;
+  const line=document.createElement('div');line.className='mb-4';
+  const caption=document.createElement('p');caption.className='text-sm font-semibold';caption.textContent=name;line.append(caption);
+  const amounts=document.createElement('p');amounts.className='text-xs text-slate-600';amounts.textContent=money(f.verified)+' / '+money(f.proposed_target)+' · '+label('Reserved: ','റിസർവ് ചെയ്തത്: ')+money(f.pending);line.append(amounts);
+  const bar=document.createElement('progress');bar.max=f.proposed_target;bar.value=Math.min(f.verified,f.proposed_target);bar.style.cssText='width:100%;accent-color:#71834B';bar.setAttribute('aria-label',name);line.append(bar);equipmentDetails.append(line);
+ }
+ grid.append(equipmentDetails);
  grid.hidden=false;
 }
 async function load(){
  if(busy)return;busy=true;refresh.disabled=true;render();
  try{
-  const res=await fetch('donations.php?summary=1',{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);let res;try{res=await fetch('donations.php?summary=1',{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal});}finally{clearTimeout(timeout);}
   if(!res.ok)throw Error('Unavailable');const data=await res.json();
   if(data.mode!=='central-ledger'||!Array.isArray(data.funds)||data.funds.length!==ids.length||!ids.every(id=>data.funds.filter(f=>f.id===id).length===1)||!data.funds.every(f=>integer(f.verified)&&integer(f.pending)&&(f.id==='BUILD'&&f.proposed_target===null||integer(f.proposed_target)&&f.proposed_target>0)))throw Error('Invalid response');
   state={funds:data.funds,updated:new Date()};
