@@ -138,10 +138,6 @@
 <a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
 <!-- Action CTAs -->
 <div class="hidden lg:flex items-center gap-3">
-<button @click="openModal('request')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
-<i class="fa-solid fa-hand-holding-medical text-shadeNavy"></i>
-<span x-text="t('cta_request')">Request Assistance</span>
-</button>
 <a class="bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#donate">
 <i class="fa-solid fa-heart text-rose-400"></i>
 <span x-text="t('cta_donate')">Support &amp; Donate</span>
@@ -161,9 +157,6 @@
 <a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#diagnostics" x-text="t('nav_diagnostics')">Diagnostic Wing</a>
 <a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#future" x-text="t('nav_future')">Future Vision</a>
 <a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#contact"><span data-shade-i18n="Contact">Contact</span></a><div class="pt-4 flex flex-col gap-2">
-<button @click="openModal('request'); mobileMenuOpen=false;" class="w-full bg-slate-100 text-slate-900 py-3 rounded-xl font-bold text-center">
-<i class="fa-solid fa-hand-holding-medical text-shadeNavy mr-2"></i> <span x-text="t('cta_request')">Request Assistance</span>
-</button>
 <a @click="mobileMenuOpen=false" class="w-full bg-shadeNavy text-white py-3 rounded-xl font-bold text-center" href="#donate">
 <i class="fa-solid fa-heart text-rose-400 mr-2"></i> <span x-text="t('cta_donate')">Support &amp; Donate</span>
 </a>
