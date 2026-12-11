@@ -1,4 +1,4 @@
-name: Check public SHADE image delivery
+name: Check SHADE browser image delivery
 on:
   push:
     branches: [shade-catalog-image-preparation]
@@ -9,16 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check public assets
+      - name: Check public assets without referrer
         run: |
           python - <<'PY'
-          import urllib.request, hashlib, concurrent.futures
-          paths=['equipment-us-p25elite-front.webp','equipment-us-fallback.webp','equipment-ec-genx12i-reference.webp','equipment-ho-cl900i-reference.webp','equipment-xr-dr400-reference.webp','equipment-ct-catalogue.webp']
-          def check(p):
+          import urllib.request, hashlib
+          u='https://csr.crownstun.com/assets/equipment-us-p25elite-front.webp'
+          for ref in [None, 'https://csr.crownstun.com/']:
+              h={'User-Agent':'Mozilla/5.0','Accept':'image/webp,image/*'}
+              if ref: h['Referer']=ref
               try:
-                  u='https://csr.crownstun.com/assets/'+p
-                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'image/webp,image/*','Referer':'https://csr.crownstun.com/'}),timeout=15) as r:
-                      b=r.read(1000000); print('ASSET',p,r.status,r.headers.get('Content-Type'),len(b),b[:12].hex(),hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest(),flush=True)
-              except Exception as e: print('ERROR',p,str(e),flush=True)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as x: list(x.map(check,paths))
+                  with urllib.request.urlopen(urllib.request.Request(u,headers=h),timeout=12) as r:
+                      b=r.read(1000000); print('RESULT',ref,r.status,r.headers.get('Content-Type'),len(b),b[:12].hex(),flush=True)
+              except Exception as e: print('RESULT',ref,str(e),flush=True)
           PY
