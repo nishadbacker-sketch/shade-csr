@@ -14,17 +14,6 @@ if (!is_file($config)) fail(503,'SHADE central ledger is not configured. No live
 $c = require $config;
 if (!is_array($c) || ($c['enabled']??false)!==true || empty($c['admin_password_hash']) || !is_dir($private)) fail(503,'SHADE ledger disabled.');
 if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS']==='off') fail(403,'HTTPS required.');
-// Fixed public assets only; files reside outside the web root and cannot execute.
-$mediaNames=['chairman.webp','reception.webp','conference.webp','lounge.webp','dialysis-room.webp','office.webp','ambulance.webp','patient-transport.webp','echo.webp','ct.webp','mri.webp','urine.webp','organisation-brochure.pdf','diagnostic-brochure.pdf','annual-report.pdf','financial-report.pdf'];
-$mediaDir=$private.'/public-media';
-if(isset($_GET['media'])){
- $name=$_GET['media'];
- if(!is_string($name)||!in_array($name,$mediaNames,true)||!is_file($mediaDir.'/'.$name)||is_link($mediaDir.'/'.$name))fail(404,'Media not available.');
- $pdf=str_ends_with($name,'.pdf');
- header('Content-Type: '.($pdf?'application/pdf':'image/webp'));
- if($pdf)header('Content-Disposition: attachment; filename="'.$name.'"');
- header('Content-Length: '.filesize($mediaDir.'/'.$name));readfile($mediaDir.'/'.$name);exit;
-}
 ini_set('session.use_strict_mode','1');
 session_name('SHADE_LEDGER');
 session_set_cookie_params(['lifetime'=>0,'path'=>'/donations.php','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
@@ -74,7 +63,6 @@ try {
  CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, ref TEXT NOT NULL, action TEXT NOT NULL, at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS login_limits(ip TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until_at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS fund_settings(name TEXT PRIMARY KEY, value INTEGER NOT NULL CHECK(value>0));
- CREATE TABLE IF NOT EXISTS impact_public(id INTEGER PRIMARY KEY CHECK(id=1), start_date TEXT NOT NULL, end_date TEXT NOT NULL, metrics TEXT NOT NULL, published INTEGER NOT NULL CHECK(published IN (0,1)), updated INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS equipment_rfq(item TEXT PRIMARY KEY, state TEXT NOT NULL CHECK(state IN ('not_requested','requested','follow_up','received','reviewed')), contact_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, amount INTEGER CHECK(amount IS NULL OR amount>0), quote_ref TEXT NOT NULL, follow_up TEXT NOT NULL, notes TEXT NOT NULL, updated INTEGER NOT NULL);");
 } catch(Throwable $e){error_log('SHADE ledger initialization failed');fail(503,'Ledger unavailable.');}
 function h($v):string{return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -93,12 +81,7 @@ $public=($c['public_reservations_enabled']??false)===true;
 $stored=query($db,"SELECT value FROM fund_settings WHERE name='building_target'")->fetchColumn();
 if($stored!==false)$building=(int)$stored;
 $isAdmin=admin($c);
-$impactLabels=['sessions'=>'Dialysis sessions','patients'=>'Patients supported','ambulance'=>'Ambulance trips','transport'=>'Patient transport trips','aids'=>'Medical aids provided','blood'=>'Blood donation assistance'];
-$impactRow=query($db,'SELECT * FROM impact_public WHERE id=1')->fetch();
-$impactValues=$impactRow?json_decode($impactRow['metrics'],true):[];
-if(!is_array($impactValues))$impactValues=[];
-$mediaPresent=array_values(array_filter($mediaNames,fn($n)=>is_file($mediaDir.'/'.$n)&&!is_link($mediaDir.'/'.$n)));
-$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','quotations'=>'Supplier quotations','building'=>'Building fund','reports'=>'Reports & audit','impact'=>'Community impact','media'=>'Homepage media','settings'=>'Settings'];
+$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','quotations'=>'Supplier quotations','building'=>'Building fund','reports'=>'Reports & audit','settings'=>'Settings'];
 $view=is_string($_GET['view']??null)&&isset($views[$_GET['view']])?$_GET['view']:'dashboard';
 $msg=is_string($_SESSION['flash']??null)?$_SESSION['flash']:'';unset($_SESSION['flash']);
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -132,39 +115,6 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     audit($db,$ref,'submitted');return $ref;
    });
    $msg='Submission reference: '.$ref.'. No payment is collected here. Equipment holds expire after 30 minutes; building submissions do not reserve funds.';
-  }elseif($act==='save_impact'){
-   if(!$isAdmin)fail(403,'Administrator required.');
-   $start=$_POST['start_date']??'';$end=$_POST['end_date']??'';
-   $validDate=fn($d)=>is_string($d)&&preg_match('/^\d{4}-\d{2}-\d{2}$/D',$d)&&checkdate((int)substr($d,5,2),(int)substr($d,8,2),(int)substr($d,0,4));
-   if(!$validDate($start)||!$validDate($end)||$start>$end||$end>date('Y-m-d',time()+19800))throw new DomainException('Enter a valid completed reporting period.');
-   $values=[];foreach($impactLabels as $key=>$label){$v=$_POST[$key]??'';if($v==='')continue;if(!is_string($v)||filter_var($v,FILTER_VALIDATE_INT,['options'=>['min_range'=>0,'max_range'=>100000000]])===false)throw new DomainException('Enter a non-negative whole number or leave blank.');$values[$key]=(int)$v;}
-   $publish=($_POST['publish']??'')==='1'?1:0;if($publish&&!$values)throw new DomainException('Provide at least one verified metric before publication.');
-   locked($db,function()use($db,$start,$end,$values,$publish){query($db,'INSERT INTO impact_public(id,start_date,end_date,metrics,published,updated) VALUES(1,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET start_date=excluded.start_date,end_date=excluded.end_date,metrics=excluded.metrics,published=excluded.published,updated=excluded.updated',[$start,$end,json_encode($values,JSON_THROW_ON_ERROR),$publish,time()]);audit($db,'IMPACT',$publish?'Verified aggregate impact published':'Impact draft saved / unpublished');});
-   $msg='Impact report saved.';
-  }elseif($act==='upload_media'){
-   if(!$isAdmin)fail(403,'Administrator required.');
-   $uploads=$_FILES['media_files']??null;if(!is_array($uploads)||!is_array($uploads['name']??null)||count($uploads['name'])>16)throw new DomainException('Select up to 16 approved files.');
-   $staged=[];$totalBytes=0;
-   $validate=function($name,$bytes)use($mediaNames,&$staged,&$totalBytes){
-    if(!is_string($name)||!in_array($name,$mediaNames,true)||isset($staged[$name])||!is_string($bytes)||strlen($bytes)>5000000||strlen($bytes)<20)throw new DomainException('Unexpected, duplicate or oversized file.');
-    if(str_ends_with($name,'.pdf')){if(($_POST['documents_approved']??'')!=='1'||!str_starts_with($bytes,'%PDF-'))throw new DomainException('PDF publication requires reviewed and approved documents.');}
-    else{$info=@getimagesizefromstring($bytes);if(!$info||($info['mime']??'')!=='image/webp'||$info[0]>3000||$info[1]>3000)throw new DomainException('Invalid WebP image.');}
-    $totalBytes+=strlen($bytes);if($totalBytes>12000000)throw new DomainException('Upload exceeds 12 MB total.');$staged[$name]=$bytes;
-   };
-   foreach($uploads['name'] as $k=>$name){
-    $tmp=$uploads['tmp_name'][$k]??'';if(($uploads['error'][$k]??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK||!is_uploaded_file($tmp)||filesize($tmp)>12000000)throw new DomainException('Upload failed or exceeds server limit.');
-    if(strtolower(pathinfo($name,PATHINFO_EXTENSION))==='zip'){
-     if(!class_exists('ZipArchive'))throw new DomainException('ZIP is unavailable on this server. Unzip the package and select all WebP files instead.');
-     $zip=new ZipArchive();if($zip->open($tmp)!==true)throw new DomainException('Cannot open ZIP.');
-     try{if($zip->numFiles>16)throw new DomainException('ZIP has too many entries.');for($j=0;$j<$zip->numFiles;$j++){$st=$zip->statIndex($j);$n=$st['name']??'';if(!in_array($n,$mediaNames,true)||($st['size']??0)>5000000)throw new DomainException('ZIP contains unexpected or oversized file.');$validate($n,$zip->getFromIndex($j,5000001));}}finally{$zip->close();}
-    }else $validate($name,file_get_contents($tmp));
-   }
-   if(!$staged)throw new DomainException('No approved files selected.');
-   if(!is_dir($mediaDir)&&!mkdir($mediaDir,0700))throw new DomainException('Cannot create media directory.');
-   if(is_link($mediaDir))throw new DomainException('Invalid media directory.');
-   foreach($staged as $name=>$bytes){$tmp=tempnam($mediaDir,'upload-');if(!$tmp)throw new DomainException('Cannot stage media.');try{if(file_put_contents($tmp,$bytes)!==strlen($bytes)||!chmod($tmp,0600)||!rename($tmp,$mediaDir.'/'.$name))throw new DomainException('Unable to save media.');}finally{if(is_file($tmp))unlink($tmp);}}
-   audit($db,'MEDIA','Published approved media: '.implode(', ',array_keys($staged)));
-   $msg=count($staged).' media files published.';
   }elseif($act==='save_rfq'){
    if(!$isAdmin)fail(403,'Administrator required.');
    $i=$_POST['item']??null;if(!is_string($i)||!isset($rfqItems[$i]))throw new DomainException('Unknown equipment.');
@@ -211,13 +161,13 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    });
    $msg='Saved. Collection totals updated.';
   }else fail(400,'Unknown action.');
-  if($isAdmin&&in_array($act,['set_building_target','verify','reject','record','save_rfq','save_impact','upload_media'],true)){
+  if($isAdmin&&in_array($act,['set_building_target','verify','reject','record','save_rfq'],true)){
    $_SESSION['flash']=$msg;header('Location: donations.php?admin=1&view='.rawurlencode($view),true,303);exit;
   }
  }catch(DomainException $e){$msg=$e->getMessage();}catch(Throwable $e){error_log('SHADE ledger write failed');$msg='Unable to save. Check duplicate bank reference or contact administrator.';}
 }
 $summary=[];foreach($names as $id=>$name){$a=amounts($db,$id);$target=$id==='BUILD'?$building:$targets[$id];$summary[]=['id'=>$id,'name'=>$name,'proposed_target'=>$target,'verified'=>$a['verified'],'pending'=>$a['pending'],'available'=>$id==='BUILD'||$target===null?null:max(0,$target-$a['verified']-$a['pending'])];}
-if(isset($_GET['summary'])){header('Content-Type: application/json; charset=UTF-8');echo json_encode(['mode'=>'central-ledger','reservations_enabled'=>$public,'payments_enabled'=>false,'equipment_prices'=>'historical estimates awaiting confirmation','funds'=>$summary,'media'=>$mediaPresent,'impact'=>$impactRow&&$impactRow['published']?['start'=>$impactRow['start_date'],'end'=>$impactRow['end_date'],'metrics'=>$impactValues]:null],JSON_THROW_ON_ERROR);exit;}
+if(isset($_GET['summary'])){header('Content-Type: application/json; charset=UTF-8');echo json_encode(['mode'=>'central-ledger','reservations_enabled'=>$public,'payments_enabled'=>false,'equipment_prices'=>'historical estimates awaiting confirmation','funds'=>$summary],JSON_THROW_ON_ERROR);exit;}
 
 header('Content-Type: text/html; charset=UTF-8');
 date_default_timezone_set('Asia/Kolkata');
@@ -309,10 +259,6 @@ $body="Dear ".$v['name']." team,\n\nSHADE Charitable Trust, Kadappadi, Malappura
 <?php endforeach;?>
 <?php elseif($view==='reports'):?>
 <div class="metrics"><?php metric('Total verified',money($verified+$build['verified']),'Equipment + building');metric('Equipment verified',money($verified));metric('Building verified',money($build['verified']));metric('Verified receipts',(string)$receiptCount);?></div><section class="panel"><div class="panel-head"><h2>Fund-wise report</h2></div><?php collectionTable($summary)?></section><section class="panel"><div class="panel-head"><h2>Audit trail</h2><small>Latest 100 recorded actions</small></div><?php if(!$auditRows):?><div class="empty">No ledger actions recorded yet.</div><?php else:?><div class="table-wrap"><table><thead><tr><th>Time (IST)</th><th>Reference</th><th>Action</th></tr></thead><tbody><?php foreach($auditRows as $r):?><tr><td><?=h(dt($r['at']))?></td><td><?=h($r['ref'])?></td><td><?=h($r['action'])?></td></tr><?php endforeach;?></tbody></table></div><?php endif;?></section>
-<?php elseif($view==='impact'):?>
-<section class="panel"><div class="panel-head"><h2>Verified community impact</h2><span class="status"><?=$impactRow&&$impactRow['published']?'Published':'Not published'?></span></div><p>Use actual service records for a consistent reporting period. Leave unknown figures blank; do not enter estimates or patient names. Saving without publication removes the report from the homepage.</p><form class="form-grid" method="post" action="?admin=1&amp;view=impact"><?=token()?><input type="hidden" name="action" value="save_impact"><label>Period start<input name="start_date" type="date" value="<?=h($impactRow['start_date']??'')?>" required></label><label>Period end<input name="end_date" type="date" value="<?=h($impactRow['end_date']??'')?>" required></label><?php foreach($impactLabels as $key=>$label):?><label><?=h($label)?><input name="<?=h($key)?>" type="number" min="0" max="100000000" step="1" value="<?=h($impactValues[$key]??'')?>"></label><?php endforeach;?><label class="full" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="publish" value="1" style="width:auto" <?=$impactRow&&$impactRow['published']?'checked':''?>> I confirm these aggregate figures are verified and approved for public release.</label><div class="full"><button>Save impact report</button></div></form></section>
-<?php elseif($view==='media'):?>
-<section class="panel"><div class="panel-head"><h2>Publish original SHADE photographs</h2><span class="status"><?=count($mediaPresent)?> files available</span></div><p>Upload the prepared SHADE media ZIP, or unzip it and select all WebP files together. Only the fixed filenames listed below are accepted. Uploads become public immediately. Original brochure previews contain errors: upload only reviewed, corrected and approved PDFs using the required filenames. Reports must be approved and suitable for public disclosure.</p><form method="post" enctype="multipart/form-data" action="?admin=1&amp;view=media" class="form-grid"><?=token()?><input type="hidden" name="action" value="upload_media"><label class="full">Approved media files / ZIP<input type="file" name="media_files[]" accept=".zip,.webp,.pdf" multiple required></label><label class="full" style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="documents_approved" value="1" style="width:auto"> Any PDFs selected are corrected, reviewed and approved for publication.</label><div class="full"><button>Publish selected files</button></div></form></section><section class="panel"><h2>Homepage asset register</h2><div class="checklist"><?php foreach($mediaNames as $n):?><div><span><?=h($n)?></span><?php if(in_array($n,$mediaPresent,true)):?><a href="?media=<?=h($n)?>" target="_blank" rel="noopener noreferrer">Published · view</a><?php else:?><span class="status pending">Awaiting upload</span><?php endif;?></div><?php endforeach;?></div></section>
 <?php elseif($view==='settings'):?>
 <section class="panel"><div class="panel-head"><h2>Production configuration</h2></div><div class="checklist"><div><span class="setting-label">Central ledger</span><span class="status verified">Connected</span></div><div><span class="setting-label">Public reservations</span><span class="status <?=$public?'verified':'pending'?>"><?=$public?'Enabled':'Disabled'?></span></div><div><span class="setting-label">Online payment processing</span><span class="status pending">Disabled</span></div><div><span class="setting-label">Equipment reservation expiry</span><span>30 minutes</span></div><div><span class="setting-label">Bank reconciliation</span><span>Manual confirmation</span></div><div><span class="setting-label">Admin session duration</span><span>30 minutes</span></div><div><span class="setting-label">Building target</span><a href="?admin=1&amp;view=building">Manage approved target</a></div></div><p class="notice">Payment settings require approved private server configuration and separate testing. Passwords and bank credentials are not displayed. Backup scheduling and restore verification must be completed on the server.</p></section>
 <?php endif;?>
