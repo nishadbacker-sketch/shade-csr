@@ -248,6 +248,8 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <style id="shade-healthcare-media-styles">
 #services .shade-healthcare-media{height:163px;min-height:163px;background:#fff;overflow:hidden;box-sizing:border-box;padding:8px}
 #services .shade-healthcare-media img{display:block;width:100%;height:145px;max-width:250px;object-fit:contain;object-position:center}
+#services .shade-healthcare-media.shade-ward-photo{padding:0}
+#services .shade-healthcare-media.shade-ward-photo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;flex-shrink:0}
 #services .shade-vehicle-media{flex-direction:column;gap:1px;justify-content:center}
 #services .shade-vehicle-media img.shade-vehicle-illustration{height:145px;max-width:100%;width:100%;object-fit:contain;min-height:0}
 </style>
@@ -533,8 +535,8 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <!-- Service 1: Dialysis Center -->
 <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card" id="dialysis">
 <div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media">
-<img alt="Actual dialysis ward at Shade Pookoya Thangal Dialysis Center, Karunya Bhavan, Kadappadi" class="w-full h-full object-cover rounded-lg" decoding="async" height="683" loading="lazy" src="assets/shade-dialysis-ward-20261211.webp" width="1024"/>
+<div class="rounded-xl bg-white border border-emerald-100 mb-5 flex items-center justify-center shade-healthcare-media shade-ward-photo">
+<img alt="Actual dialysis ward at Shade Pookoya Thangal Dialysis Center, Karunya Bhavan, Kadappadi" decoding="async" height="534" loading="lazy" src="assets/shade-ward-new.webp" width="800"/>
 </div>
 <span class="text-xs font-bold text-shadeCyan uppercase tracking-wider block mb-1">Healthcare initiative of SHADE Charity Cell</span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv1_title')">Pookoya Thangal Dialysis Center</h3>
