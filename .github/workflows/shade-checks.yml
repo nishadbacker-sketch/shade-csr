@@ -14,22 +14,22 @@ jobs:
       - name: Source checks
         run: |
           php -l donations.php
-          node --check assets/sponsorship.js
+          node --check assets/public-donations.js
           node --check assets/building.js
           node --check assets/original.js
           python3 - <<'PY'
           import re,json,pathlib
           root=pathlib.Path('.')
           html=(root/'index.html').read_text()
-          script=(root/'assets/sponsorship.js').read_text()
-          items=json.loads(re.search(r'const eqItems=(\[[\s\S]*?\]); let eqRows',script)[1])
+          script=(root/'assets/public-donations.js').read_text()
+          items=json.loads(re.search(r'const eqItems=(\[[\s\S]*?\]);',script)[1])
           assert len(items)==11 and sum(i['target'] for i in items)==8489000
           assert len({i['id'] for i in items})==11
           for i in items:
               assert (root/i['fallback']).is_file(), i['id']
           header=re.search(r'<header\b[\s\S]*?</header>',html)[0]
           assert 'shade-mobile-nav' not in header and 'shade-menu-toggle' not in header
-          for target in ['about','future','sponsor-equipment','impact','contact','donate']:
+          for target in ['about','future','sponsor-equipment','impact','contact']:
               assert f'href="#{target}"' in header
               assert html.count(f'id="{target}"')==1
           for body in re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',html):
@@ -37,6 +37,9 @@ jobs:
                   pathlib.Path('/tmp/shade-inline.js').write_text(body)
                   import subprocess
                   subprocess.run(['node','--check','/tmp/shade-inline.js'],check=True)
+          assert 'id="shade-central-summary"' not in html and 'id="donate"' not in html
+          assert 'id="eqqueue"' not in html and 'id="fundqueue"' not in html
+          assert 'assets/public-donations.js' in html
           assert 'noindex,nofollow' in html
           print('Source invariants checked.')
           PY
