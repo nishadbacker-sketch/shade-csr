@@ -21,6 +21,26 @@ session_start();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf']=bin2hex(random_bytes(32));
 $targets=['US'=>2800000,'XR'=>2940000,'EC'=>134400,'TM'=>472500,'CH'=>472000,'HA'=>395300,'EL'=>84000,'HO'=>767000,'SE'=>129800,'NE'=>136500,'SU'=>157500];
 $names=['US'=>'Colour Doppler ultrasound','XR'=>'Digital X-ray','EC'=>'12-channel ECG','TM'=>'Cardiac treadmill','CH'=>'Chemistry analyzer','HA'=>'Hematology analyzer','EL'=>'Electrolyte analyzer','HO'=>'Hormone analyzer','SE'=>'Semi-automatic chemistry','NE'=>'Nephelometry analyzer','SU'=>'Lab supplies & accessories','BUILD'=>'Permanent revenue building fund'];
+// Historical supplier information from SHADE's original quotations; confirm before sending.
+$vendors=[
+ 'calicut'=>['name'=>'Calicut Biomedicals','person'=>'Managing Partner','phone'=>'919847134222','email'=>'','source'=>'P25 ELITE SHADE KADAPPADI · 01 Sep 2025'],
+ 'blue'=>['name'=>'Blue Dart Diagnostics','person'=>'Ashik, Managing Partner','phone'=>'919895716100','email'=>'','source'=>'BDD/Q-578/2025 and BDD/Q-579/2025 · 06 Sep 2025'],
+ 'abaxis'=>['name'=>'Abaxis Healthcare India Pvt. Ltd','person'=>'Sales Coordinator','phone'=>'919961855000','email'=>'sales@abaxishealthcare.com','source'=>'AHC-24-25/QT-121 · 20 Aug 2024']
+];
+$rfqItems=[
+ 'US'=>['calicut','SonoScape P25 Elite with three probes'],
+ 'XR'=>['blue','Agfa DR X-ray unit with Bucky; exact model to confirm'],
+ 'EC'=>['blue','BPL 12-channel ECG; exact model to confirm'],
+ 'TM'=>['blue','Schiller Colt with CS-10, PC and printer'],
+ 'CH'=>['abaxis','Florentine 200 Pro'],
+ 'HA'=>['abaxis','Mindray BC5150'],
+ 'EL'=>['abaxis','Abalyte 6'],
+ 'HO'=>['abaxis','CL 900I'],
+ 'SE'=>['abaxis','Abachem 300'],
+ 'NE'=>['blue','Agappe Mispa i3'],
+ 'SU'=>['blue','Lab equipment, accessories, disposables and reagents; itemized list requested']
+];
+$rfqStates=['not_requested'=>'Not requested','requested'=>'Requested','follow_up'=>'Follow-up due','received'=>'Quotation received','reviewed'=>'Reviewed'];
 $building=$c['building_target_rupees']??null;
 if (!is_int($building)||$building<1) $building=null;
 try {
@@ -30,7 +50,8 @@ try {
  CREATE INDEX IF NOT EXISTS donation_item_status ON donations(item,status,expires);
  CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, ref TEXT NOT NULL, action TEXT NOT NULL, at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS login_limits(ip TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until_at INTEGER NOT NULL);
- CREATE TABLE IF NOT EXISTS fund_settings(name TEXT PRIMARY KEY, value INTEGER NOT NULL CHECK(value>0));");
+ CREATE TABLE IF NOT EXISTS fund_settings(name TEXT PRIMARY KEY, value INTEGER NOT NULL CHECK(value>0));
+ CREATE TABLE IF NOT EXISTS equipment_rfq(item TEXT PRIMARY KEY, state TEXT NOT NULL CHECK(state IN ('not_requested','requested','follow_up','received','reviewed')), contact_name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL, amount INTEGER CHECK(amount IS NULL OR amount>0), quote_ref TEXT NOT NULL, follow_up TEXT NOT NULL, notes TEXT NOT NULL, updated INTEGER NOT NULL);");
 } catch(Throwable $e){error_log('SHADE ledger initialization failed');fail(503,'Ledger unavailable.');}
 function h($v):string{return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 function query(PDO $d,string $s,array $p=[]):PDOStatement{$q=$d->prepare($s);$q->execute($p);return $q;}
@@ -48,7 +69,7 @@ $public=($c['public_reservations_enabled']??false)===true;
 $stored=query($db,"SELECT value FROM fund_settings WHERE name='building_target'")->fetchColumn();
 if($stored!==false)$building=(int)$stored;
 $isAdmin=admin($c);
-$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','building'=>'Building fund','reports'=>'Reports & audit','settings'=>'Settings'];
+$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','quotations'=>'Supplier quotations','building'=>'Building fund','reports'=>'Reports & audit','settings'=>'Settings'];
 $view=is_string($_GET['view']??null)&&isset($views[$_GET['view']])?$_GET['view']:'dashboard';
 $msg=is_string($_SESSION['flash']??null)?$_SESSION['flash']:'';unset($_SESSION['flash']);
 if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -82,6 +103,24 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     audit($db,$ref,'submitted');return $ref;
    });
    $msg='Submission reference: '.$ref.'. No payment is collected here. Equipment holds expire after 30 minutes; building submissions do not reserve funds.';
+  }elseif($act==='save_rfq'){
+   if(!$isAdmin)fail(403,'Administrator required.');
+   $i=$_POST['item']??null;if(!is_string($i)||!isset($rfqItems[$i]))throw new DomainException('Unknown equipment.');
+   $state=$_POST['state']??null;if(!is_string($state)||!isset($rfqStates[$state]))throw new DomainException('Invalid quotation status.');
+   $get=function(string $key,int $max):string{$v=$_POST[$key]??'';if(!is_string($v)||strlen($v)>$max)throw new DomainException('Invalid or excessive quotation field length.');return trim($v);};
+   $contact=$get('contact_name',150);$phone=preg_replace('/[\s()+-]/','',$get('phone',40));$email=$get('email',254);
+   if($phone!==''&&!preg_match('/^[1-9][0-9]{9,14}$/D',$phone))throw new DomainException('Use phone number including country code, e.g. 91 followed by 10 digits.');
+   if($email!==''&&!filter_var($email,FILTER_VALIDATE_EMAIL))throw new DomainException('Enter a valid email address.');
+   $raw=$get('quote_amount',12);$price=$raw===''?null:filter_var($raw,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000000]]);
+   if($price===false)throw new DomainException('Enter a valid revised total in whole rupees.');
+   $ref=$get('quote_ref',150);$due=$get('follow_up',10);$notes=$get('notes',2000);
+   if($due!==''&&(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$due)||!checkdate((int)substr($due,5,2),(int)substr($due,8,2),(int)substr($due,0,4))))throw new DomainException('Invalid follow-up date.');
+   if(in_array($state,['received','reviewed'],true)&&($price===null||$ref===''))throw new DomainException('Enter the received quotation reference and GST-inclusive total.');
+   locked($db,function()use($db,$i,$state,$contact,$phone,$email,$price,$ref,$due,$notes){
+    query($db,'INSERT INTO equipment_rfq(item,state,contact_name,phone,email,amount,quote_ref,follow_up,notes,updated) VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(item) DO UPDATE SET state=excluded.state,contact_name=excluded.contact_name,phone=excluded.phone,email=excluded.email,amount=excluded.amount,quote_ref=excluded.quote_ref,follow_up=excluded.follow_up,notes=excluded.notes,updated=excluded.updated',[$i,$state,$contact,$phone,$email,$price,$ref,$due,$notes,time()]);
+    audit($db,'RFQ-'.$i,'Quotation record saved: '.$state);
+   });
+   $msg='Quotation record saved. Donation targets remain unchanged.';
   }elseif($act==='set_building_target'){
    if(!$isAdmin)fail(403,'Administrator required.');
    $new=amount();
@@ -110,7 +149,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
    });
    $msg='Saved. Collection totals updated.';
   }else fail(400,'Unknown action.');
-  if($isAdmin&&in_array($act,['set_building_target','verify','reject','record'],true)){
+  if($isAdmin&&in_array($act,['set_building_target','verify','reject','record','save_rfq'],true)){
    $_SESSION['flash']=$msg;header('Location: donations.php?admin=1&view='.rawurlencode($view),true,303);exit;
   }
  }catch(DomainException $e){$msg=$e->getMessage();}catch(Throwable $e){error_log('SHADE ledger write failed');$msg='Unable to save. Check duplicate bank reference or contact administrator.';}
@@ -129,8 +168,9 @@ $pending=array_sum(array_column($equipment,'pending'));
 $available=array_sum(array_column($equipment,'available'));
 $funded=count(array_filter($equipment,fn($s)=>$s['verified']>=$s['proposed_target']));
 $livePending=[];$rows=[];$auditRows=[];$counts=[];$receiptCount=0;$historyCount=0;
-$filterFund='all';$filterStatus='all';$page=1;$pages=1;
+$filterFund='all';$filterStatus='all';$page=1;$pages=1;$rfqRows=[];
 if($isAdmin){
+ if($view==='quotations')foreach(query($db,'SELECT * FROM equipment_rfq') as $rr)$rfqRows[$rr['item']]=$rr;
  // Treat elapsed holds as expired in read views without modifying the underlying ledger.
  $effective="CASE WHEN status='pending' AND expires IS NOT NULL AND expires<=".time()." THEN 'expired' ELSE status END";
  $receiptCount=(int)query($db,"SELECT COUNT(*) FROM donations WHERE status='verified'")->fetchColumn();
@@ -183,7 +223,26 @@ function historyTable(array $rows,array $names):void{if(!$rows){?><div class="em
 <div class="metrics"><?php metric('Active pending',(string)($counts['pending']??0));metric('Expired',(string)($counts['expired']??0));metric('Rejected',(string)($counts['rejected']??0));metric('Public reservations',$public?'Enabled':'Disabled');?></div>
 <section class="panel"><div class="panel-head"><h2><?=$view==='verification'?'Pending bank verification':'Active reservations & building submissions'?></h2></div><p>Equipment holds expire after 30 minutes; building submissions do not expire. Pending amounts never count as verified receipts. Showing up to 100 oldest active submissions.</p><?php if(!$livePending):?><div class="empty">No active pending submissions.</div><?php endif;foreach($livePending as $r):?><article class="entry"><h3><?=h($names[$r['item']]??$r['item'])?> · <?=h(money($r['amount']))?></h3><small><?=h($r['ref'])?> · Created <?=h(dt($r['created']))?> · <?=$r['expires']?'Expires '.h(dt($r['expires'])):'No reservation expiry'?></small><?php if($view==='verification'):?><form method="post" action="?admin=1&amp;view=verification"><?=token()?><input type="hidden" name="ref" value="<?=h($r['ref'])?>"><label>Bank transaction reference for exact amount<input name="bank_ref" maxlength="64" autocomplete="off"></label><div class="actions"><button name="action" value="verify">Verify confirmed payment</button><button class="danger" name="action" value="reject">Reject / release</button></div></form><?php endif;?></article><?php endforeach;?><?php if($view==='reservations'):?><p><a href="?admin=1&amp;view=verification">Go to bank verification</a> · <a href="?admin=1&amp;view=donations&amp;status=expired">View expired holds</a></p><?php endif;?></section>
 <?php elseif($view==='equipment'):?>
-<div class="metrics"><?php metric('Equipment requirements','11');metric('Proposed target',money($total));metric('Fully funded',(string)$funded);metric('Available',money($available));?></div><section class="panel"><div class="panel-head"><h2>Equipment funding register</h2></div><p>Existing historical quotation values are retained. Procurement, invoice and installation evidence must be confirmed separately before publication.</p><?php collectionTable($equipment)?></section>
+<div class="metrics"><?php metric('Equipment requirements','11');metric('Proposed target',money($total));metric('Fully funded',(string)$funded);metric('Available',money($available));?></div><section class="panel"><div class="panel-head"><h2>Equipment funding register</h2><a class="button" href="?admin=1&amp;view=quotations">Request updated quotations</a></div><p>Existing historical quotation values are retained. Procurement, invoice and installation evidence must be confirmed separately before publication.</p><?php collectionTable($equipment)?></section>
+<?php elseif($view==='quotations'):?>
+<?php $received=0;$contacted=0;$overdue=0;foreach($rfqRows as $rr){if(in_array($rr['state'],['received','reviewed'],true))$received++;if($rr['state']!=='not_requested')$contacted++;if($rr['follow_up']!==''&&$rr['follow_up']<=date('Y-m-d')&&!in_array($rr['state'],['received','reviewed'],true))$overdue++;}?>
+<div class="metrics"><?php metric('Equipment requests','11');metric('Contact recorded',(string)$contacted);metric('Quotations received',(string)$received);metric('Follow-ups due',(string)$overdue);?></div>
+<section class="panel"><div class="panel-head"><h2>Request updated supplier quotations</h2></div><p>Contacts and models are from the original 2024–2025 quotations. Verify contact details and model availability. WhatsApp and email open a prepared message for you to review and send; opening a link does not send or mark it as requested. For calls, use the phone link. Record contact status after sending. Revised quotes do not modify donation targets.</p></section>
+<?php foreach($rfqItems as $id=>[$vendor,$model]):$v=$vendors[$vendor];$rr=$rfqRows[$id]??[];$state=$rr['state']??'not_requested';$phone=$rr['phone']??$v['phone'];$email=$rr['email']??$v['email'];$person=$rr['contact_name']??$v['person'];
+$subject='SHADE Charitable Trust | Updated quotation request | '.$names[$id];
+$body="Dear ".$v['name']." team,\n\nSHADE Charitable Trust, Kadappadi, Malappuram, is reviewing the equipment requirements for its proposed diagnostic and laboratory facility. Please provide your best current written quotation for ".$names[$id]." (".$model.").\n\nPlease include exact make/model, specifications and included accessories, quantity, itemized base price and GST, total including GST, delivery and installation, training, warranty, AMC/service and consumable costs, payment terms, quotation validity, and any charitable-institution discount. Please confirm model availability and suggest a comparable option separately if discontinued.\n\nPrevious quotation: ".$v['source'].".\n\nKindly address your revised quotation to SHADE Charitable Trust, Kadappadi. Please reply to this message.\n\nThank you,\nSHADE Charitable Trust";
+?>
+<section class="panel" id="rfq-<?=h($id)?>"><div class="panel-head"><div><h2><?=h($names[$id])?></h2><small><?=h($model)?> · <?=h($v['name'])?></small></div><span class="status"><?=h($rfqStates[$state])?></span></div>
+<div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))"><?php metric('Historical target',money($targets[$id]));metric('Revised quotation',isset($rr['amount'])?money($rr['amount']):'Not received','GST-inclusive total');?></div><p><?=h($v['source'])?> · Original contact: <?=h($v['person'])?> · +<?=h($v['phone'])?></p>
+<div class="filters" style="margin-top:12px"><?php if($phone!==''):?><a class="button" href="https://wa.me/<?=h($phone)?>?text=<?=h(rawurlencode($body))?>" target="_blank" rel="noopener noreferrer">WhatsApp request</a><a class="button secondary" href="tel:+<?=h($phone)?>">Call supplier</a><?php endif;?><?php if($email!==''):?><a class="button secondary" href="mailto:<?=h($email)?>?subject=<?=h(rawurlencode($subject))?>&amp;body=<?=h(rawurlencode($body))?>">Email request</a><?php endif;?></div>
+<details><summary>View prepared quotation request</summary><p style="white-space:pre-wrap;margin:12px 0"><?=h($body)?></p></details>
+<form class="form-grid" method="post" action="?admin=1&amp;view=quotations#rfq-<?=h($id)?>" style="margin-top:16px"><?=token()?><input type="hidden" name="action" value="save_rfq"><input type="hidden" name="item" value="<?=h($id)?>">
+<label>Contact person<input name="contact_name" maxlength="150" value="<?=h($person)?>"></label><label>Phone with country code<input name="phone" maxlength="40" value="<?=h($phone)?>" inputmode="tel"></label>
+<label>Supplier email<input type="email" name="email" maxlength="254" value="<?=h($email)?>"></label><label>Request status<select name="state"><?php foreach($rfqStates as $k=>$label):?><option value="<?=h($k)?>" <?=$state===$k?'selected':''?>><?=h($label)?></option><?php endforeach;?></select></label>
+<label>Revised total including GST (₹)<input type="number" name="quote_amount" min="1" max="100000000" step="1" value="<?=h($rr['amount']??'')?>"></label><label>New quotation reference / date<input name="quote_ref" maxlength="150" value="<?=h($rr['quote_ref']??'')?>"></label>
+<label>Next follow-up date<input type="date" name="follow_up" value="<?=h($rr['follow_up']??'')?>"></label><label>Last updated<input readonly value="<?=h(dt($rr['updated']??null))?>"></label>
+<label class="full">Notes (warranty, delivery, terms, document location)<textarea name="notes" maxlength="2000" rows="3" style="font:inherit;border:1px solid #cbd5c2;border-radius:9px;padding:10px;width:100%"><?=h($rr['notes']??'')?></textarea></label><div class="full"><button>Save quotation tracking</button></div></form></section>
+<?php endforeach;?>
 <?php elseif($view==='reports'):?>
 <div class="metrics"><?php metric('Total verified',money($verified+$build['verified']),'Equipment + building');metric('Equipment verified',money($verified));metric('Building verified',money($build['verified']));metric('Verified receipts',(string)$receiptCount);?></div><section class="panel"><div class="panel-head"><h2>Fund-wise report</h2></div><?php collectionTable($summary)?></section><section class="panel"><div class="panel-head"><h2>Audit trail</h2><small>Latest 100 recorded actions</small></div><?php if(!$auditRows):?><div class="empty">No ledger actions recorded yet.</div><?php else:?><div class="table-wrap"><table><thead><tr><th>Time (IST)</th><th>Reference</th><th>Action</th></tr></thead><tbody><?php foreach($auditRows as $r):?><tr><td><?=h(dt($r['at']))?></td><td><?=h($r['ref'])?></td><td><?=h($r['action'])?></td></tr><?php endforeach;?></tbody></table></div><?php endif;?></section>
 <?php elseif($view==='settings'):?>
