@@ -106,7 +106,85 @@ header .shade-header-actions a{min-height:44px;justify-content:center;text-align
 header .shade-header-row>a span.hidden{display:none!important}
 @media(max-width:900px){header .shade-header-row{grid-template-columns:1fr auto;gap:4px 12px;padding-block:4px 8px;min-height:0}header .shade-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 14px;font-size:13px}header .shade-header-actions{grid-column:2;grid-row:1}html{scroll-padding-top:175px}section[id]{scroll-margin-top:0}}
 @media(max-width:639px){header .shade-nav{gap:0 12px;font-size:12px}header .shade-nav a{min-height:36px}header .shade-header-actions a{padding:10px 12px}html[lang=ml] header .shade-nav{font-size:12px}}
-</style></head>
+</style>
+<style id="shade-homepage-alignment">
+/* Shared page rhythm; retain original SHADE colours and content. */
+:root{--shade-home-gutter:clamp(16px,3vw,32px);--shade-home-gap:clamp(16px,2.3vw,28px);--shade-home-section:clamp(44px,6vw,80px)}
+body{padding-bottom:0}
+.shade-section>.max-w-7xl,header>.max-w-7xl,footer>.max-w-7xl,body>section>.max-w-7xl,body>div.bg-shadeNavy>.max-w-7xl{box-sizing:border-box;width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--shade-home-gutter)}
+.shade-section{padding-block:var(--shade-home-section)}
+section[id],#impact,#contact{scroll-margin-top:12px}
+.shade-section>.max-w-7xl>.text-center.max-w-3xl{margin-bottom:clamp(28px,4vw,48px)}
+.shade-section h1,.shade-section h2,.shade-section h3{overflow-wrap:break-word}
+.shade-section .grid>*{min-width:0}
+#home>.max-w-7xl>.grid,#about>.max-w-7xl>.grid,#future>.max-w-7xl>.grid{gap:clamp(24px,4vw,48px)}
+#home .lg\:col-span-7>.grid{gap:12px;align-items:stretch}
+#home .lg\:col-span-7>.grid>div{min-width:0;justify-content:flex-start;align-items:center;padding:12px}
+#home .lg\:col-span-7>.grid>div>div:first-child{flex-shrink:0}
+#home .lg\:col-span-7>.flex>a,#home .lg\:col-span-7>.flex>button{min-height:52px;justify-content:center;text-align:center}
+#home .lg\:col-span-5 .relative.bg-white{padding:clamp(16px,2vw,24px)}
+#about .lg\:col-span-6>.rounded-3xl{padding:clamp(20px,3vw,32px)}
+#about .lg\:col-span-6 .bg-white\/10{padding:clamp(16px,2vw,24px)}
+#services .shade-card-grid,#diagnostics .shade-card-grid{gap:var(--shade-home-gap)!important}
+#services .shade-standard-card{justify-content:flex-start}
+#services .shade-standard-card>div:last-child{margin-top:auto;min-height:48px;gap:8px;flex-wrap:wrap}
+#services .shade-standard-card>div:first-child>div:first-child{flex-shrink:0}
+#services .shade-standard-card h3{margin-bottom:12px}
+#diagnostics .shade-standard-card>div:first-child{align-items:flex-start}
+#diagnostics .shade-standard-card>div:first-child>div:first-child{flex-shrink:0}
+#diagnostics .no-scrollbar{overflow:visible}
+#diagnostics .no-scrollbar>div{flex-wrap:wrap;justify-content:center}
+#diagnostics .no-scrollbar button{min-height:44px}
+#future .lg\:col-span-7>.rounded-2xl,#future .lg\:col-span-5>.rounded-3xl{padding:clamp(16px,2.3vw,24px)}
+#future .lg\:col-span-7>.rounded-2xl>.flex{flex-wrap:wrap;gap:12px}
+#future .lg\:col-span-7>.rounded-2xl>.flex>div{min-width:0}
+#fundtracker>div.flex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#fundtracker>div.flex>*{min-width:0;overflow-wrap:anywhere}
+#fundtracker button,#future button{white-space:normal}
+#shade-central-summary{padding:clamp(16px,2.3vw,24px)}
+#shade-central-funds[hidden]{display:none!important}
+#shade-central-funds:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--shade-home-gap)}
+#shade-central-funds>div:last-child{grid-column:1/-1}
+#eqsummary,#eqcards{gap:var(--shade-home-gap)}
+#eqcards .eq-card{height:100%;min-width:0}
+#eqcards .eq-photo{aspect-ratio:5/4}
+#eqcards .eq-photo-note{min-height:88px;box-sizing:border-box}
+#eqcards .eq-card-body{grid-template-rows:auto minmax(56px,auto) minmax(44px,auto) minmax(36px,auto) minmax(34px,auto) 27px auto auto auto minmax(48px,1fr)}
+#eqcards .eq-card-body .eq-progress{margin:9px 0 8px}
+#eqcards .eq-card-body button{width:100%;align-self:end}
+#donate>.bg-amber-100{margin-top:calc(-1 * var(--shade-home-section));margin-bottom:var(--shade-home-section)}
+#donate>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--shade-home-gap);align-items:stretch}
+#donate>.max-w-7xl>.grid>div{grid-column:auto;display:grid;grid-template-rows:auto 1fr auto auto;gap:16px;align-content:start;padding:clamp(20px,3vw,32px)}
+#donate>.max-w-7xl>.grid>div>a:first-of-type,#donate>.max-w-7xl>.grid>div>button{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+#contact>.max-w-7xl>.grid{gap:var(--shade-home-gap);grid-template-columns: minmax(0,5fr) minmax(0,3fr) minmax(0,4fr)}
+#contact>.max-w-7xl>.grid>div{grid-column:auto;min-width:0}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{gap:12px}
+header .shade-header-row{column-gap:clamp(12px,2vw,24px)}
+header .shade-nav a{padding-inline:2px}
+@media(max-width:1023px){
+ #contact>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contact>.max-w-7xl>.grid>div:first-child{grid-column:1/-1}
+ #contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{max-width:440px}
+}
+@media(max-width:639px){
+ #home .lg\:col-span-7>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .lg\:col-span-7>.flex>a,#home .lg\:col-span-7>.flex>button{width:100%}
+ #home .lg\:col-span-7>.grid>div:last-child{grid-column:1/-1}
+ #home .lg\:col-span-7>.grid>div{gap:8px}
+ #home .lg\:col-span-7>.grid>div>div:first-child{width:34px;height:34px}
+ #shade-central-funds:not([hidden]),#donate>.max-w-7xl>.grid,#contact>.max-w-7xl>.grid{grid-template-columns:minmax(0,1fr)}
+ #eqcards .eq-photo-note{min-height:0}
+ #eqcards .eq-card-body{grid-template-rows:repeat(9,auto) minmax(48px,1fr)}
+ #fundtracker>div.flex{gap:8px}
+ #fundtracker .text-3xl{font-size:clamp(20px,6vw,26px)}
+ #contact>.max-w-7xl>.grid>div:first-child{grid-column:auto}
+ header .shade-nav{gap:0 10px}
+ header .shade-nav a{min-height:44px}
+ #shade-equipment-shortcut{bottom:12px!important;left:12px!important;font-size:12px!important;padding:9px 12px!important}
+ body{padding-bottom:54px}
+}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <div role="status" style="background:#302f26;color:white;padding:14px;text-align:center;font:600 14px system-ui;position:relative;z-index:100">PRIVATE REVIEW COPY — demonstration balances and reservations only. Do not make payments using this preview.</div>
 <!-- Top Emergency Announcement Bar -->
@@ -203,7 +281,7 @@ header .shade-header-row>a span.hidden{display:none!important}
 <!-- Distinct identity of the dialysis initiative -->
 <div class="text-center border-b border-slate-100 pb-5 space-y-2">
 <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-800 border border-emerald-100 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider"><span data-shade-i18n="A healthcare initiative of SHADE Charity Cell">A healthcare initiative of SHADE Charity Cell</span></span>
-<img alt="Actual building of Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan, Kadappadi" class="mx-auto w-full max-w-[420px] h-auto max-h-[300px] object-contain rounded-xl" decoding="async" height="755" loading="lazy" src="assets/dialysis-building.webp" width="805"/>
+<img alt="Actual building of Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan, Kadappadi" class="mx-auto w-full max-w-[420px] h-auto max-h-[300px] object-contain rounded-xl" decoding="async" height="755" fetchpriority="high" loading="eager" src="assets/dialysis-building.webp" width="805"/>
 <p class="text-xs text-slate-500 font-medium">Shihab Thangal Karunya Bhavan, Kadappadi</p>
 </div>
 </div>
@@ -837,7 +915,7 @@ header .shade-header-row>a span.hidden{display:none!important}
 </div>
 <!-- ALPINE JS BILINGUAL DICTIONARY & LOGIC -->
 <script src="assets/original.js"></script>
-<a href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/building.js"></script><script>
+<a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/building.js"></script><script>
 (()=>{'use strict';
 const root=document.getElementById('shade-central-summary'),status=document.getElementById('shade-central-status'),grid=document.getElementById('shade-central-funds'),refresh=document.getElementById('shade-central-refresh');
 let state=null,busy=false;
