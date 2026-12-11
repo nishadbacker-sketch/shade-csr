@@ -141,10 +141,6 @@ section[id],#impact,#contact{scroll-margin-top:12px}
 #fundtracker>div.flex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #fundtracker>div.flex>*{min-width:0;overflow-wrap:anywhere}
 #fundtracker button,#future button{white-space:normal}
-#shade-central-summary{padding:clamp(16px,2.3vw,24px)}
-#shade-central-funds[hidden]{display:none!important}
-#shade-central-funds:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--shade-home-gap)}
-#shade-central-funds>div:last-child{grid-column:1/-1}
 #eqsummary,#eqcards{gap:var(--shade-home-gap)}
 #eqcards .eq-card{height:100%;min-width:0}
 #eqcards .eq-photo{aspect-ratio:5/4}
@@ -152,10 +148,6 @@ section[id],#impact,#contact{scroll-margin-top:12px}
 #eqcards .eq-card-body{grid-template-rows:auto minmax(56px,auto) minmax(44px,auto) minmax(36px,auto) minmax(34px,auto) 27px auto auto auto minmax(48px,1fr)}
 #eqcards .eq-card-body .eq-progress{margin:9px 0 8px}
 #eqcards .eq-card-body button{width:100%;align-self:end}
-#donate>.bg-amber-100{margin-top:calc(-1 * var(--shade-home-section));margin-bottom:var(--shade-home-section)}
-#donate>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--shade-home-gap);align-items:stretch}
-#donate>.max-w-7xl>.grid>div{grid-column:auto;display:grid;grid-template-rows:auto 1fr auto auto;gap:16px;align-content:start;padding:clamp(20px,3vw,32px)}
-#donate>.max-w-7xl>.grid>div>a:first-of-type,#donate>.max-w-7xl>.grid>div>button{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
 #contact>.max-w-7xl>.grid{gap:var(--shade-home-gap);grid-template-columns: minmax(0,5fr) minmax(0,3fr) minmax(0,4fr)}
 #contact>.max-w-7xl>.grid>div{grid-column:auto;min-width:0}
 #contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{gap:12px}
@@ -172,7 +164,6 @@ header .shade-nav a{padding-inline:2px}
  #home .lg\:col-span-7>.grid>div:last-child{grid-column:1/-1}
  #home .lg\:col-span-7>.grid>div{gap:8px}
  #home .lg\:col-span-7>.grid>div>div:first-child{width:34px;height:34px}
- #shade-central-funds:not([hidden]),#donate>.max-w-7xl>.grid,#contact>.max-w-7xl>.grid{grid-template-columns:minmax(0,1fr)}
  #eqcards .eq-photo-note{min-height:0}
  #eqcards .eq-card-body{grid-template-rows:repeat(9,auto) minmax(48px,1fr)}
  #fundtracker>div.flex{gap:8px}
@@ -184,26 +175,7 @@ header .shade-nav a{padding-inline:2px}
  body{padding-bottom:54px}
 }
 </style>
-<style id="shade-verification-design">
-.shade-verification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--shade-home-gap,24px);margin-block:32px 0;align-items:stretch}
-.shade-verification-card.shade-demo-panel{min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;padding:clamp(20px,2.5vw,28px);border:1px solid var(--shade-line,#dfe6d5);background:#fff;box-shadow:0 3px 12px #30332f0a}
-.shade-verification-heading{display:flex;align-items:center;gap:14px;min-height:64px}
-.shade-verification-heading>div{min-width:0}
-.shade-verification-heading h3{margin:4px 0 0;line-height:1.3;font-size:clamp(18px,1.8vw,22px)}
-.shade-verification-icon{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:12px;background:#e7eedc;color:#53643a;font-size:20px}
-.shade-verification-kicker{font-size:10px;font-weight:700;letter-spacing:.065em;color:#53643a;margin:0}
-.shade-verification-description{line-height:1.65;margin:0;min-height:70px}
-.shade-verification-target{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
-.shade-verification-target label{min-width:0;font-weight:600;display:block}
-.shade-verification-target input{display:block;margin-top:6px;height:48px;min-width:0;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe6d5;border-radius:10px;background:#fff}
-.shade-verification-submit{min-height:48px!important;padding:10px 16px;border-radius:10px;background:#53643a;color:white;font-weight:600;font-size:13px;line-height:1.3}
-.shade-verification-queue{flex:1;min-height:84px;border:1px dashed #dfe6d5;border-radius:12px;background:#f8faf5;padding:16px;font-size:13px;color:#5d6658;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-wrap:anywhere}
-.shade-verification-queue>div{background:white}
-.shade-verification-reset{margin-top:auto;min-height:44px!important;padding:10px 14px;border:1px solid #dfe6d5;border-radius:10px;font-size:13px;font-weight:600;color:#53643a;background:#fff;width:100%;text-align:center}
-.shade-verification-reset:hover{background:#f0f4e9}
-@media(max-width:900px){.shade-verification-grid{grid-template-columns:1fr}.shade-verification-description{min-height:0}}
-@media(max-width:420px){.shade-verification-target{grid-template-columns:1fr}.shade-verification-submit{width:100%}.shade-verification-heading{align-items:flex-start}}
-</style><style id="shade-compact-equipment">
+<style id="shade-compact-equipment">
 #eqcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 #eqcards .eq-photo{aspect-ratio:4/3}
 #eqcards .eq-photo img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
@@ -246,7 +218,6 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 @media(max-width:479px){.shade-impact-steps article{padding:12px;gap:8px}.shade-impact-empty{align-items:flex-start;padding:12px}.shade-impact-header h3{font-size:20px}}
 </style></head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
-<div role="status" style="background:#302f26;color:white;padding:14px;text-align:center;font:600 14px system-ui;position:relative;z-index:100">PRIVATE REVIEW COPY — demonstration balances and reservations only. Do not make payments using this preview.</div>
 <!-- Top Emergency Announcement Bar -->
 <div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
 <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
@@ -282,7 +253,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
 <!-- Action CTAs -->
 <div class="shade-header-actions flex items-center gap-3">
-<a class="bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#donate">
+<a class="bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#sponsor-equipment">
 <i class="fa-solid fa-heart text-rose-400"></i>
 <span x-text="t('cta_donate')">Support &amp; Donate</span>
 </a>
@@ -322,7 +293,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 <!-- CTA Buttons -->
 <div class="flex flex-wrap gap-4 pt-4">
-<a class="bg-shadeNavy hover:bg-slate-900 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-shadeNavy/20 transition flex items-center gap-3 text-base" href="#donate">
+<a class="bg-shadeNavy hover:bg-slate-900 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-shadeNavy/20 transition flex items-center gap-3 text-base" href="#sponsor-equipment">
 <i class="fa-solid fa-hand-holding-heart text-shadeLime text-xl"></i>
 <span x-text="t('btn_support')">Support &amp; Donate Now</span>
 </a>
@@ -766,7 +737,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <button @click="fundOpen(sqft * 2500)" class="w-full bg-shadeLime hover:bg-lime-400 text-slate-900 font-extrabold py-3.5 rounded-xl text-center block text-sm transition shadow-lg shadow-shadeLime/20" type="button">
 <span x-text="t('calc_btn')">Sponsor Building Square Feet Now</span>
 </button>
-<div class="border-t border-white/20 pt-5 space-y-3" id="fundtracker"><p class="text-xs uppercase tracking-widest text-shadeLime font-bold"><span data-shade-i18n="Permanent revenue fund · construction collection">Permanent revenue fund · construction collection</span></p><div class="flex justify-between items-end gap-2"><div><p class="text-xs text-slate-300"><span data-shade-i18n="Verified collection (demo)">Verified collection (demo)</span></p><p class="text-3xl font-black" id="fundverified">₹0</p></div><div class="text-right"><p class="text-xs text-slate-300"><span data-shade-i18n="Proposed collection">Proposed collection</span></p><p class="font-bold" id="fundtarget"><span data-shade-i18n="Awaiting approval">Awaiting approval</span></p></div></div><div aria-label="Verified building fund progress" class="h-3 rounded-full bg-white/20 overflow-hidden" id="fundbarouter" role="progressbar"><div class="h-full bg-shadeLime transition-all duration-300" id="fundbar" style="width:0%"></div></div><div class="flex justify-between gap-3 text-xs text-slate-300"><span id="fundpercent"><span data-shade-i18n="Target not set">Target not set</span></span><span id="fundbalance"><span data-shade-i18n="Balance pending target">Balance pending target</span></span></div><p class="text-sm" id="fundpending">Awaiting verification: ₹0</p><p class="text-xs text-slate-300"><span data-shade-i18n="No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.">No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.</span></p><button class="w-full border border-shadeLime rounded-xl py-3 text-shadeLime font-bold" onclick="fundOpen(2500)" type="button"><span data-shade-i18n="Contribute any amount">Contribute any amount</span></button></div></div>
+<div class="border-t border-white/20 pt-5 space-y-3" id="fundtracker"><p class="text-xs uppercase tracking-widest text-shadeLime font-bold"><span data-shade-i18n="Permanent revenue fund · construction collection">Permanent revenue fund · construction collection</span></p><div class="flex justify-between items-end gap-2"><div><p class="text-xs text-slate-300"><span data-central-en="Verified collection" data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം">Verified collection</span></p><p class="text-3xl font-black" id="fundverified">—</p></div><div class="text-right"><p class="text-xs text-slate-300"><span data-shade-i18n="Proposed collection">Proposed collection</span></p><p class="font-bold" id="fundtarget"><span data-shade-i18n="Awaiting approval">Awaiting approval</span></p></div></div><div aria-label="Verified building fund progress" class="h-3 rounded-full bg-white/20 overflow-hidden" id="fundbarouter" role="progressbar"><div class="h-full bg-shadeLime transition-all duration-300" id="fundbar" style="width:0%"></div></div><div class="flex justify-between gap-3 text-xs text-slate-300"><span id="fundpercent"><span data-shade-i18n="Target not set">Target not set</span></span><span id="fundbalance"><span data-shade-i18n="Balance pending target">Balance pending target</span></span></div><p class="text-sm" id="fundpending">—</p><p class="text-xs text-slate-300"><span data-shade-i18n="No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.">No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.</span></p><button class="w-full border border-shadeLime rounded-xl py-3 text-shadeLime font-bold" onclick="fundOpen(2500)" type="button"><span data-shade-i18n="Contribute any amount">Contribute any amount</span></button></div></div>
 </div>
 <!-- Right Visual Render illustration -->
 <div class="lg:col-span-5">
@@ -781,35 +752,18 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 </section>
 <!-- TRANSPARENT DONATION & SPONSORSHIP PORTAL -->
-<section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><h2 class="text-4xl md:text-5xl font-bold mt-4"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></h2><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-5 text-sm text-shadeLime"><span data-shade-i18n="REVIEW PROTOTYPE · Historical quotations · No real payments">REVIEW PROTOTYPE · Historical quotations · No real payments</span></p></div><section id="shade-central-summary" aria-labelledby="shade-central-title" class="mt-6 rounded-2xl border p-6 bg-white">
-<h3 id="shade-central-title" class="text-xl font-bold" data-central-en="Central verified collection" data-central-ml="കേന്ദ്ര സ്ഥിരീകരിച്ച സമാഹരണം">Central verified collection</h3>
-<p id="shade-central-status" class="text-sm mt-2 text-slate-600" role="status">Central verified balances are not available until the ledger is configured.</p>
-<div id="shade-central-funds" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4" hidden></div>
-<p class="text-xs text-slate-600 mt-3" data-central-en="Central figures are separate from the demonstration below. No payment is collected on this page." data-central-ml="കേന്ദ്ര കണക്കുകളും താഴെയുള്ള ഡെമോ കണക്കുകളും വെവ്വേറെയാണ്. ഈ പേജിൽ യഥാർത്ഥ പണം സ്വീകരിക്കുന്നില്ല.">Central figures are separate from the demonstration below. No payment is collected on this page.</p>
-<button id="shade-central-refresh" type="button" class="mt-3 text-sm underline text-shadeNavy" data-central-en="Refresh central figures" data-central-ml="കേന്ദ്ര കണക്കുകൾ പുതുക്കുക">Refresh central figures</button>
-</section><p class="mt-6 text-sm font-bold text-amber-800" data-central-en="Demonstration balances only — not actual donations" data-central-ml="ഡെമോ കണക്കുകൾ മാത്രം — യഥാർത്ഥ സംഭാവനകളല്ല">Demonstration balances only — not actual donations</p><div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6" id="eqsummary"></div><p class="text-sm text-slate-600 mb-5"><span data-shade-i18n="Proposed collection: ₹84,89,000 for 11 selected equipment requirements, including quoted GST. All four quotations total ₹1,74,17,000 before excluding alternatives. Historical prices are subject to supplier reconfirmation and trust approval. Donation figures in this preview are simulation only.">Proposed collection: ₹84,89,000 for 11 selected equipment requirements, including quoted GST. All four quotations total ₹1,74,17,000 before excluding alternatives. Historical prices are subject to supplier reconfirmation and trust approval. Donation figures in this preview are simulation only.</span></p><div class="flex flex-wrap gap-2 items-center mb-6" id="eqfilters"></div><div class="grid gap-4" id="eqcards"></div><div class="shade-verification-grid"><article class="shade-demo-panel shade-verification-card" aria-labelledby="shade-reservation-title"><div class="shade-verification-heading"><span class="shade-verification-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span><div><p class="shade-verification-kicker" data-central-en="EQUIPMENT · DEMONSTRATION" data-central-ml="ഉപകരണങ്ങൾ · ഡെമോ">EQUIPMENT · DEMONSTRATION</p><h3 id="shade-reservation-title" class="text-xl font-bold text-shadeDark"><span data-shade-i18n="Reservation &amp; verification desk">Reservation &amp; verification desk</span></h3></div></div><p class="shade-verification-description text-sm text-slate-600"><span data-shade-i18n="Demo only — reservations are allocated in submission order and expire after 30 minutes. Verify only after bank confirmation. In production this desk must be private and server-controlled.">Demo only — reservations are allocated in submission order and expire after 30 minutes. Verify only after bank confirmation. In production this desk must be private and server-controlled.</span></p><div class="shade-verification-queue" id="eqqueue" aria-live="polite"></div><button class="shade-verification-reset" onclick="eqReset()" type="button"><span data-shade-i18n="Reset demonstration">Reset demonstration</span></button></article><article class="shade-demo-panel shade-verification-card" aria-labelledby="shade-building-title"><div class="shade-verification-heading"><span class="shade-verification-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span><div><p class="shade-verification-kicker" data-central-en="BUILDING FUND · DEMONSTRATION" data-central-ml="കെട്ടിട ഫണ്ട് · ഡെമോ">BUILDING FUND · DEMONSTRATION</p><h3 id="shade-building-title" class="text-xl font-bold text-shadeDark"><span data-shade-i18n="Building fund · verification desk">Building fund · verification desk</span></h3></div></div><p class="shade-verification-description text-sm text-slate-600"><span data-shade-i18n="Local demonstration only. Enter a test construction target and simulate bank-confirmed payments. No real transactions are recorded.">Local demonstration only. Enter a test construction target and simulate bank-confirmed payments. No real transactions are recorded.</span></p><div class="shade-verification-target"><label class="text-sm" for="fundtargetinput"><span data-shade-i18n="Construction target (₹)">Construction target (₹)</span><input class="block border rounded p-2 w-full" id="fundtargetinput" min="1" placeholder="₹ —" step="1" type="number"/></label><button class="shade-verification-submit" onclick="fundSetTarget()" type="button"><span data-shade-i18n="Set demo target">Set demo target</span></button></div><div class="shade-verification-queue" id="fundqueue" aria-live="polite"></div><button class="shade-verification-reset" onclick="fundReset()" type="button"><span data-shade-i18n="Reset building fund demo">Reset building fund demo</span></button></article></div><section id="impact" class="shade-impact-panel" aria-labelledby="shade-impact-title">
+<section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><h2 class="text-4xl md:text-5xl font-bold mt-4"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></h2><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-5 text-sm text-shadeLime"><span data-central-en="Equipment sponsorship · Estimated costs" data-central-ml="ഉപകരണ സ്പോൺസർഷിപ്പ് · കണക്കാക്കിയ ചെലവ്">Equipment sponsorship · Estimated costs</span></p></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6" id="eqsummary"></div><p class="text-sm text-slate-600 mb-5"><span data-central-en="Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval." data-central-ml="11 ഉപകരണങ്ങൾക്കായി ജി.എസ്.ടി ഉൾപ്പെടെ ₹84,89,000 സമാഹരിക്കാൻ ലക്ഷ്യമിടുന്നു. പുതുക്കിയ ക്വട്ടേഷനുകൾക്കും ട്രസ്റ്റിന്റെ അംഗീകാരത്തിനും വിധേയമാണ്.">Proposed collection: ₹84,89,000 for 11 equipment requirements, including quoted GST. Estimated costs are subject to updated supplier quotations and trust approval.</span></p><div class="flex flex-wrap gap-2 items-center mb-6" id="eqfilters"></div><div class="grid gap-4" id="eqcards"></div><section id="impact" class="shade-impact-panel" aria-labelledby="shade-impact-title">
 <div class="shade-impact-header"><span class="shade-impact-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span><div><p class="shade-impact-kicker" data-central-en="TRANSPARENCY & ACCOUNTABILITY" data-central-ml="സുതാര്യതയും ഉത്തരവാദിത്തവും">TRANSPARENCY &amp; ACCOUNTABILITY</p><h3 id="shade-impact-title" class="text-2xl font-bold"><span data-shade-i18n="Your donations in action">Your donations in action</span></h3></div></div>
-<p class="shade-impact-intro"><span data-shade-i18n="Fully funded equipment will appear here with procurement progress, invoice confirmation and actual installation photographs. No equipment is confirmed funded or installed in this preview.">Fully funded equipment will appear here with procurement progress, invoice confirmation and actual installation photographs. No equipment is confirmed funded or installed in this preview.</span></p>
+<p class="shade-impact-intro"><span data-central-en="Follow verified funding, procurement, invoice confirmation and installation updates as they become available." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം, വാങ്ങൽ, ഇൻവോയ്സ്, സ്ഥാപിക്കൽ എന്നിവയുടെ വിവരങ്ങൾ ലഭ്യമാകുമ്പോൾ ഇവിടെ കാണാം.">Follow verified funding, procurement, invoice confirmation and installation updates as they become available.</span></p>
 <div class="shade-impact-steps" aria-label="Planned reporting milestones">
 <article><span aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span><div><h4 data-central-en="Funding completed" data-central-ml="സമാഹരണം പൂർത്തിയായി">Funding completed</h4><p data-central-en="Verified collection meets target" data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണം ലക്ഷ്യത്തിലെത്തുന്നു">Verified collection meets target</p></div></article>
 <article><span aria-hidden="true"><i class="fa-solid fa-box"></i></span><div><h4 data-central-en="Procurement" data-central-ml="ഉപകരണങ്ങൾ വാങ്ങൽ">Procurement</h4><p data-central-en="Purchase progress and updates" data-central-ml="വാങ്ങലിന്റെ പുരോഗതിയും വിവരങ്ങളും">Purchase progress and updates</p></div></article>
 <article><span aria-hidden="true"><i class="fa-solid fa-file-invoice"></i></span><div><h4 data-central-en="Invoice confirmation" data-central-ml="ഇൻവോയ്സ് സ്ഥിരീകരണം">Invoice confirmation</h4><p data-central-en="Verified purchase documentation" data-central-ml="സ്ഥിരീകരിച്ച വാങ്ങൽ രേഖകൾ">Verified purchase documentation</p></div></article>
 <article><span aria-hidden="true"><i class="fa-solid fa-camera"></i></span><div><h4 data-central-en="Installation" data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിക്കൽ">Installation</h4><p data-central-en="Actual installation photographs" data-central-ml="സ്ഥാപിച്ചതിന്റെ യഥാർത്ഥ ചിത്രങ്ങൾ">Actual installation photographs</p></div></article>
 </div>
-<div class="shade-impact-results"><div class="shade-impact-results-heading"><h4 data-central-en="Equipment updates · demonstration" data-central-ml="ഉപകരണ വിവരങ്ങൾ · ഡെമോ">Equipment updates · demonstration</h4></div><div id="eqcompleted" aria-live="polite"></div><div class="shade-impact-empty"><i class="fa-solid fa-box-open" aria-hidden="true"></i><div><strong data-central-en="No fully funded equipment yet in this demo" data-central-ml="ഈ ഡെമോയിൽ സമാഹരണം പൂർത്തിയായ ഉപകരണങ്ങളില്ല">No fully funded equipment yet in this demo</strong><p data-central-en="Updates will appear here when a demonstration target is reached. Actual procurement and installation are not verified." data-central-ml="ഡെമോ ലക്ഷ്യം പൂർത്തിയാകുമ്പോൾ വിവരങ്ങൾ ഇവിടെ കാണാം. യഥാർത്ഥ വാങ്ങലും സ്ഥാപിക്കലും സ്ഥിരീകരിച്ചിട്ടില്ല.">Updates will appear here when a demonstration target is reached. Actual procurement and installation are not verified.</p></div></div></div>
+<div class="shade-impact-results"><div class="shade-impact-results-heading"><h4 data-central-en="Equipment updates" data-central-ml="ഉപകരണ വിവരങ്ങൾ">Equipment updates</h4></div><div id="eqcompleted" aria-live="polite"></div><div class="shade-impact-empty"><i class="fa-solid fa-box-open" aria-hidden="true"></i><div><strong id="impact-empty-title">Verified equipment updates are currently unavailable</strong><p data-central-en="Only confirmed funding and documented equipment updates will be published here." data-central-ml="സ്ഥിരീകരിച്ച സമാഹരണവും രേഖപ്പെടുത്തിയ ഉപകരണ വിവരങ്ങളും മാത്രമേ ഇവിടെ പ്രസിദ്ധീകരിക്കൂ.">Only confirmed funding and documented equipment updates will be published here.</p></div></div></div>
 </section><p class="text-xs text-slate-500 mt-6"><span data-shade-i18n="Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.">Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.</span></p></div></section>
-<dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="eqdialog"><form id="eqform"><h3 class="text-xl font-bold" id="eqtitle"></h3><p class="text-sm mt-2" id="eqavailable"></p><label class="block mt-5 text-sm"><span data-shade-i18n="Amount (₹)">Amount (₹)</span></label><input class="border rounded-lg p-3 w-full mt-1" id="eqamount" min="1" required="" type="number"/><div class="flex flex-wrap gap-2 my-3"><button class="border rounded p-2" onclick="eqAmt(500)" type="button">₹500</button><button class="border rounded p-2" onclick="eqAmt(1000)" type="button">₹1,000</button><button class="border rounded p-2" onclick="eqAmt(5000)" type="button">₹5,000</button><button class="border rounded p-2" onclick="eqAmt(eqRemaining(eqSelected))" type="button"><span data-shade-i18n="Full balance">Full balance</span></button></div><p class="text-xs text-slate-500"><span data-shade-i18n="Reserve first, then continue to the existing UPI / bank payment preview. No actual payment is enabled.">Reserve first, then continue to the existing UPI / bank payment preview. No actual payment is enabled.</span></p><div class="flex gap-2 mt-5"><button class="bg-shadeNavy text-white rounded-lg p-3 flex-1" type="submit"><span data-shade-i18n="Reserve &amp; continue to UPI">Reserve &amp; continue to UPI</span></button><button class="border rounded-lg p-3" onclick="document.getElementById('eqdialog').close()" type="button"><span data-shade-i18n="Cancel">Cancel</span></button></div></form></dialog><dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="funddialog"><form id="fundform"><h3 class="text-xl font-bold"><span data-shade-i18n="Building fund contribution">Building fund contribution</span></h3><p class="text-sm mt-2"><span data-shade-i18n="Direct contribution — no reservation. ₹2,500 per sq.ft or any amount.">Direct contribution — no reservation. ₹2,500 per sq.ft or any amount.</span></p><label class="block mt-4 text-sm"><span data-shade-i18n="Amount (₹)">Amount (₹)</span><input class="border rounded-lg p-3 w-full mt-1" id="fundamount" min="1" required="" step="1" type="number"/></label><div class="flex flex-wrap gap-2 my-3"><button class="border rounded p-2" onclick="fundAmt(2500)" type="button">₹2,500</button><button class="border rounded p-2" onclick="fundAmt(5000)" type="button">₹5,000</button><button class="border rounded p-2" onclick="fundAmt(25000)" type="button">₹25,000</button></div><button class="bg-shadeNavy text-white rounded-lg p-3 w-full" type="submit"><span data-shade-i18n="Continue to UPI preview">Continue to UPI preview</span></button><button class="mt-2 border rounded p-2 w-full" onclick="document.getElementById('funddialog').close()" type="button"><span data-shade-i18n="Cancel">Cancel</span></button></form></dialog><dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="paydialog"><h3 class="text-xl font-bold"><span data-shade-i18n="SHADE UPI / bank transfer">SHADE UPI / bank transfer</span></h3><p class="mt-2 text-sm" id="paydescription"></p><p class="text-3xl font-bold mt-3" id="payamount"></p><div class="bg-slate-50 border rounded-xl p-4 mt-4"><p class="font-bold"><span data-shade-i18n="Existing SHADE payment methods">Existing SHADE payment methods</span></p><p class="text-sm mt-2">GPay / UPI • SBI bank transfer</p><p class="text-xs mt-2 text-slate-600"><span data-shade-i18n="Review only — live QR and payment links are disabled until SHADE verifies account details and the payment integration is approved.">Review only — live QR and payment links are disabled until SHADE verifies account details and the payment integration is approved.</span></p></div><p class="mt-3 text-sm" id="paynote"></p><button class="mt-4 bg-shadeNavy text-white p-3 rounded w-full" onclick="document.getElementById('paydialog').close()" type="button"><span data-shade-i18n="Close preview">Close preview</span></button></dialog>
-<script src="assets/sponsorship.js"></script><section class="py-20 bg-slate-50 shade-section" id="donate"><div class="bg-amber-100 text-amber-900 text-center p-4 text-sm"><span data-shade-i18n="Review copy only — do not use payment details for actual transfers.">Review copy only — do not use payment details for actual transfers.</span></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-16">
-<span class="text-xs font-bold text-rose-600 uppercase tracking-widest block mb-2" x-text="t('donate_sub')">Transparent Support Portal</span>
-<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('donate_title')">Empower Free Healthcare &amp; Save Lives</h2>
-<p class="text-slate-600 mt-3 text-base" x-text="t('donate_desc')">Every rupee directly sustains free dialysis beds, oxygen cylinders, and emergency ambulance operations.</p>
-<div class="w-20 h-1.5 bg-gradient-to-r from-rose-500 to-shadeNavy mx-auto mt-4 rounded-full"></div>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"><div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-sm border space-y-5"><h3 class="text-2xl font-bold"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></h3><p><span data-shade-i18n="Choose equipment and reserve a full or partial amount before using the existing SHADE UPI / bank transfer method. Reservations are first-come, first-served. Only verified payments count as received.">Choose equipment and reserve a full or partial amount before using the existing SHADE UPI / bank transfer method. Reservations are first-come, first-served. Only verified payments count as received.</span></p><a class="block text-center bg-shadeNavy text-white rounded-xl p-4 font-bold" href="#sponsor-equipment"><span data-shade-i18n="Choose equipment &amp; reserve">Choose equipment &amp; reserve</span></a><p class="text-xs text-slate-500"><span data-shade-i18n="The reservation holds your amount for 30 minutes in this preview.">The reservation holds your amount for 30 minutes in this preview.</span></p></div><div class="lg:col-span-5 bg-slate-900 text-white p-8 rounded-3xl space-y-5"><h3 class="text-2xl font-bold"><span data-shade-i18n="Permanent revenue for free dialysis">Permanent revenue for free dialysis</span></h3><p class="text-slate-200"><span data-shade-i18n="Donate directly to the building construction fund, without a reservation or equipment allocation.">Donate directly to the building construction fund, without a reservation or equipment allocation.</span></p><button class="block w-full bg-shadeLime text-slate-900 rounded-xl p-4 font-bold" onclick="fundOpen(2500)" type="button"><span data-shade-i18n="Contribute to building fund">Contribute to building fund</span></button><a class="block text-sm text-shadeLime underline" href="#future"><span data-shade-i18n="View building fund progress">View building fund progress</span></a></div></div>
-</div>
-</section>
+<dialog id="donation-contact" class="rounded-2xl p-6 w-full max-w-md" aria-labelledby="donation-contact-title"><h3 id="donation-contact-title" class="text-xl font-bold" data-central-en="Contact SHADE to contribute" data-central-ml="സംഭാവന നൽകാൻ ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക">Contact SHADE to contribute</h3><p id="donation-contact-fund" class="mt-3 font-semibold"></p><p id="donation-contact-amount" class="text-2xl font-bold mt-2"></p><p class="mt-4 text-sm" data-central-en="Online donation processing is not yet available. Contact SHADE for approved donation instructions." data-central-ml="ഓൺലൈൻ സംഭാവന സംവിധാനം ഇപ്പോൾ ലഭ്യമല്ല. അംഗീകൃത സംഭാവനാ വിവരങ്ങൾക്ക് ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക.">Online donation processing is not yet available. Contact SHADE for approved donation instructions.</p><a class="block mt-4 p-3 rounded-xl text-center bg-shadeNavy text-white font-bold" href="tel:+919846217070">+91 984 621 70 70</a><a class="block mt-2 p-3 rounded-xl text-center border" href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a><button class="mt-4 w-full p-3 border rounded-xl" type="button" onclick="document.getElementById('donation-contact').close()" data-central-en="Close" data-central-ml="അടയ്ക്കുക">Close</button></dialog>
 <!-- FOOTER & CONTACT -->
 <footer class="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-800" id="contact">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -850,8 +804,8 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 <li><a class="hover:text-shadeLime transition" href="#dialysis" x-text="t('nav_dialysis')">Pookoya Thangal Dialysis Center</a></li>
 <li><a class="hover:text-shadeLime transition" href="#diagnostics" x-text="t('nav_diagnostics')">Diagnostic Wing</a></li>
 <li><a class="hover:text-shadeLime transition" href="#future" x-text="t('nav_future')">Future Vision</a></li>
-<li><a class="hover:text-shadeLime transition" href="#donate" x-text="t('cta_donate')">Support &amp; Donate</a></li>
-<li><a href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a></li></ul>
+<li><a class="hover:text-shadeLime transition" href="#sponsor-equipment" x-text="t('cta_donate')">Support &amp; Donate</a></li>
+<li><a href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a></li><li><a class="hover:text-shadeLime" href="donations.php?admin=1" data-central-en="Admin login" data-central-ml="അഡ്മിൻ ലോഗിൻ">Admin login</a></li></ul>
 </div>
 <!-- Col 3: Contact Info -->
 <div class="lg:col-span-4 space-y-3">
@@ -883,66 +837,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 </div>
 </footer>
-<!-- INTERACTIVE SERVICE / ASSISTANCE REQUEST MODAL -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" style="display: none;" x-cloak="" x-show="modalOpen" x-transition.opacity="">
-<div @click.away="modalOpen = false" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 text-slate-800 relative">
-<button @click="modalOpen = false" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 text-xl font-bold">
-<i class="fa-solid fa-xmark"></i>
-</button>
-<!-- Modal Header -->
-<div>
-<span class="text-xs font-bold text-shadeCyan uppercase tracking-widest block mb-1">SHADE Patient &amp; Community Portal</span>
-<h3 class="text-2xl font-extrabold text-slate-900" x-text="requestCategory === 'blood' ? 'Register as Blood Donor / Request Blood' : 'Submit Assistance / Service Request'"></h3>
-</div>
-<!-- Form -->
-<form @submit.prevent="submitForm()" class="space-y-4">
-<div>
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Service Required</label>
-<select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" x-model="requestCategory">
-<option value="dialysis">Free Dialysis Bed Registration (Pookoya Thangal Center)</option>
-<option value="ambulance">24/7 Free Ambulance Service</option>
-<option value="transport">Dialysis Alto Transport Pickup/Drop</option>
-<option value="equipment">Medical Equipment Bank (Wheelchair, Oxygen, Beds)</option>
-<option value="blood">Emergency Blood Donation / Donor Registration</option>
-<option value="general">Other Healthcare / Welfare Support</option>
-</select>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name / രോഗിയുടെ പേര്</label>
-<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Enter full name" required="" type="text"/>
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number / ഫോൺ</label>
-<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="10-digit Mobile Number" required="" type="tel"/>
-</div>
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Location / Address (സ്ഥലം)</label>
-<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Panchayat / Village / Landmark" required="" type="text"/>
-</div>
-<div x-show="requestCategory === 'blood'">
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Blood Group (രക്തഗ്രൂപ്പ്)</label>
-<select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none">
-<option>A +ve</option><option>A -ve</option>
-<option>B +ve</option><option>B -ve</option>
-<option>O +ve</option><option>O -ve</option>
-<option>AB +ve</option><option>AB -ve</option>
-</select>
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Details / Additional Information</label>
-<textarea class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Specify medical condition, urgency, or equipment needed..." rows="3"></textarea>
-</div>
-<div class="pt-2">
-<button class="w-full bg-shadeNavy hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm" type="submit">
-<i class="fa-solid fa-paper-plane"></i>
-<span>Submit Request / സമർപ്പിക്കുക</span>
-</button>
-</div>
-</form>
-</div>
-</div>
+<!-- Service contact --><div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75" style="display:none" x-cloak x-show="modalOpen" x-transition.opacity><div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4" @click.away="modalOpen=false"><h3 class="text-xl font-bold" data-central-en="Contact SHADE for assistance" data-central-ml="സഹായത്തിനായി ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക">Contact SHADE for assistance</h3><p class="text-sm" data-central-en="Please contact SHADE directly to request healthcare or community services." data-central-ml="ആരോഗ്യ സേവനങ്ങൾക്കും സാമൂഹിക സഹായത്തിനും ഷെയ്‌ഡുമായി നേരിട്ട് ബന്ധപ്പെടുക.">Please contact SHADE directly to request healthcare or community services.</p><a class="block p-3 text-center bg-shadeNavy text-white rounded-xl" href="tel:+919846217070">+91 984 621 70 70</a><a class="block p-3 text-center border rounded-xl" href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a><button class="w-full border rounded-xl p-3" @click="modalOpen=false" data-central-en="Close" data-central-ml="അടയ്ക്കുക">Close</button></div></div>
 <!-- DIALYSIS DETAILED INFO MODAL -->
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" style="display: none;" x-cloak="" x-show="modalDialysisOpen" x-transition.opacity="">
 <div @click.away="modalDialysisOpen = false" class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 text-slate-800 relative">
@@ -985,57 +880,5 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 <!-- ALPINE JS BILINGUAL DICTIONARY & LOGIC -->
 <script src="assets/original.js"></script>
-<a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/building.js"></script><script>
-(()=>{'use strict';
-const root=document.getElementById('shade-central-summary'),status=document.getElementById('shade-central-status'),grid=document.getElementById('shade-central-funds'),refresh=document.getElementById('shade-central-refresh');
-let state=null,busy=false;
-const isML=()=>document.documentElement.lang==='ml';
-const label=(en,ml)=>isML()?ml:en;
-const money=n=>'₹'+n.toLocaleString('en-IN');
-const integer=n=>Number.isSafeInteger(n)&&n>=0;
-const ids=['US','XR','EC','TM','CH','HA','EL','HO','SE','NE','SU','BUILD'];
-function render(){
- document.querySelectorAll('[data-central-en]').forEach(e=>e.textContent=isML()?e.dataset.centralMl:e.dataset.centralEn);
- grid.replaceChildren();grid.hidden=true;
- if(busy){status.textContent=label('Checking central ledger availability…','കേന്ദ്ര ലെഡ്ജർ ലഭ്യത പരിശോധിക്കുന്നു…');return;}
- if(!state){status.textContent=label('Central verified balances are not available. No real collection figure is displayed.','കേന്ദ്ര സ്ഥിരീകരിച്ച കണക്കുകൾ ലഭ്യമല്ല. യഥാർത്ഥ സമാഹരണ കണക്കുകൾ പ്രദർശിപ്പിക്കുന്നില്ല.');return;}
- status.textContent=label('Central bank-verified figures • refreshed ','ബാങ്ക് സ്ഥിരീകരിച്ച കേന്ദ്ര കണക്കുകൾ • പുതുക്കിയത് ')+state.updated.toLocaleString(isML()?'ml-IN':'en-IN');
- const equipment=state.funds.filter(f=>f.id!=='BUILD'),building=state.funds.find(f=>f.id==='BUILD');
- const total=equipment.reduce((a,f)=>a+f.proposed_target,0),verified=equipment.reduce((a,f)=>a+f.verified,0),pending=equipment.reduce((a,f)=>a+f.pending,0);
- for(const [name,target,v,p] of [[label('Equipment fund','ഉപകരണ ഫണ്ട്'),total,verified,pending],[label('Permanent revenue building fund','സ്ഥിര വരുമാന കെട്ടിട ഫണ്ട്'),building.proposed_target,building.verified,building.pending]]){
-  const card=document.createElement('article');card.className='rounded-xl border p-4';
-  const heading=document.createElement('h4');heading.className='font-bold';heading.textContent=name;card.append(heading);
-  const value=document.createElement('p');value.className='text-xl font-bold mt-2';value.textContent=money(v);card.append(value);
-  const targetText=document.createElement('p');targetText.className='text-sm';targetText.textContent=label('Proposed target: ','നിർദ്ദിഷ്ട ലക്ഷ്യം: ')+(target===null?label('Awaiting approval','അംഗീകാരം കാത്തിരിക്കുന്നു'):money(target));card.append(targetText);
-  if(target!==null&&target>0){const bar=document.createElement('progress');bar.max=target;bar.value=Math.min(v,target);bar.style.cssText='width:100%;accent-color:#71834B';bar.setAttribute('aria-label',name);card.append(bar);}
-  const pendingText=document.createElement('p');pendingText.className='text-xs text-slate-600';pendingText.textContent=label('Awaiting verification: ','സ്ഥിരീകരണം ബാക്കി: ')+money(p);card.append(pendingText);grid.append(card);
- }
- const equipmentDetails=document.createElement('div');equipmentDetails.className='col-span-full rounded-xl border p-4';
- const eqTitle=document.createElement('h4');eqTitle.className='font-bold mb-3';eqTitle.textContent=label('Verified progress by equipment','ഉപകരണങ്ങൾ തിരിച്ചുള്ള സ്ഥിരീകരിച്ച പുരോഗതി');equipmentDetails.append(eqTitle);
- for(const f of equipment){
-  const item=typeof eqItems!=='undefined'?eqItems.find(i=>i.id===f.id):null;
-  const name=item?(typeof tr==='function'?tr(item.name):item.name):f.id;
-  const line=document.createElement('div');line.className='mb-4';
-  const caption=document.createElement('p');caption.className='text-sm font-semibold';caption.textContent=name;line.append(caption);
-  const amounts=document.createElement('p');amounts.className='text-xs text-slate-600';amounts.textContent=money(f.verified)+' / '+money(f.proposed_target)+' · '+label('Reserved: ','റിസർവ് ചെയ്തത്: ')+money(f.pending);line.append(amounts);
-  const bar=document.createElement('progress');bar.max=f.proposed_target;bar.value=Math.min(f.verified,f.proposed_target);bar.style.cssText='width:100%;accent-color:#71834B';bar.setAttribute('aria-label',name);line.append(bar);equipmentDetails.append(line);
- }
- grid.append(equipmentDetails);
- grid.hidden=false;
-}
-async function load(){
- if(busy)return;busy=true;refresh.disabled=true;render();
- try{
-  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);let res;try{res=await fetch('donations.php?summary=1',{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal});}finally{clearTimeout(timeout);}
-  if(!res.ok)throw Error('Unavailable');const data=await res.json();
-  if(data.mode!=='central-ledger'||!Array.isArray(data.funds)||data.funds.length!==ids.length||!ids.every(id=>data.funds.filter(f=>f.id===id).length===1)||!data.funds.every(f=>integer(f.verified)&&integer(f.pending)&&(f.id==='BUILD'&&f.proposed_target===null||integer(f.proposed_target)&&f.proposed_target>0)))throw Error('Invalid response');
-  state={funds:data.funds,updated:new Date()};
- }catch(e){state=null;}finally{busy=false;refresh.disabled=false;render();}
-}
-refresh.addEventListener('click',load);
-new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-load();setInterval(()=>{if(!document.hidden)load()},60000);
-const header=document.querySelector('header');if(header&&typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(Math.ceil(header.getBoundingClientRect().height)+12)+'px';}).observe(header);}
-})();
-</script></body>
+<a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/public-donations.js"></script></body>
 </html>
