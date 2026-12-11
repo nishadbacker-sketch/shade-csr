@@ -225,7 +225,25 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #diagnostics{scroll-margin-top:12px}
 @media(max-width:639px){.shade-expansion-grid{grid-template-columns:1fr}}
 @media(max-width:479px){#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{grid-template-rows:repeat(10,auto) minmax(44px,1fr)}#eqcards .eq-purpose{min-height:0}}
-</style></head>
+</style><style id="shade-journey-styles">
+#shade-journey{padding:36px 0 40px;background:#f8faf5;border-top:1px solid #e3e9da;border-bottom:1px solid #e3e9da}
+#shade-journey .journey-heading{text-align:center;margin:0 0 26px}
+#shade-journey .journey-heading h2{font-size:clamp(1.4rem,2vw,1.8rem);font-weight:800;color:#283e31;margin:0}
+#shade-journey .journey-heading p{font-size:.82rem;color:#64705d;margin:5px 0 0}
+#shade-journey .journey-scroll{overflow-x:auto;padding:4px 1px 12px;scrollbar-width:thin;scrollbar-color:#a8b68c transparent}
+#shade-journey .journey-track{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-width:880px;margin:0;padding:0;position:relative;gap:0}
+#shade-journey .journey-track:before{content:"";position:absolute;top:13px;left:8.333%;right:8.333%;height:2px;background:#b6c4a0}
+#shade-journey .journey-track li{position:relative;text-align:center;padding:0 10px;min-width:0;scroll-snap-align:start}
+#shade-journey .journey-dot{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:3px solid #f8faf5;background:#70844e;color:white;border-radius:50%;margin:0 auto 13px;font-size:10px;font-weight:800;position:relative;box-shadow:0 0 0 1px #a2b38a}
+#shade-journey .journey-track li:last-child .journey-dot{background:#283e31}
+#shade-journey .journey-date{display:block;font-size:.92rem;font-weight:800;color:#536a38;margin-bottom:4px;line-height:1.4}
+#shade-journey h3{font-weight:700;color:#283e31;font-size:.86rem;line-height:1.45;margin:0 0 6px}
+#shade-journey .journey-description{font-size:.76rem;line-height:1.6;color:#596653;margin:0}
+#shade-journey .journey-hint{display:none;text-align:center;color:#64705d;font-size:.72rem;margin:4px 0 0}
+@media(max-width:900px){#shade-journey .journey-scroll{scroll-snap-type:x proximity}#shade-journey .journey-track{min-width:1080px}#shade-journey .journey-hint{display:block}}
+@media(max-width:480px){#shade-journey{padding:28px 0}#shade-journey .journey-heading{margin-bottom:20px}#shade-journey .journey-track li{padding:0 12px}}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
 <div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
@@ -438,6 +456,19 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 </div>
 </div>
 </section>
+<!-- SHADE horizontal historical timeline -->
+<section id="shade-journey" class="shade-section" aria-labelledby="shade-journey-title">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="journey-heading"><h2 id="shade-journey-title" data-central-en="SHADE's journey" data-central-ml="ഷെയ്‌ഡിന്റെ യാത്ര">SHADE's journey</h2><p data-central-en="Milestones of compassion and community service" data-central-ml="കാരുണ്യത്തിന്റെയും സാമൂഹിക സേവനത്തിന്റെയും നാഴികക്കല്ലുകൾ">Milestones of compassion and community service</p></div>
+<div class="journey-scroll" tabindex="0" role="region" aria-labelledby="shade-journey-title"><ol class="journey-track">
+<li><span class="journey-dot" aria-hidden="true">1</span><span class="journey-date" data-central-en="2013" data-central-ml="2013">2013</span><h3 data-central-en="Foundation" data-central-ml="സ്ഥാപനം">Foundation</h3><p class="journey-description" data-central-en="SHADE Charity Cell established on 10 September 2013." data-central-ml="2013 സെപ്റ്റംബർ 10-ന് ഷെയ്‌ഡ് ചാരിറ്റി സെൽ സ്ഥാപിതമായി.">SHADE Charity Cell established on 10 September 2013.</p></li>
+<li><span class="journey-dot" aria-hidden="true">2</span><span class="journey-date" data-central-en="2015" data-central-ml="2015">2015</span><h3 data-central-en="Ambulance service" data-central-ml="ആംബുലൻസ് സേവനം">Ambulance service</h3><p class="journey-description" data-central-en="Free emergency ambulance support introduced." data-central-ml="സൗജന്യ അടിയന്തര ആംബുലൻസ് സേവനം ആരംഭിച്ചു.">Free emergency ambulance support introduced.</p></li>
+<li><span class="journey-dot" aria-hidden="true">3</span><span class="journey-date" data-central-en="2018" data-central-ml="2018">2018</span><h3 data-central-en="Infrastructure development" data-central-ml="അടിസ്ഥാന സൗകര്യ വികസനം">Infrastructure development</h3><p class="journey-description" data-central-en="Acquisition of 31 cents of land and commencement of the building project." data-central-ml="31 സെന്റ് ഭൂമി ഏറ്റെടുത്ത് കെട്ടിട നിർമാണത്തിന് തുടക്കം കുറിച്ചു.">Acquisition of 31 cents of land and commencement of the building project.</p></li>
+<li><span class="journey-dot" aria-hidden="true">4</span><span class="journey-date" data-central-en="Karunya Bhavan" data-central-ml="കാരുണ്യ ഭവൻ">Karunya Bhavan</span><h3 data-central-en="Facility completed" data-central-ml="കെട്ടിടം പൂർത്തീകരിച്ചു">Facility completed</h3><p class="journey-description" data-central-en="Completion of the 8,000 sq.ft. two-storey facility." data-central-ml="8,000 ചതുരശ്ര അടി വിസ്തീർണമുള്ള ഇരുനില കെട്ടിടം പൂർത്തീകരിച്ചു.">Completion of the 8,000 sq.ft. two-storey facility.</p></li>
+<li><span class="journey-dot" aria-hidden="true">5</span><span class="journey-date" data-central-en="Free dialysis" data-central-ml="സൗജന്യ ഡയാലിസിസ്">Free dialysis</span><h3 data-central-en="Dialysis initiative" data-central-ml="ഡയാലിസിസ് പദ്ധതി">Dialysis initiative</h3><p class="journey-description" data-central-en="Development of the 10-bed Pookoya Thangal Dialysis Center." data-central-ml="10 കിടക്കകളുള്ള പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ സജ്ജമാക്കി.">Development of the 10-bed Pookoya Thangal Dialysis Center.</p></li>
+<li><span class="journey-dot" aria-hidden="true">6</span><span class="journey-date" data-central-en="Future vision" data-central-ml="ഭാവി ദർശനം">Future vision</span><h3 data-central-en="Sustainable healthcare" data-central-ml="സുസ്ഥിര ആരോഗ്യപരിചരണം">Sustainable healthcare</h3><p class="journey-description" data-central-en="Proposed diagnostic facilities and permanent revenue through the commercial complex." data-central-ml="രോഗനിർണയ സൗകര്യങ്ങളും വാണിജ്യ സമുച്ചയത്തിലൂടെ സ്ഥിര വരുമാനവും ലക്ഷ്യമിടുന്നു.">Proposed diagnostic facilities and permanent revenue through the commercial complex.</p></li>
+</ol></div><p class="journey-hint" data-central-en="Swipe to view all milestones" data-central-ml="എല്ലാ നാഴികക്കല്ലുകളും കാണാൻ വശത്തേക്ക് നീക്കുക">Swipe to view all milestones</p>
+</div></section>
 <!-- ONGOING PROJECTS & CORE SERVICES -->
 <section class="py-20 bg-slate-50 shade-section" id="services">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
