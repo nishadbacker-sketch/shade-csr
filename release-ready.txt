@@ -1,0 +1,2 @@
+SHADE CSR refined review release v2.
+This marker enables review routing only. No real donations are enabled.

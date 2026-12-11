@@ -1,0 +1,79 @@
+[
+  {
+    "model": "SonoScape P25 Elite",
+    "primary": "assets/equipment-us-fallback.webp",
+    "fallback": "assets/equipment-us-fallback.webp",
+    "source": "https://rus-medteh.ru/ultrazvukovaya-sistema-p25-elite/",
+    "local_photo": true
+  },
+  {
+    "model": "Agfa DR",
+    "primary": "https://www.itnonline.com/sites/default/files/X0000_AGFA_DR%20400_0.JPG",
+    "fallback": "assets/equipment-xr-fallback.svg",
+    "source": "https://www.itnonline.com/content/agfa-healthcare-and-hitachi-medical-systems-america-partner-us-market",
+    "local_photo": false
+  },
+  {
+    "model": "BPL",
+    "primary": "https://www.bplmedicaltechnologies.com/distributor/upload/product/image/original/258/CARDIFIT-GENX-12i-Top-2-1748344713.png",
+    "fallback": "assets/equipment-ec-fallback.svg",
+    "source": "https://www.bplmedicaltechnologies.com/product-details/ecgs/resting-ecg/bpl-cardiart-genx-12i/",
+    "local_photo": false
+  },
+  {
+    "model": "Schiller Colt",
+    "primary": "https://cdn.moglix.com/p/fAFtUv2a7t3GF-xxlarge.jpg",
+    "fallback": "assets/equipment-tm-fallback.svg",
+    "source": "https://www.moglix.com/schiller-cardiovit-cs-10-web-enabled-stress-test-system-with-colt-treadmill/mp/msng9vnw0jpdkp",
+    "local_photo": false
+  },
+  {
+    "model": "Florentine 200 Pro",
+    "primary": "assets/equipment-ch-fallback.webp",
+    "fallback": "assets/equipment-ch-fallback.webp",
+    "source": "https://www.abaxisindia.com/products",
+    "local_photo": true
+  },
+  {
+    "model": "Mindray BC 5150",
+    "primary": "assets/equipment-ha-fallback.webp",
+    "fallback": "assets/equipment-ha-fallback.webp",
+    "source": "https://www.icenteco.com/products/mindray-bc%E2%80%915150-5-part-differential-hematology-analyzer-high-efficiency-cbc-diff-blood-testing-system-for-labs",
+    "local_photo": true
+  },
+  {
+    "model": "Abalyte 6",
+    "primary": "assets/equipment-el-fallback.webp",
+    "fallback": "assets/equipment-el-fallback.webp",
+    "source": "https://www.abaxisindia.com/products",
+    "local_photo": true
+  },
+  {
+    "model": "CL 900I",
+    "primary": "assets/equipment-ho-fallback.webp",
+    "fallback": "assets/equipment-ho-fallback.webp",
+    "source": "https://www.mindray.com/en/events/medlabme",
+    "local_photo": true
+  },
+  {
+    "model": "Abachem 300",
+    "primary": "assets/equipment-se-fallback.webp",
+    "fallback": "assets/equipment-se-fallback.webp",
+    "source": "https://www.abaxisindia.com/products",
+    "local_photo": true
+  },
+  {
+    "model": "Agappe Mispa i3",
+    "primary": "https://d3edssu4vf7j1p.cloudfront.net/images/detailed/79/Agappe_Mispa_i3_Automated_Protein_Analyzer_1.jpg?t=1735191977",
+    "fallback": "assets/equipment-ne-fallback.svg",
+    "source": "https://www.hospitalstore.com/agappe-mispa-i3-automated-protein-analyzer/",
+    "local_photo": false
+  },
+  {
+    "model": "Estimated package",
+    "primary": "https://www.eppendorf.com/product-media/img/global/115736/Liquid-Handling_Flyout-Laboratory-Consumables_product.jpg?height=1080&impolicy=fixed&width=1440",
+    "fallback": "assets/equipment-su-fallback.svg",
+    "source": "https://www.eppendorf.com/us-en/Products-c-WebP-H-635425",
+    "local_photo": false
+  }
+]

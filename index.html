@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHADE Charity Cell | Kadappadi — Pookoya Thangal Dialysis Center</title>
+<meta content="SHADE Charity Cell, Kadappadi, Peruvallur — community welfare, healthcare support and the Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan." name="description"/>
+<!-- Tailwind CSS -->
+
+<!-- Tailwind Config for Custom Palette -->
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&amp;family=Inter:wght@300;400;500;600;700;800&amp;family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- FontAwesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Alpine.js -->
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+        .brand-logo-image { display:block; height:auto; max-width:100%; object-fit:contain; }
+        .gradient-logo-leaf1 { fill: url(#grad1); }
+        .gradient-logo-leaf2 { fill: url(#grad2); }
+        .gradient-logo-leaf3 { fill: url(#grad3); }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(rgba(167,217,74,.42) 0.5px, transparent 0.5px), radial-gradient(rgba(183,189,88,.30) 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-opacity: 0.15;
+        }
+        /* Hide scrollbars for slick UX */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+        /* Official SHADE Charity Cell identity palette */
+        :root {
+            --shade-olive: #71834B;
+            --shade-lime: #A7D94A;
+            --shade-sage: #8FA66B;
+            --shade-muted-olive: #B7BD58;
+            --shade-charcoal: #30332F;
+            --shade-grey: #74796F;
+        }
+        body { color: var(--shade-charcoal); }
+        a { accent-color: var(--shade-olive); }
+        .hero-pattern {
+            background-color: #F7F9F3;
+            background-image:
+              radial-gradient(rgba(167,217,74,.28) .6px, transparent .6px),
+              radial-gradient(rgba(183,189,88,.22) .6px, #F7F9F3 .6px);
+        }
+        /* Replace the former blue, cyan and emerald brand accents */
+        .text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800,
+        .text-indigo-500, .text-indigo-600, .text-indigo-700,
+        .text-sky-500, .text-sky-600, .text-sky-700 { color: var(--shade-olive) !important; }
+        .text-cyan-500, .text-cyan-600, .text-cyan-700,
+        .text-teal-500, .text-teal-600, .text-teal-700,
+        .text-emerald-500, .text-emerald-600, .text-emerald-700 { color: #71834B !important; }
+        .bg-blue-500, .bg-blue-600, .bg-blue-700,
+        .bg-indigo-500, .bg-indigo-600, .bg-sky-500, .bg-sky-600,
+        .bg-cyan-500, .bg-cyan-600 { background-color: var(--shade-olive) !important; }
+        .bg-emerald-500, .bg-emerald-600, .bg-teal-500, .bg-teal-600 { background-color: var(--shade-sage) !important; }
+        .bg-lime-400, .bg-lime-500, .bg-green-400 { background-color: var(--shade-lime) !important; }
+        .border-blue-100, .border-blue-200, .border-indigo-100, .border-sky-100,
+        .border-cyan-100, .border-teal-100, .border-emerald-100,
+        .border-emerald-200 { border-color: #DCE6CE !important; }
+        .bg-blue-50, .bg-indigo-50, .bg-sky-50, .bg-cyan-50,
+        .bg-teal-50, .bg-emerald-50, .bg-green-50 { background-color: #F0F4E9 !important; }
+        .bg-blue-100, .bg-indigo-100, .bg-sky-100, .bg-cyan-100,
+        .bg-teal-100, .bg-emerald-100, .bg-green-100 { background-color: #E7EEDC !important; }
+        .text-slate-900, .text-gray-900 { color: var(--shade-charcoal); }
+        .text-slate-500, .text-slate-600, .text-gray-500, .text-gray-600 { color: var(--shade-grey); }
+        .from-blue-600, .from-indigo-600, .from-sky-600, .from-cyan-600 {
+            --tw-gradient-from: #71834B var(--tw-gradient-from-position) !important;
+            --tw-gradient-to: rgb(113 131 75 / 0) var(--tw-gradient-to-position) !important;
+        }
+        .to-blue-700, .to-indigo-700, .to-sky-700, .to-cyan-700 {
+            --tw-gradient-to: #30332F var(--tw-gradient-to-position) !important;
+        }
+        .from-emerald-500, .from-teal-500 {
+            --tw-gradient-from: #8FA66B var(--tw-gradient-from-position) !important;
+        }
+        .to-emerald-600, .to-teal-600 {
+            --tw-gradient-to: #71834B var(--tw-gradient-to-position) !important;
+        }
+        .focus\:ring-blue-500:focus, .focus\:ring-indigo-500:focus {
+            --tw-ring-color: #A7D94A !important;
+        }
+        button, input, select, textarea { accent-color: var(--shade-olive); }
+
+    </style>
+<meta content="noindex,nofollow" name="robots"/><link href="assets/shade.css" rel="stylesheet"/></head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
+<div role="status" style="background:#302f26;color:white;padding:14px;text-align:center;font:600 14px system-ui;position:relative;z-index:100">PRIVATE REVIEW COPY — demonstration balances and reservations only. Do not make payments using this preview.</div>
+<!-- Top Emergency Announcement Bar -->
+<div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
+<div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+<div class="flex items-center gap-3">
+<span class="bg-shadeEmerald text-slate-900 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">Reg. No: 697/14</span>
+<span class="hidden sm:inline text-slate-300">Shihab Thangal Alliance for Development and Empowerment</span>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<a class="hover:text-shadeLime transition flex items-center gap-1.5 font-bold" href="tel:9846217070">
+<i aria-hidden="true" class="fa-solid fa-phone-volume text-shadeLime animate-pulse"></i>
+<span x-text="lang === 'en' ? '24/7 Helpline: +91 984 621 70 70' : '24/7 ഹെൽപ്പ് ലൈൻ: 9846217070'"></span>
+</a>
+<button @click="toggleLanguage()" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1 text-shadeLime transition">
+<i class="fa-solid fa-globe"></i>
+<span x-text="lang === 'en' ? 'മലയാളം' : 'English'"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Navigation Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Parent organisation: exact SHADE Charity Cell logo -->
+<a aria-label="SHADE Charity Cell Kadappadi home" class="flex items-center group flex-shrink-0" href="#home">
+<img alt="SHADE Charity Cell logo" class="h-[68px] w-[68px] sm:h-[76px] sm:w-[76px] object-contain flex-shrink-0" decoding="async" height="1254" src="assets/shade-logo.webp" width="1254"/>
+<span class="hidden xl:block ml-3 text-[10px] leading-tight font-semibold tracking-wide text-slate-500"><span data-shade-i18n="THE PARENT CHARITABLE ORGANISATION">THE PARENT CHARITABLE ORGANISATION</span></span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="shade-nav">
+<a class="hover:text-shadeNavy transition" href="#about" x-text="t('nav_about')">About SHADE</a>
+<a class="hover:text-shadeNavy transition" href="#services" x-text="t('nav_services')">Ongoing Services</a>
+<a class="hover:text-shadeNavy transition" href="#dialysis" x-text="t('nav_dialysis')">Pookoya Thangal Dialysis Center</a>
+<a class="hover:text-shadeNavy transition" href="#diagnostics" x-text="t('nav_diagnostics')">Diagnostic Wing</a>
+<a class="hover:text-shadeNavy transition" href="#future" x-text="t('nav_future')">Future Vision</a>
+<a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
+<!-- Action CTAs -->
+<div class="hidden lg:flex items-center gap-3">
+<button @click="openModal('request')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+<i class="fa-solid fa-hand-holding-medical text-shadeNavy"></i>
+<span x-text="t('cta_request')">Request Assistance</span>
+</button>
+<a class="bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#donate">
+<i class="fa-solid fa-heart text-rose-400"></i>
+<span x-text="t('cta_donate')">Support &amp; Donate</span>
+</a>
+</div>
+<!-- Mobile Menu Button -->
+<button @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Open navigation" class="shade-menu-toggle text-slate-700 p-2">
+<i :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'" class="fa-solid text-xl"></i>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer Navigation -->
+<div class="shade-mobile-nav bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3" x-cloak="" x-show="mobileMenuOpen" x-transition="">
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#about" x-text="t('nav_about')">About SHADE</a>
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#services" x-text="t('nav_services')">Ongoing Services</a>
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#dialysis" x-text="t('nav_dialysis')">Pookoya Thangal Dialysis Center</a>
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#diagnostics" x-text="t('nav_diagnostics')">Diagnostic Wing</a>
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#future" x-text="t('nav_future')">Future Vision</a>
+<a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#impact"><span data-shade-i18n="Our Impact">Our Impact</span></a><a @click="mobileMenuOpen=false" class="block py-2 text-slate-700 font-semibold" href="#contact"><span data-shade-i18n="Contact">Contact</span></a><div class="pt-4 flex flex-col gap-2">
+<button @click="openModal('request'); mobileMenuOpen=false;" class="w-full bg-slate-100 text-slate-900 py-3 rounded-xl font-bold text-center">
+<i class="fa-solid fa-hand-holding-medical text-shadeNavy mr-2"></i> <span x-text="t('cta_request')">Request Assistance</span>
+</button>
+<a @click="mobileMenuOpen=false" class="w-full bg-shadeNavy text-white py-3 rounded-xl font-bold text-center" href="#donate">
+<i class="fa-solid fa-heart text-rose-400 mr-2"></i> <span x-text="t('cta_donate')">Support &amp; Donate</span>
+</a>
+</div>
+</div>
+</header>
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden hero-pattern pt-12 pb-20 md:pt-20 md:pb-32 shade-section" id="home">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Text Header -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-shadeEmerald animate-ping"></span>
+<span x-text="t('hero_badge')">10+ Years of Humanitarian Service in Malappuram</span>
+</div>
+<h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
+<span class="block text-shadeNavy" x-text="t('hero_title1')">A Decade of Holding Hands</span>
+<span class="block bg-gradient-to-r from-shadeNavy via-shadeCyan to-shadeEmerald bg-clip-text text-transparent" x-text="t('hero_title2')">With the Helpless — Moving Forward</span>
+</h1>
+<p class="text-slate-600 text-base md:text-lg max-w-2xl leading-relaxed font-normal" x-text="t('hero_desc')">Shihab Thangal Alliance for Development and Empowerment (SHADE) Charity Cell is the parent charitable organisation serving underprivileged communities in Peruvallur, Kadappadi. Its healthcare initiatives include the Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan.</p>
+<!-- Key Feature Badges Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold">10</div>
+<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_beds')">Free Dialysis Beds</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold">24/7</div>
+<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_ambulance')">Free Emergency Ambulance</div>
+</div>
+<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center gap-3 col-span-2 sm:col-span-1">
+<div class="w-10 h-10 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center text-lg font-bold">10+</div>
+<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_years')">Years of Service</div>
+</div>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap gap-4 pt-4">
+<a class="bg-shadeNavy hover:bg-slate-900 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-shadeNavy/20 transition flex items-center gap-3 text-base" href="#donate">
+<i class="fa-solid fa-hand-holding-heart text-shadeLime text-xl"></i>
+<span x-text="t('btn_support')">Support &amp; Donate Now</span>
+</a>
+<button @click="openModal('request')" class="bg-white hover:bg-slate-100 text-slate-800 font-bold px-6 py-4 rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-2.5 text-base">
+<i class="fa-solid fa-truck-medical text-shadeCyan"></i>
+<span x-text="t('btn_assistance')">Request Patient Support</span>
+</button>
+</div>
+</div>
+<!-- Right Hero Visual Card -->
+<div class="lg:col-span-5">
+<div class="relative">
+<!-- Decorative background glow -->
+<div class="absolute -inset-2 bg-gradient-to-r from-shadeLime via-shadeCyan to-shadeEmerald rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+<div class="relative bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 p-6 space-y-6">
+<!-- Distinct identity of the dialysis initiative -->
+<div class="text-center border-b border-slate-100 pb-5 space-y-2">
+<span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-800 border border-emerald-100 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wider"><span data-shade-i18n="A healthcare initiative of SHADE Charity Cell">A healthcare initiative of SHADE Charity Cell</span></span>
+<img alt="Actual building of Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan, Kadappadi" class="mx-auto w-full max-w-[420px] h-auto max-h-[300px] object-contain rounded-xl" decoding="async" height="755" loading="lazy" src="assets/dialysis-building.webp" width="805"/>
+<p class="text-xs text-slate-500 font-medium">Shihab Thangal Karunya Bhavan, Kadappadi</p>
+</div>
+</div>
+<!-- Summary points -->
+<div class="space-y-2.5 text-xs text-slate-600">
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
+<span x-text="t('hero_point1')">10 Beds fully equipped free dialysis facility</span>
+</div>
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
+<span x-text="t('hero_point2')">8,000 Sq.Ft 2-story building on 31 cents land</span>
+</div>
+<div class="flex items-start gap-2.5">
+<i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
+<span x-text="t('hero_point3')">Free Alto car pick-up &amp; drop for kidney patients</span>
+</div>
+</div>
+<!-- Direct Action -->
+<div class="pt-2">
+<button @click="openModal('dialysis_info')" class="w-full py-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-shadeNavy font-bold rounded-xl text-xs transition flex items-center justify-center gap-2">
+<i class="fa-solid fa-circle-info"></i>
+<span x-text="t('hero_learn_more')">View Dialysis Center Details</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- IMPACT METRICS COUNTER BAR -->
+<section class="bg-shadeNavy text-white py-10 relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+<div class="p-4 border-r border-white/10 last:border-0">
+<div class="text-3xl md:text-4xl font-extrabold text-shadeLime mb-1">10+</div>
+<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_years')">Humanitarian Service Since 2013</div>
+</div>
+<div class="p-4 border-r border-white/10 last:border-0">
+<div class="text-4xl md:text-5xl font-extrabold text-white drop-shadow-md mb-1">10</div>
+<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_beds')">Equipped Dialysis Units</div>
+</div>
+<div class="p-4 border-r border-white/10 last:border-0">
+<div class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-md mb-1 whitespace-nowrap">8,000 Sq. Ft.</div>
+<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_facility')">Karunya Bhavan Complex</div>
+</div>
+<div class="p-4">
+<div class="text-3xl md:text-4xl font-extrabold text-amber-300 mb-1">100% Free</div>
+<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_free')">Free Treatment to Needy</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ABOUT SHADE & CHAIRMAN'S MESSAGE -->
+<section class="py-20 bg-white shade-section" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold text-shadeCyan uppercase tracking-widest block mb-2" x-text="t('about_sub')">Our Journey &amp; Vision</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('about_title')">Empowering Communities with Compassion</h2>
+<div class="w-20 h-1.5 bg-gradient-to-r from-shadeLime via-shadeCyan to-shadeEmerald mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left: History & Organization Overview -->
+<div class="lg:col-span-6 space-y-6">
+<h3 class="text-2xl font-bold text-shadeNavy" x-text="t('history_heading')">Founded in Memory of Sayyid Muhammedali Shihab Thangal</h3>
+<p class="text-slate-600 leading-relaxed" x-text="t('history_p1')">Established on September 10, 2013 at Kadappadi, Peruvallur (Malappuram Dt), SHADE Charity Cell was formed to ensure better living standards and healthcare access for marginalized sections of society.</p>
+<p class="text-slate-600 leading-relaxed" x-text="t('history_p2')">Over the past 10 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.</p>
+<div class="bg-slate-50 border-l-4 border-shadeEmerald p-5 rounded-r-xl space-y-2">
+<div class="text-xs font-bold text-shadeEmerald uppercase" x-text="t('legacy_title')">Values of Empathy &amp; Self-Reliance</div>
+<p class="text-slate-700 font-medium text-sm italic" x-text="t('legacy_desc')">"Extending timely medical support, uplifting education, and standing by the underprivileged with dignity and compassion."</p>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<i class="fa-solid fa-calendar-check text-shadeNavy text-xl mb-2"></i>
+<div class="text-xs font-bold text-slate-500 uppercase" x-text="t('established_lbl')">Established Date</div>
+<div class="text-slate-900 font-bold text-sm">10 September 2013</div>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+<i class="fa-solid fa-map-location-dot text-shadeEmerald text-xl mb-2"></i>
+<div class="text-xs font-bold text-slate-500 uppercase" x-text="t('location_lbl')">Headquarters</div>
+<div class="text-slate-900 font-bold text-sm">Kadappadi, Peruvallur, Malappuram</div>
+</div>
+</div>
+</div>
+<!-- Right: Chairman's Message Card -->
+<div class="lg:col-span-6">
+<div class="bg-gradient-to-br from-slate-900 to-shadeNavy text-white rounded-3xl p-8 shadow-xl relative overflow-hidden">
+<!-- Decorative Watermark SVG -->
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+<i class="fa-solid fa-quote-right text-9xl"></i>
+</div>
+<div class="relative z-10 space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full border-2 border-shadeLime bg-slate-800 overflow-hidden flex-shrink-0 flex items-center justify-center text-3xl text-shadeLime">
+<i class="fa-solid fa-user-tie"></i>
+</div>
+<div>
+<h4 class="text-xl font-bold text-white" x-text="t('chairman_name')">Sayyid Munavvarali Shihab Thangal</h4>
+<p class="text-xs text-shadeLime font-semibold uppercase tracking-wider" x-text="t('chairman_role')">Chairman, SHADE Charity Center</p>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10">
+<p class="text-sm md:text-base leading-relaxed text-slate-200 italic" x-text="t('chairman_quote')">"My revered father’s vision lives through SHADE. We have completed the 10-bed Pookoya Thangal Free Dialysis Center. As managing a dialysis center requires continuous funding, we are planning a commercial complex to generate permanent recurring revenue for uninterrupted free operations."</p>
+</div>
+<div class="flex items-center justify-between pt-2 text-xs text-slate-300 border-t border-white/10">
+<span class="flex items-center gap-2">
+<i class="fa-solid fa-heart-pulse text-rose-400"></i> Vallikkunnu Constituency's 1st Free Dialysis Center
+                                </span>
+<span class="font-bold text-shadeLime">SHADE Karunya Bhavan</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ONGOING PROJECTS & CORE SERVICES -->
+<section class="py-20 bg-slate-50 shade-section" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold text-shadeEmerald uppercase tracking-widest block mb-2" x-text="t('services_sub')">What We Do</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('services_title')">Ongoing Projects &amp; Healthcare Services</h2>
+<p class="text-slate-600 mt-3 text-base" x-text="t('services_desc')">Direct, free, and accessible support systems serving thousands across Malappuram.</p>
+<div class="w-20 h-1.5 bg-gradient-to-r from-shadeNavy to-shadeCyan mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 shade-card-grid">
+<!-- Service 1: Dialysis Center -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card" id="dialysis">
+<div>
+<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center">
+<img alt="Shade Pookoya Thangal Dialysis Center logo" class="w-full max-w-[250px] max-h-[145px] object-contain" decoding="async" height="1024" loading="lazy" src="assets/dialysis-logo.webp" width="1536"/>
+</div>
+<span class="text-xs font-bold text-shadeCyan uppercase tracking-wider block mb-1">Healthcare initiative of SHADE Charity Cell</span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv1_title')">Pookoya Thangal Dialysis Center</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv1_desc')">10-bed modern dialysis unit providing 100% free sessions for impoverished kidney patients at Karunya Bhavan, Kadappadi.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md"><span data-shade-i18n="10 Beds • 8000 Sq.Ft">10 Beds • 8000 Sq.Ft</span></span>
+<button @click="openModal('request', 'dialysis')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- Service 2: 24/7 Ambulance -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-truck-medical"></i>
+</div>
+<span class="text-xs font-bold text-shadeEmerald uppercase tracking-wider block mb-1">Since 2015 (8th+ Year)</span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv2_title')">24/7 Free Ambulance Service</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv2_desc')">Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="24/7 Emergency">24/7 Emergency</span></span>
+<button @click="openModal('request', 'ambulance')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- Service 3: Alto Dedicated Transport -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-car-side"></i>
+</div>
+<span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Free Pickup &amp; Drop">Free Pickup &amp; Drop</span></span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv3_title')">Alto Dialysis Patient Transport</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv3_desc')">Dedicated Alto car for picking up kidney patients from home to the dialysis center and safely returning them.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Dedicated Alto Vehicle">Dedicated Alto Vehicle</span></span>
+<button @click="openModal('request', 'transport')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- Service 4: Health Care Support (Equipment Bank) -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-wheelchair"></i>
+</div>
+<span class="text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Medical Equipment Bank">Medical Equipment Bank</span></span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv4_title')">Medical Equipment Bank</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv4_desc')">Free availability of wheelchairs, walkers, air beds, water beds, and oxygen cylinders for bedridden and disabled patients.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Oxygen • Wheelchairs">Oxygen • Wheelchairs</span></span>
+<button @click="openModal('request', 'equipment')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- Service 5: Blood Donor Network -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-droplet"></i>
+</div>
+<span class="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Emergency Donor Registry">Emergency Donor Registry</span></span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv5_title')">Blood Donation Support</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv5_desc')">Maintains an active emergency blood donor directory and volunteer network to provide instant blood matching.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="24/7 Donor Matching">24/7 Donor Matching</span></span>
+<button @click="openModal('request', 'blood')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- Service 6: Community Welfare -->
+<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-hands-holding-child"></i>
+</div>
+<span class="text-xs font-bold text-teal-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Holistic Empowerment">Holistic Empowerment</span></span>
+<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv6_title')">Education &amp; Housing Aid</h3>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv6_desc')">Financial aid and rehabilitation programs for vulnerable families, students, and livelihoods in the region.</p>
+</div>
+<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Education &amp; Housing">Education &amp; Housing</span></span>
+<button @click="openModal('request', 'general')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
+<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DIAGNOSTIC & LABORATORY SYSTEMS SHOWCASE -->
+<section class="py-20 bg-white shade-section" id="diagnostics">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="text-xs font-bold text-shadeNavy uppercase tracking-widest block mb-2" x-text="t('diag_sub')">Planned healthcare development</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('diag_title')">Proposed Diagnostic &amp; Laboratory Wing</h2>
+<p class="text-slate-600 mt-3 text-base" x-text="t('diag_desc')">The brochure outlines a planned diagnostic and imaging facility, including laboratory, X-ray, ultrasound, CT, MRI and cardiac testing equipment. These are presented as proposed facilities, not as a confirmation that every service is currently operational.</p>
+<div class="w-20 h-1.5 bg-gradient-to-r from-shadeLime to-shadeEmerald mx-auto mt-4 rounded-full"></div>
+<div class="mt-6 inline-flex items-start gap-2 text-left bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-xs leading-relaxed">
+<i class="fa-solid fa-circle-info mt-0.5"></i>
+<span><strong><span data-shade-i18n="Project proposal:">Project proposal:</span></strong> Equipment shown in the brochure represents the planned diagnostic wing. Please confirm availability and commissioning status before publishing this as an active patient service.</span>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex justify-center mb-10 overflow-x-auto no-scrollbar py-2">
+<div class="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1">
+<button :class="diagTab === 'all' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'all'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
+<span x-text="t('tab_all')">All Systems</span>
+</button>
+<button :class="diagTab === 'lab' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'lab'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
+<i class="fa-solid fa-microscope mr-1.5"></i> <span x-text="t('tab_lab')">Laboratory Systems</span>
+</button>
+<button :class="diagTab === 'imaging' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'imaging'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
+<i class="fa-solid fa-x-ray mr-1.5"></i> <span x-text="t('tab_imaging')">Imaging &amp; Scans</span>
+</button>
+<button :class="diagTab === 'cardiac' ? 'bg-shadeNavy text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'" @click="diagTab = 'cardiac'" class="px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold transition">
+<i class="fa-solid fa-heart-pulse mr-1.5"></i> <span x-text="t('tab_cardiac')">Cardiac Tests</span>
+</button>
+</div>
+</div>
+<!-- Equipment Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 shade-card-grid">
+<!-- Item 1: Blood Analyzer -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-vial"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-sky-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq1_name')">Blood Analyzer</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq1_desc')">Analyzes RBC, WBC count, Hemoglobin, and Platelet levels to identify early signs of blood disorders.</p>
+</div>
+<!-- Item 2: Digital Biochemistry Analyzer -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+<svg aria-hidden="true" fill="none" height="25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="25">
+<path d="M9 3h6M10 3v6l-5.2 8.7A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 1.9-3.3L14 9V3"></path>
+<path d="M7.5 15h9M9 12h6"></path>
+</svg>
+</div>
+<div>
+<span class="text-[10px] font-bold text-emerald-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq2_name')">Digital Biochemistry Analyzer</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq2_desc')">High precision testing for Glucose, Uric Acid, Cholesterol, LFT (Liver Function), and KFT (Kidney Function).</p>
+</div>
+<!-- Item 3: Electrolyte Analyzer -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-atom"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-purple-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq3_name')">Electrolyte Analyzer</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq3_desc')">Measures Sodium, Potassium, Chloride, Calcium, and Bicarbonate levels to detect dehydration and kidney diseases.</p>
+</div>
+<!-- Item 4: Urine Analyzer -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'lab'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-vials"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-amber-700 uppercase" x-text="t('cat_lab')">Lab Equipment</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq4_name')">Urine Analyzer</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq4_desc')">Screens for Diabetes, Kidney conditions, UTI infections, Glucose, Protein, and pH levels.</p>
+</div>
+<!-- Item 5: Digital X-Ray Unit -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-bone"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-indigo-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq5_name')">Digital X-Ray Unit</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq5_desc')">Rapid detection of bone fractures, dislocations, Pneumonia, and TB chest infections.</p>
+</div>
+<!-- Item 6: Ultrasound Scanning (USG) -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-wave-square"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-teal-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq6_name')">Ultrasound Scanning (USG)</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq6_desc')">Radiation-free imaging for liver, kidney, gallbladder stones, fetal health, and thyroid evaluation.</p>
+</div>
+<!-- Item 7: CT Scan (Computed Tomography) -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-dharmachakra"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-rose-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq7_name')">CT Scan (Computed Tomography)</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq7_desc')">Provides cross-sectional 3D images of brain, trauma injuries, tumors, and internal bleeding.</p>
+</div>
+<!-- Item 8: MRI Scan -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'imaging'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-magnet"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-blue-700 uppercase" x-text="t('cat_imaging')">Medical Imaging</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq8_name')">MRI Scan (3D Imaging)</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq8_desc')">High-field magnetic scanning for brain, spine, nervous system, joint, and muscle diagnostics.</p>
+</div>
+<!-- Item 9: Cardiac Wing (ECG, Echo, TMT) -->
+<div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:bg-white hover:shadow-lg transition shade-standard-card" x-show="diagTab === 'all' || diagTab === 'cardiac'">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold">
+<i class="fa-solid fa-heart-pulse"></i>
+</div>
+<div>
+<span class="text-[10px] font-bold text-red-700 uppercase" x-text="t('cat_cardiac')">Cardiac Diagnostics</span>
+<h4 class="text-lg font-bold text-slate-900" x-text="t('eq9_name')">Cardiac Suite (ECG, Echo, TMT)</h4>
+</div>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed" x-text="t('eq9_desc')">ECG, Echocardiogram, and Treadmill Test (TMT) for detecting early heart conditions and blood flow issues.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FUTURE VISION: SUSTAINABLE BUILDING COMPLEX -->
+<section class="py-20 bg-gradient-to-br from-slate-900 via-shadeNavy to-slate-950 text-white relative overflow-hidden shade-section" id="future">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 bg-shadeLime/20 text-shadeLime text-xs font-bold px-3.5 py-1.5 rounded-full border border-shadeLime/30">
+<i class="fa-solid fa-building"></i>
+<span x-text="t('future_tag')">Self-Sustaining Commercial Project</span>
+</div>
+<h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+<span class="block" x-text="t('future_title1')">Building Permanent Revenue for</span>
+<span class="text-shadeLime" x-text="t('future_title2')">Free Dialysis Operations</span>
+</h2>
+<p class="text-slate-300 text-sm md:text-base leading-relaxed" x-text="t('future_desc')">Running a 10-bed free dialysis center requires recurring operational capital. SHADE is constructing a commercial shopping complex to generate permanent monthly rental income for free dialysis care.</p>
+<!-- Interactive Square Foot Sponsor Calculator -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 space-y-4">
+<h4 class="text-sm font-bold text-white flex items-center gap-2">
+<i class="fa-solid fa-calculator text-shadeCyan"></i>
+<span x-text="t('calc_title')">Sponsor Building Construction (Square-Foot Drive)</span>
+</h4>
+<div class="flex items-center justify-between bg-slate-900/60 p-4 rounded-xl border border-white/10">
+<div>
+<label class="text-xs text-slate-400 block mb-1" x-text="t('calc_label')">Number of Sq.Ft to Sponsor:</label>
+<div class="flex items-center gap-3">
+<button @click="sqft = Math.max(1, sqft - 1)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">-</button>
+<span class="text-xl font-bold text-white w-12 text-center" x-text="sqft"></span>
+<button @click="sqft++" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">+</button>
+<span class="text-xs text-slate-300 font-medium">Sq.Ft</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs text-slate-400 block mb-1" x-text="t('calc_total')">Total Sponsorship Amount:</span>
+<span class="text-2xl font-black text-shadeLime" x-text="'₹ ' + (sqft * 2500).toLocaleString('en-IN')"></span>
+</div>
+</div>
+<button @click="fundOpen(sqft * 2500)" class="w-full bg-shadeLime hover:bg-lime-400 text-slate-900 font-extrabold py-3.5 rounded-xl text-center block text-sm transition shadow-lg shadow-shadeLime/20" type="button">
+<span x-text="t('calc_btn')">Sponsor Building Square Feet Now</span>
+</button>
+<div class="border-t border-white/20 pt-5 space-y-3" id="fundtracker"><p class="text-xs uppercase tracking-widest text-shadeLime font-bold"><span data-shade-i18n="Permanent revenue fund · construction collection">Permanent revenue fund · construction collection</span></p><div class="flex justify-between items-end gap-2"><div><p class="text-xs text-slate-300"><span data-shade-i18n="Verified collection (demo)">Verified collection (demo)</span></p><p class="text-3xl font-black" id="fundverified">₹0</p></div><div class="text-right"><p class="text-xs text-slate-300"><span data-shade-i18n="Proposed collection">Proposed collection</span></p><p class="font-bold" id="fundtarget"><span data-shade-i18n="Awaiting approval">Awaiting approval</span></p></div></div><div aria-label="Verified building fund progress" class="h-3 rounded-full bg-white/20 overflow-hidden" id="fundbarouter" role="progressbar"><div class="h-full bg-shadeLime transition-all duration-300" id="fundbar" style="width:0%"></div></div><div class="flex justify-between gap-3 text-xs text-slate-300"><span id="fundpercent"><span data-shade-i18n="Target not set">Target not set</span></span><span id="fundbalance"><span data-shade-i18n="Balance pending target">Balance pending target</span></span></div><p class="text-sm" id="fundpending">Awaiting verification: ₹0</p><p class="text-xs text-slate-300"><span data-shade-i18n="No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.">No reservation required. Only verified receipts increase this bar; pending payments are shown separately. Building funds are separate from equipment funds.</span></p><button class="w-full border border-shadeLime rounded-xl py-3 text-shadeLime font-bold" onclick="fundOpen(2500)" type="button"><span data-shade-i18n="Contribute any amount">Contribute any amount</span></button></div></div>
+</div>
+<!-- Right Visual Render illustration -->
+<div class="lg:col-span-5">
+<div class="relative bg-white/5 border border-white/10 rounded-3xl p-6 space-y-4">
+<img alt="Proposed SHADE Commercial Shopping Complex at Kadappadi – architectural sketch supplied by SHADE" class="rounded-2xl object-contain w-full h-auto shadow-2xl border border-white/10 bg-white p-2" decoding="async" loading="lazy" src="assets/building-proposal.webp"/>
+<div class="text-center">
+<p class="text-xs text-slate-300 italic" x-text="t('future_render_caption')">Proposed SHADE Commercial Shopping Complex at Kadappadi Property</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TRANSPARENT DONATION & SPONSORSHIP PORTAL -->
+<section class="py-20 bg-white shade-section" id="sponsor-equipment"><div class="max-w-7xl mx-auto px-5"><div class="rounded-3xl bg-shadeDark text-white p-8 md:p-12"><p class="text-shadeLime uppercase tracking-widest text-xs font-bold"><span data-shade-i18n="SHADE • Crownstun CSR collaboration proposal">SHADE • Crownstun CSR collaboration proposal</span></p><h2 class="text-4xl md:text-5xl font-bold mt-4"><span data-shade-i18n="Equip care. Change lives.">Equip care. Change lives.</span></h2><p class="mt-4 max-w-2xl text-slate-200"><span data-shade-i18n="Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.">Sponsor a complete medical device or contribute any amount towards its purchase. Every contribution has a traceable destination.</span></p><p class="mt-5 text-sm text-shadeLime"><span data-shade-i18n="REVIEW PROTOTYPE · Historical quotations · No real payments">REVIEW PROTOTYPE · Historical quotations · No real payments</span></p></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-6" id="eqsummary"></div><p class="text-sm text-slate-600 mb-5"><span data-shade-i18n="Proposed collection: ₹84,89,000 for 11 selected equipment requirements, including quoted GST. All four quotations total ₹1,74,17,000 before excluding alternatives. Historical prices are subject to supplier reconfirmation and trust approval. Donation figures in this preview are simulation only.">Proposed collection: ₹84,89,000 for 11 selected equipment requirements, including quoted GST. All four quotations total ₹1,74,17,000 before excluding alternatives. Historical prices are subject to supplier reconfirmation and trust approval. Donation figures in this preview are simulation only.</span></p><div class="flex flex-wrap gap-2 items-center mb-6" id="eqfilters"></div><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="eqcards"></div><div class="mt-10 rounded-2xl border p-6 shade-demo-panel"><h3 class="text-2xl font-bold text-shadeDark"><span data-shade-i18n="Reservation &amp; verification desk">Reservation &amp; verification desk</span></h3><p class="text-sm text-slate-600 mt-2"><span data-shade-i18n="Demo only — reservations are allocated in submission order and expire after 30 minutes. Verify only after bank confirmation. In production this desk must be private and server-controlled.">Demo only — reservations are allocated in submission order and expire after 30 minutes. Verify only after bank confirmation. In production this desk must be private and server-controlled.</span></p><div class="mt-4 space-y-3" id="eqqueue"></div><button class="mt-4 text-sm underline" onclick="eqReset()" type="button"><span data-shade-i18n="Reset demonstration">Reset demonstration</span></button></div><div class="mt-6 rounded-2xl border p-6 shade-demo-panel"><h3 class="text-2xl font-bold"><span data-shade-i18n="Building fund · verification desk">Building fund · verification desk</span></h3><p class="text-sm text-slate-600 mt-2"><span data-shade-i18n="Local demonstration only. Enter a test construction target and simulate bank-confirmed payments. No real transactions are recorded.">Local demonstration only. Enter a test construction target and simulate bank-confirmed payments. No real transactions are recorded.</span></p><div class="flex flex-wrap gap-2 items-end mt-4"><label class="text-sm flex-1"><span data-shade-i18n="Construction target (₹)">Construction target (₹)</span><input class="block border rounded p-2 w-full" id="fundtargetinput" min="1" placeholder="Approved target not supplied" step="1" type="number"/></label><button class="border rounded p-2" onclick="fundSetTarget()" type="button"><span data-shade-i18n="Set demo target">Set demo target</span></button></div><div class="space-y-2 mt-4" id="fundqueue"></div><button class="mt-4 text-sm underline" onclick="fundReset()" type="button"><span data-shade-i18n="Reset building fund demo">Reset building fund demo</span></button></div><div class="mt-8 border rounded-2xl p-6" id="impact"><h3 class="text-2xl font-bold"><span data-shade-i18n="Your donations in action">Your donations in action</span></h3><p class="text-slate-600 mt-2"><span data-shade-i18n="Fully funded equipment will appear here with procurement progress, invoice confirmation and actual installation photographs. No equipment is confirmed funded or installed in this preview.">Fully funded equipment will appear here with procurement progress, invoice confirmation and actual installation photographs. No equipment is confirmed funded or installed in this preview.</span></p><div class="mt-4" id="eqcompleted"></div></div><p class="text-xs text-slate-500 mt-6"><span data-shade-i18n="Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.">Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.</span></p></div></section>
+<dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="eqdialog"><form id="eqform"><h3 class="text-xl font-bold" id="eqtitle"></h3><p class="text-sm mt-2" id="eqavailable"></p><label class="block mt-5 text-sm"><span data-shade-i18n="Amount (₹)">Amount (₹)</span></label><input class="border rounded-lg p-3 w-full mt-1" id="eqamount" min="1" required="" type="number"/><div class="flex flex-wrap gap-2 my-3"><button class="border rounded p-2" onclick="eqAmt(500)" type="button">₹500</button><button class="border rounded p-2" onclick="eqAmt(1000)" type="button">₹1,000</button><button class="border rounded p-2" onclick="eqAmt(5000)" type="button">₹5,000</button><button class="border rounded p-2" onclick="eqAmt(eqRemaining(eqSelected))" type="button"><span data-shade-i18n="Full balance">Full balance</span></button></div><p class="text-xs text-slate-500"><span data-shade-i18n="Reserve first, then continue to the existing UPI / bank payment preview. No actual payment is enabled.">Reserve first, then continue to the existing UPI / bank payment preview. No actual payment is enabled.</span></p><div class="flex gap-2 mt-5"><button class="bg-shadeNavy text-white rounded-lg p-3 flex-1" type="submit"><span data-shade-i18n="Reserve &amp; continue to UPI">Reserve &amp; continue to UPI</span></button><button class="border rounded-lg p-3" onclick="document.getElementById('eqdialog').close()" type="button"><span data-shade-i18n="Cancel">Cancel</span></button></div></form></dialog><dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="funddialog"><form id="fundform"><h3 class="text-xl font-bold"><span data-shade-i18n="Building fund contribution">Building fund contribution</span></h3><p class="text-sm mt-2"><span data-shade-i18n="Direct contribution — no reservation. ₹2,500 per sq.ft or any amount.">Direct contribution — no reservation. ₹2,500 per sq.ft or any amount.</span></p><label class="block mt-4 text-sm"><span data-shade-i18n="Amount (₹)">Amount (₹)</span><input class="border rounded-lg p-3 w-full mt-1" id="fundamount" min="1" required="" step="1" type="number"/></label><div class="flex flex-wrap gap-2 my-3"><button class="border rounded p-2" onclick="fundAmt(2500)" type="button">₹2,500</button><button class="border rounded p-2" onclick="fundAmt(5000)" type="button">₹5,000</button><button class="border rounded p-2" onclick="fundAmt(25000)" type="button">₹25,000</button></div><button class="bg-shadeNavy text-white rounded-lg p-3 w-full" type="submit"><span data-shade-i18n="Continue to UPI preview">Continue to UPI preview</span></button><button class="mt-2 border rounded p-2 w-full" onclick="document.getElementById('funddialog').close()" type="button"><span data-shade-i18n="Cancel">Cancel</span></button></form></dialog><dialog class="rounded-2xl p-6 w-full max-w-md backdrop:bg-black/60" id="paydialog"><h3 class="text-xl font-bold"><span data-shade-i18n="SHADE UPI / bank transfer">SHADE UPI / bank transfer</span></h3><p class="mt-2 text-sm" id="paydescription"></p><p class="text-3xl font-bold mt-3" id="payamount"></p><div class="bg-slate-50 border rounded-xl p-4 mt-4"><p class="font-bold"><span data-shade-i18n="Existing SHADE payment methods">Existing SHADE payment methods</span></p><p class="text-sm mt-2">GPay / UPI • SBI bank transfer</p><p class="text-xs mt-2 text-slate-600"><span data-shade-i18n="Review only — live QR and payment links are disabled until SHADE verifies account details and the payment integration is approved.">Review only — live QR and payment links are disabled until SHADE verifies account details and the payment integration is approved.</span></p></div><p class="mt-3 text-sm" id="paynote"></p><button class="mt-4 bg-shadeNavy text-white p-3 rounded w-full" onclick="document.getElementById('paydialog').close()" type="button"><span data-shade-i18n="Close preview">Close preview</span></button></dialog>
+<script src="assets/sponsorship.js"></script><section class="py-20 bg-slate-50 shade-section" id="donate"><div class="bg-amber-100 text-amber-900 text-center p-4 text-sm"><span data-shade-i18n="Review copy only — do not use payment details for actual transfers.">Review copy only — do not use payment details for actual transfers.</span></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<span class="text-xs font-bold text-rose-600 uppercase tracking-widest block mb-2" x-text="t('donate_sub')">Transparent Support Portal</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('donate_title')">Empower Free Healthcare &amp; Save Lives</h2>
+<p class="text-slate-600 mt-3 text-base" x-text="t('donate_desc')">Every rupee directly sustains free dialysis beds, oxygen cylinders, and emergency ambulance operations.</p>
+<div class="w-20 h-1.5 bg-gradient-to-r from-rose-500 to-shadeNavy mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"><div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-sm border space-y-5"><h3 class="text-2xl font-bold"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></h3><p><span data-shade-i18n="Choose equipment and reserve a full or partial amount before using the existing SHADE UPI / bank transfer method. Reservations are first-come, first-served. Only verified payments count as received.">Choose equipment and reserve a full or partial amount before using the existing SHADE UPI / bank transfer method. Reservations are first-come, first-served. Only verified payments count as received.</span></p><a class="block text-center bg-shadeNavy text-white rounded-xl p-4 font-bold" href="#sponsor-equipment"><span data-shade-i18n="Choose equipment &amp; reserve">Choose equipment &amp; reserve</span></a><p class="text-xs text-slate-500"><span data-shade-i18n="The reservation holds your amount for 30 minutes in this preview.">The reservation holds your amount for 30 minutes in this preview.</span></p></div><div class="lg:col-span-5 bg-slate-900 text-white p-8 rounded-3xl space-y-5"><h3 class="text-2xl font-bold"><span data-shade-i18n="Permanent revenue for free dialysis">Permanent revenue for free dialysis</span></h3><p class="text-slate-200"><span data-shade-i18n="Donate directly to the building construction fund, without a reservation or equipment allocation.">Donate directly to the building construction fund, without a reservation or equipment allocation.</span></p><button class="block w-full bg-shadeLime text-slate-900 rounded-xl p-4 font-bold" onclick="fundOpen(2500)" type="button"><span data-shade-i18n="Contribute to building fund">Contribute to building fund</span></button><a class="block text-sm text-shadeLime underline" href="#future"><span data-shade-i18n="View building fund progress">View building fund progress</span></a></div></div>
+</div>
+</section>
+<!-- FOOTER & CONTACT -->
+<footer class="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-800" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+<!-- Col 1: Parent organisation and healthcare initiative identities -->
+<div class="lg:col-span-5 space-y-4">
+<!-- Both organisational identities displayed side-by-side at equal size -->
+<div class="flex flex-row items-stretch gap-3 sm:gap-4">
+<div class="flex-1 min-w-0 h-28 sm:h-32 rounded-xl bg-white p-2 sm:p-3 flex items-center justify-center">
+<img alt="SHADE Charity Cell logo" class="w-full h-full max-w-full max-h-full object-contain" decoding="async" loading="lazy" src="assets/shade-logo.webp"/>
+</div>
+<div class="flex-1 min-w-0 h-28 sm:h-32 rounded-xl bg-white p-2 sm:p-3 flex items-center justify-center">
+<img alt="Shade Pookoya Thangal Dialysis Center logo" class="w-full h-full max-w-full max-h-full object-contain" decoding="async" loading="lazy" src="assets/dialysis-logo.webp"/>
+</div>
+</div>
+<p class="text-[10px] font-semibold text-slate-400 text-center"><span data-shade-i18n="SHADE Charity Cell · Parent organisation | Shade Pookoya Thangal Dialysis Center · Healthcare initiative">SHADE Charity Cell · Parent organisation | Shade Pookoya Thangal Dialysis Center · Healthcare initiative</span></p>
+<div class="flex items-center gap-3 pt-2">
+<a class="w-9 h-9 rounded-full bg-slate-800 hover:bg-shadeNavy hover:text-white flex items-center justify-center transition" href="https://facebook.com/shadekadappadi" target="_blank">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+<a class="w-9 h-9 rounded-full bg-slate-800 hover:bg-pink-600 hover:text-white flex items-center justify-center transition" href="https://instagram.com/shadekadappadi" target="_blank">
+<i class="fa-brands fa-instagram"></i>
+</a>
+<a class="w-9 h-9 rounded-full bg-slate-800 hover:bg-red-600 hover:text-white flex items-center justify-center transition" href="https://youtube.com/shadekadappadi" target="_blank">
+<i class="fa-brands fa-youtube"></i>
+</a>
+<a class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 hover:text-white flex items-center justify-center transition" href="https://x.com/shadekadappadi" target="_blank">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+</div>
+</div>
+<!-- Col 2: Quick Links -->
+<div class="lg:col-span-3 space-y-3">
+<h4 class="text-sm font-bold text-white uppercase tracking-wider" x-text="t('footer_nav')">Quick Navigation</h4>
+<ul class="space-y-2 text-xs">
+<li><a class="hover:text-shadeLime transition" href="#about" x-text="t('nav_about')">About SHADE</a></li>
+<li><a class="hover:text-shadeLime transition" href="#services" x-text="t('nav_services')">Ongoing Services</a></li>
+<li><a class="hover:text-shadeLime transition" href="#dialysis" x-text="t('nav_dialysis')">Pookoya Thangal Dialysis Center</a></li>
+<li><a class="hover:text-shadeLime transition" href="#diagnostics" x-text="t('nav_diagnostics')">Diagnostic Wing</a></li>
+<li><a class="hover:text-shadeLime transition" href="#future" x-text="t('nav_future')">Future Vision</a></li>
+<li><a class="hover:text-shadeLime transition" href="#donate" x-text="t('cta_donate')">Support &amp; Donate</a></li>
+<li><a href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a></li></ul>
+</div>
+<!-- Col 3: Contact Info -->
+<div class="lg:col-span-4 space-y-3">
+<h4 class="text-sm font-bold text-white uppercase tracking-wider" x-text="t('footer_contact')">Contact &amp; Registered Address</h4>
+<div class="space-y-2.5 text-xs text-slate-400">
+<p class="flex items-start gap-2.5">
+<i class="fa-solid fa-location-dot text-shadeLime mt-1"></i>
+<span>Kadappadi, Peruvallure (PO), Malappuram Dt., Kerala 673 638, Reg: No 697/14</span>
+</p>
+<p class="flex items-center gap-2.5">
+<i class="fa-solid fa-phone text-shadeCyan"></i>
+<span><a href="tel:+919846217070">+91 984 621 70 70</a></span>
+</p>
+<p class="flex items-center gap-2.5">
+<i class="fa-solid fa-envelope text-shadeEmerald"></i>
+<span><a href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a></span>
+</p>
+<p class="flex items-center gap-2.5">
+<i class="fa-solid fa-[#00A8E8] fa-share-nodes text-slate-300"></i>
+<span>Social Handle: @shadekadappadi</span>
+</p>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+<p>© SHADE Charity Cell Kadappadi. Registered Charitable Trust No. 697/14. All rights reserved.</p>
+<p class="flex items-center gap-2">
+<i class="fa-solid fa-heart text-rose-500"></i><span data-shade-i18n="Built for Community Service &amp; Healthcare Welfare">Built for Community Service &amp; Healthcare Welfare</span></p>
+</div>
+</div>
+</footer>
+<!-- INTERACTIVE SERVICE / ASSISTANCE REQUEST MODAL -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" style="display: none;" x-cloak="" x-show="modalOpen" x-transition.opacity="">
+<div @click.away="modalOpen = false" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 text-slate-800 relative">
+<button @click="modalOpen = false" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 text-xl font-bold">
+<i class="fa-solid fa-xmark"></i>
+</button>
+<!-- Modal Header -->
+<div>
+<span class="text-xs font-bold text-shadeCyan uppercase tracking-widest block mb-1">SHADE Patient &amp; Community Portal</span>
+<h3 class="text-2xl font-extrabold text-slate-900" x-text="requestCategory === 'blood' ? 'Register as Blood Donor / Request Blood' : 'Submit Assistance / Service Request'"></h3>
+</div>
+<!-- Form -->
+<form @submit.prevent="submitForm()" class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Service Required</label>
+<select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" x-model="requestCategory">
+<option value="dialysis">Free Dialysis Bed Registration (Pookoya Thangal Center)</option>
+<option value="ambulance">24/7 Free Ambulance Service</option>
+<option value="transport">Dialysis Alto Transport Pickup/Drop</option>
+<option value="equipment">Medical Equipment Bank (Wheelchair, Oxygen, Beds)</option>
+<option value="blood">Emergency Blood Donation / Donor Registration</option>
+<option value="general">Other Healthcare / Welfare Support</option>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name / രോഗിയുടെ പേര്</label>
+<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Enter full name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number / ഫോൺ</label>
+<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="10-digit Mobile Number" required="" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Location / Address (സ്ഥലം)</label>
+<input class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Panchayat / Village / Landmark" required="" type="text"/>
+</div>
+<div x-show="requestCategory === 'blood'">
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Blood Group (രക്തഗ്രൂപ്പ്)</label>
+<select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none">
+<option>A +ve</option><option>A -ve</option>
+<option>B +ve</option><option>B -ve</option>
+<option>O +ve</option><option>O -ve</option>
+<option>AB +ve</option><option>AB -ve</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1">Details / Additional Information</label>
+<textarea class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-shadeNavy outline-none" placeholder="Specify medical condition, urgency, or equipment needed..." rows="3"></textarea>
+</div>
+<div class="pt-2">
+<button class="w-full bg-shadeNavy hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm" type="submit">
+<i class="fa-solid fa-paper-plane"></i>
+<span>Submit Request / സമർപ്പിക്കുക</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- DIALYSIS DETAILED INFO MODAL -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" style="display: none;" x-cloak="" x-show="modalDialysisOpen" x-transition.opacity="">
+<div @click.away="modalDialysisOpen = false" class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6 text-slate-800 relative">
+<button @click="modalDialysisOpen = false" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 text-xl font-bold">
+<i class="fa-solid fa-xmark"></i>
+</button>
+<div class="flex items-center gap-4 border-b border-slate-100 pb-4">
+<div class="w-12 h-12 rounded-2xl bg-emerald-100 text-shadeNavy flex items-center justify-center text-xl font-bold">
+<i class="fa-solid fa-heart-pulse"></i>
+</div>
+<div>
+<span class="text-xs font-bold text-shadeEmerald uppercase" x-text="t('dialysis_modal_sub')">Shihab Thangal Karunya Bhavan</span>
+<h3 class="text-xl font-extrabold text-slate-900" x-text="t('dialysis_modal_title')">Shade Pookoya Thangal Dialysis Center</h3>
+</div>
+</div>
+<div class="space-y-4 text-xs md:text-sm text-slate-600 leading-relaxed">
+<p x-text="t('dialysis_modal_p1')">Kidney dialysis requires expensive and continuous medical procedures. Needy patients often struggle to afford weekly treatment. SHADE established this 10-bed dialysis center to provide 100% free care.</p>
+<p x-text="t('dialysis_modal_p2')">Equipped with state-of-the-art dialysis machines and expert healthcare staff, the facility ensures safety, dignity, and free transport for every registered patient.</p>
+<div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-emerald-900 space-y-1">
+<div class="font-bold">Facility Highlights:</div>
+<ul class="list-disc list-inside space-y-1 text-xs">
+<li>10 Dialysis Beds fully equipped with modern dialysis machines</li>
+<li>8,000 sq.ft two-story purpose-built facility on 31 cents land</li>
+<li>100% Free Service for eligible underprivileged patients</li>
+<li>Free Dialysis Alto vehicle transport pick-up &amp; drop</li>
+</ul>
+</div>
+</div>
+<div class="flex gap-3 pt-2">
+<button @click="modalDialysisOpen = false; openModal('request', 'dialysis')" class="w-full bg-shadeNavy text-white font-bold py-3.5 rounded-xl text-xs transition">
+                    Register for Free Dialysis Slot
+                </button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION -->
+<div class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold border border-slate-700" style="display: none;" x-cloak="" x-show="toast.show" x-transition="">
+<i class="fa-solid fa-circle-check text-shadeLime text-lg"></i>
+<span x-text="toast.message"></span>
+</div>
+<!-- ALPINE JS BILINGUAL DICTIONARY & LOGIC -->
+<script src="assets/original.js"></script>
+<a href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/building.js"></script></body>
+</html>
