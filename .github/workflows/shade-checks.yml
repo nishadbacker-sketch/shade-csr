@@ -17,6 +17,7 @@ jobs:
           node --check assets/public-donations.js
           node --check assets/building.js
           node --check assets/original.js
+          node tests/public-audit.cjs
           python3 - <<'PY'
           import re,json,pathlib
           root=pathlib.Path('.')
@@ -27,6 +28,13 @@ jobs:
           assert len({i['id'] for i in items})==11
           for i in items:
               assert (root/i['fallback']).is_file(), i['id']
+              assert (root/i['photo']).is_file(), i['id']
+          ids=re.findall(r'\bid="([^"]+)"',html)
+          assert len(ids)==len(set(ids)), 'Duplicate IDs'
+          assert all(a in ids for a in re.findall(r'href="#([^"]+)"',html)), 'Broken internal anchor'
+          assert 'onclick="customFundOpen()"' in html and 'onclick="fundOpen(2500)"' not in html
+          assert len(re.findall(r'data-equipment-category="(?:All|Imaging|Cardiac|Laboratory)"',html))==4
+          assert (root/'assets/SHADE_Corporate_CSR_Presentation.pdf').is_file()
           header=re.search(r'<header\b[\s\S]*?</header>',html)[0]
           assert 'shade-mobile-nav' not in header and 'shade-menu-toggle' not in header
           for target in ['about','corporate-sponsorship','sponsor-equipment','contact']:
