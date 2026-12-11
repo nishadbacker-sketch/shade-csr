@@ -536,6 +536,33 @@ header .shade-csr-header-cta{background:#3e4d30;color:#fff}
 #csr-enquiry .shade-csr-enquiry-form{background:#fff;color:#3e4d30;border-radius:12px;padding:16px;min-width:0}#csr-enquiry .shade-csr-enquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#csr-enquiry .shade-field-wide{grid-column:1/-1}#csr-enquiry label{font-weight:650;font-size:.76rem;display:flex;flex-direction:column;gap:4px;min-width:0}#csr-enquiry input:not([type=checkbox]),#csr-enquiry select,#csr-enquiry textarea{width:100%;min-width:0;padding:9px;border:1px solid #b9c7a7;border-radius:7px;background:#fff;color:#293626;font:inherit;min-height:40px}#csr-enquiry textarea{resize:vertical}#csr-enquiry .shade-csr-enquiry-consent{flex-direction:row;align-items:flex-start;gap:8px;margin-top:12px;font-weight:500;line-height:1.5}#csr-enquiry .shade-csr-enquiry-consent input{accent-color:#71834b;flex-shrink:0;width:16px;height:16px;margin-top:2px}#csr-enquiry .shade-csr-enquiry-privacy{font-size:.72rem;line-height:1.5;color:#596653;margin:9px 0}#csr-enquiry button{background:#3e4d30;color:#fff;font-weight:750;border-radius:8px;min-height:44px;width:100%;padding:10px;display:flex;justify-content:center;align-items:center;gap:8px}#csr-enquiry :is(input,select,textarea,button):focus-visible{outline:2px solid #71834b;outline-offset:2px}
 @media(max-width:800px){#csr-enquiry .shade-csr-enquiry-panel{grid-template-columns:1fr;gap:12px}#csr-enquiry .shade-csr-enquiry-form{padding:12px}}@media(max-width:400px){#csr-enquiry .shade-csr-enquiry-grid{grid-template-columns:1fr}}
 </style>
+<style id="shade-equipment-compact-final">
+#eqcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+#eqcards .eq-card{display:flex;flex-direction:column;min-width:0;height:100%;background:#fff;border-radius:10px;overflow:hidden}
+#eqcards .eq-photo{aspect-ratio:auto;height:clamp(100px,10vw,132px);min-height:0;flex-shrink:0;background:#fff}
+#eqcards .eq-photo img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain}
+#eqcards .eq-category-label{font-size:.62rem;line-height:1.3;padding:4px 9px 0;gap:5px}
+#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{display:flex;flex-direction:column;flex:1;gap:4px;padding:7px 9px 10px;grid-template-rows:none;min-width:0}
+#eqcards .eq-card-body .eq-name{font-size:.86rem;line-height:1.3;min-height:0;margin:0}
+#eqcards .eq-card-body .eq-model{font-size:.69rem;line-height:1.3;min-height:0;margin:0}
+#eqcards .eq-card-body .eq-compact-price{font-size:1.12rem;line-height:1.3;color:#3e4d30;margin:2px 0 0;font-weight:800}
+#eqcards .eq-card-body .eq-progress{height:6px;min-height:6px;margin:2px 0}
+#eqcards .eq-compact-verified{font-size:.67rem;color:#596653;line-height:1.35;margin:0;overflow-wrap:anywhere}
+#eqcards .eq-more{font-size:.68rem;color:#596653;min-width:0}
+#eqcards .eq-more>summary{cursor:pointer;color:#53643a;font-weight:700;padding:4px 0;line-height:1.3}
+#eqcards .eq-more-content{display:flex;flex-direction:column;gap:5px;padding:6px 0;border-top:1px solid #dfe6d5}
+#eqcards .eq-more-content .eq-purpose,#eqcards .eq-more-content .eq-compact-cost-note,#eqcards .eq-more-content .eq-photo-note,#eqcards .eq-more-content .text-sm,#eqcards .eq-more-content .font-semibold{font-size:.69rem;line-height:1.4;min-height:0;padding:0;margin:0;overflow-wrap:anywhere}
+#eqcards .eq-more-content .eq-photo-note{background:#fff}
+#eqcards .eq-compact-actions{position:relative;display:flex;align-items:stretch;gap:6px;margin-top:auto;padding-top:3px;min-width:0}
+#eqcards .eq-card-body .eq-compact-actions .eq-compact-sponsor{width:auto;min-width:0;flex:1;align-self:stretch;font-size:.72rem;line-height:1.25;padding:6px 4px;min-height:44px;border-radius:7px}
+#eqcards .eq-compact-actions .eq-share{position:static;margin:0;align-self:stretch;flex:0 0 44px}
+#eqcards .eq-compact-actions .eq-share>summary{height:100%;width:44px;min-height:44px;padding:6px;border-radius:7px}
+#eqcards .eq-compact-actions .eq-share>summary i{font-size:1rem}
+#eqcards .eq-compact-actions .eq-share-options{position:absolute;z-index:5;bottom:calc(100% + 5px);right:0;width:100%;max-width:240px;background:#fff;padding:8px;border:1px solid #b9c7a7;border-radius:8px;box-shadow:0 4px 12px #0002}
+#eqcards .eq-more summary:focus-visible,#eqcards .eq-share summary:focus-visible{outline:2px solid #71834b;outline-offset:2px}
+@media(max-width:1023px){#eqcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){#eqcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#eqcards .eq-photo{height:110px}#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{padding:6px 7px 8px}#eqcards .eq-card-body .eq-name{font-size:.78rem}#eqcards .eq-card-body .eq-compact-price{font-size:1rem}#eqcards .eq-category-label{padding-inline:7px}#eqcards .eq-compact-actions{gap:4px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1076,7 +1103,7 @@ header .shade-csr-header-cta{background:#3e4d30;color:#fff}
 </div>
 <!-- ALPINE JS BILINGUAL DICTIONARY & LOGIC -->
 <script src="assets/original.js?v=healthstats-20261211"></script>
-<a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/public-donations.js?v=merged-equipment-20261211"></script><script id="shade-csr-enquiry-script">
+<a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/public-donations.js?v=compact-cards-20261211"></script><script id="shade-csr-enquiry-script">
 (function(){'use strict';const form=document.getElementById('csr-enquiry-form');if(!form)return;form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const get=key=>String(d.get(key)||'').trim();if(!get('organisation')||!get('contact')||!get('email')||!get('phone')||!get('project')||!d.get('consent'))return;const message=['Hello SHADE, our organisation would like to discuss a corporate partnership.','','Organisation: '+get('organisation'),'Contact person: '+get('contact'),'Designation: '+(get('designation')||'Not specified'),'Email: '+get('email'),'Contact number: '+get('phone'),'Preferred project: '+get('project'),'Indicative budget: '+(get('budget')||'To discuss'),'Additional information: '+(get('message')||'None'),'','I agree to be contacted about this enquiry.'].join('\n');window.location.assign('https://wa.me/919048824545?text='+encodeURIComponent(message));});})();
 </script></body>
 </html>
