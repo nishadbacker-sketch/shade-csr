@@ -28,17 +28,17 @@ $vendors=[
  'abaxis'=>['name'=>'Abaxis Healthcare India Pvt. Ltd','person'=>'Sales Coordinator','phone'=>'919961855000','email'=>'sales@abaxishealthcare.com','source'=>'AHC-24-25/QT-121 · 20 Aug 2024']
 ];
 $rfqItems=[
- 'US'=>['calicut','SonoScape P25 Elite with three probes'],
- 'XR'=>['blue','Agfa DR X-ray unit with Bucky; exact model to confirm'],
- 'EC'=>['blue','BPL 12-channel ECG; exact model to confirm'],
- 'TM'=>['blue','Schiller Colt with CS-10, PC and printer'],
- 'CH'=>['abaxis','Florentine 200 Pro'],
- 'HA'=>['abaxis','Mindray BC5150'],
- 'EL'=>['abaxis','Abalyte 6'],
- 'HO'=>['abaxis','CL 900I'],
- 'SE'=>['abaxis','Abachem 300'],
- 'NE'=>['blue','Agappe Mispa i3'],
- 'SU'=>['blue','Lab equipment, accessories, disposables and reagents; itemized list requested']
+ 'US'=>['calicut','SonoScape P25 Elite with three probes','P25 ELITE SHADE KADAPPADI (no reference number printed), 01 Sep 2025, item 1'],
+ 'XR'=>['blue','Agfa DR X-ray unit with Bucky; exact model to confirm','BDD/Q-578/2025, 06 Sep 2025, item 4'],
+ 'EC'=>['blue','BPL 12-channel ECG; exact model to confirm','BDD/Q-578/2025, 06 Sep 2025, item 3'],
+ 'TM'=>['blue','Schiller Colt with CS-10, PC and printer','BDD/Q-578/2025, 06 Sep 2025, item 1'],
+ 'CH'=>['abaxis','Florentine 200 Pro','AHC-24-25/QT-121, 20 Aug 2024, item 01'],
+ 'HA'=>['abaxis','Mindray BC5150','AHC-24-25/QT-121, 20 Aug 2024, item 04'],
+ 'EL'=>['abaxis','Abalyte 6','AHC-24-25/QT-121, 20 Aug 2024, item 05'],
+ 'HO'=>['abaxis','CL 900I','AHC-24-25/QT-121, 20 Aug 2024, item 06'],
+ 'SE'=>['abaxis','Abachem 300','AHC-24-25/QT-121, 20 Aug 2024, item 03'],
+ 'NE'=>['blue','Agappe Mispa i3','BDD/Q-579/2025, 06 Sep 2025, item 4'],
+ 'SU'=>['blue','Lab equipment, accessories, disposables and reagents; itemized list requested','BDD/Q-579/2025, 06 Sep 2025, item 7']
 ];
 $rfqStates=['not_requested'=>'Not requested','requested'=>'Requested','follow_up'=>'Follow-up due','received'=>'Quotation received','reviewed'=>'Reviewed'];
 $building=$c['building_target_rupees']??null;
@@ -228,12 +228,12 @@ function historyTable(array $rows,array $names):void{if(!$rows){?><div class="em
 <?php $received=0;$contacted=0;$overdue=0;foreach($rfqRows as $rr){if(in_array($rr['state'],['received','reviewed'],true))$received++;if($rr['state']!=='not_requested')$contacted++;if($rr['follow_up']!==''&&$rr['follow_up']<=date('Y-m-d')&&!in_array($rr['state'],['received','reviewed'],true))$overdue++;}?>
 <div class="metrics"><?php metric('Equipment requests','11');metric('Contact recorded',(string)$contacted);metric('Quotations received',(string)$received);metric('Follow-ups due',(string)$overdue);?></div>
 <section class="panel"><div class="panel-head"><h2>Request updated supplier quotations</h2></div><p>Contacts and models are from the original 2024–2025 quotations. Verify contact details and model availability. WhatsApp and email open a prepared message for you to review and send; opening a link does not send or mark it as requested. For calls, use the phone link. Record contact status after sending. Revised quotes do not modify donation targets.</p></section>
-<?php foreach($rfqItems as $id=>[$vendor,$model]):$v=$vendors[$vendor];$rr=$rfqRows[$id]??[];$state=$rr['state']??'not_requested';$phone=$rr['phone']??$v['phone'];$email=$rr['email']??$v['email'];$person=$rr['contact_name']??$v['person'];
-$subject='SHADE Charitable Trust | Updated quotation request | '.$names[$id];
-$body="Dear ".$v['name']." team,\n\nSHADE Charitable Trust, Kadappadi, Malappuram, is reviewing the equipment requirements for its proposed diagnostic and laboratory facility. Please provide your best current written quotation for ".$names[$id]." (".$model.").\n\nPlease include exact make/model, specifications and included accessories, quantity, itemized base price and GST, total including GST, delivery and installation, training, warranty, AMC/service and consumable costs, payment terms, quotation validity, and any charitable-institution discount. Please confirm model availability and suggest a comparable option separately if discontinued.\n\nPrevious quotation: ".$v['source'].".\n\nKindly address your revised quotation to SHADE Charitable Trust, Kadappadi. Please reply to this message.\n\nThank you,\nSHADE Charitable Trust";
+<?php foreach($rfqItems as $id=>[$vendor,$model,$oldQuote]):$v=$vendors[$vendor];$rr=$rfqRows[$id]??[];$state=$rr['state']??'not_requested';$phone=$rr['phone']??$v['phone'];$email=$rr['email']??$v['email'];$person=$rr['contact_name']??$v['person'];
+$subject='SHADE | Revised quotation | '.$names[$id].' | '.$oldQuote;
+$body="Dear ".$v['name']." team,\n\nSHADE Charitable Trust, Kadappadi, Malappuram, is reviewing the equipment requirements for its proposed diagnostic and laboratory facility. Please provide your best current written quotation for ".$names[$id]." (".$model.").\n\nPlease include exact make/model, specifications and included accessories, quantity, itemized base price and GST, total including GST, delivery and installation, training, warranty, AMC/service and consumable costs, payment terms, quotation validity, and any charitable-institution discount. Please confirm model availability and suggest a comparable option separately if discontinued.\n\nPrevious quotation: ".$oldQuote.". Historical GST-inclusive amount: ".money($targets[$id]).". Please refer to this original offer and provide an updated quotation with any changes clearly indicated.\n\nKindly address your revised quotation to SHADE Charitable Trust, Kadappadi. Please reply to this message.\n\nThank you,\nSHADE Charitable Trust";
 ?>
 <section class="panel" id="rfq-<?=h($id)?>"><div class="panel-head"><div><h2><?=h($names[$id])?></h2><small><?=h($model)?> · <?=h($v['name'])?></small></div><span class="status"><?=h($rfqStates[$state])?></span></div>
-<div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))"><?php metric('Historical target',money($targets[$id]));metric('Revised quotation',isset($rr['amount'])?money($rr['amount']):'Not received','GST-inclusive total');?></div><p><?=h($v['source'])?> · Original contact: <?=h($v['person'])?> · +<?=h($v['phone'])?></p>
+<div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))"><?php metric('Historical target',money($targets[$id]));metric('Revised quotation',isset($rr['amount'])?money($rr['amount']):'Not received','GST-inclusive total');?></div><p><b>Original quotation:</b> <?=h($oldQuote)?> · Original contact: <?=h($v['person'])?> · +<?=h($v['phone'])?></p>
 <div class="filters" style="margin-top:12px"><?php if($phone!==''):?><a class="button" href="https://wa.me/<?=h($phone)?>?text=<?=h(rawurlencode($body))?>" target="_blank" rel="noopener noreferrer">WhatsApp request</a><a class="button secondary" href="tel:+<?=h($phone)?>">Call supplier</a><?php endif;?><?php if($email!==''):?><a class="button secondary" href="mailto:<?=h($email)?>?subject=<?=h(rawurlencode($subject))?>&amp;body=<?=h(rawurlencode($body))?>">Email request</a><?php endif;?></div>
 <details><summary>View prepared quotation request</summary><p style="white-space:pre-wrap;margin:12px 0"><?=h($body)?></p></details>
 <form class="form-grid" method="post" action="?admin=1&amp;view=quotations#rfq-<?=h($id)?>" style="margin-top:16px"><?=token()?><input type="hidden" name="action" value="save_rfq"><input type="hidden" name="item" value="<?=h($id)?>">
