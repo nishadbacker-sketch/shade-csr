@@ -15,8 +15,25 @@ function approved(){return publicState?.reservations_enabled===true&&publicState
 function contribution(id,amount){if(approved()){const q=new URLSearchParams({item:id});if(Number.isSafeInteger(amount)&&amount>0)q.set('amount',String(amount));window.location.assign('donations.php?'+q.toString());}else{const d=$('donation-contact');$('donation-contact-fund').textContent=id==='BUILD'?L('Permanent revenue building fund','സ്ഥിര വരുമാന കെട്ടിട ഫണ്ട്'):tr(eqItems.find(i=>i.id===id)?.name||'Equipment sponsorship');$('donation-contact-amount').textContent=Number.isSafeInteger(amount)&&amount>0?fmt(amount):'';if(typeof d.showModal==='function')d.showModal();else location.hash='contact';}}
 function fundOpen(n){contribution('BUILD',n);}
 function eqOpen(id){contribution(id);}
+function renderHomepageMedia(){
+ const media=new Set(Array.isArray(publicState?.media)?publicState.media:[]);
+ document.querySelectorAll('[data-public-media]').forEach(img=>{
+  const key=img.dataset.publicMedia,available=media.has(key),src='donations.php?media='+encodeURIComponent(key);
+  if(available){if(img.getAttribute('src')!==src){img.onerror=()=>{img.style.display='none';const card=img.closest('[data-media-card]');if(card)card.style.display='none';document.querySelectorAll('[data-media-fallback]').forEach(e=>{if(e.dataset.mediaFallback===key)e.style.display='';});};img.src=src;}img.style.display='';}
+  else{img.style.display='none';}
+ });
+ document.querySelectorAll('[data-media-card]').forEach(el=>el.style.display=media.has(el.dataset.mediaCard)?'':'none');
+ document.querySelectorAll('[data-media-download]').forEach(el=>el.style.display=media.has(el.dataset.mediaDownload)?'':'none');
+ document.querySelectorAll('[data-media-fallback]').forEach(el=>el.style.display=media.has(el.dataset.mediaFallback)?'none':'');
+ const impact=publicState?.impact;
+ const date=typeof impact?.start==='string'&&typeof impact?.end==='string'?impact.start+' – '+impact.end:'';
+ const period=$('community-impact-period');if(period)period.textContent=date?L('Verified reporting period: ','സ്ഥിരീകരിച്ച കാലയളവ്: ')+date:'';
+ document.querySelectorAll('[data-impact-value]').forEach(el=>{const n=impact?.metrics?.[el.dataset.impactValue];el.textContent=Number.isSafeInteger(n)&&n>=0?n.toLocaleString('en-IN'):'—';});
+ const note=$('community-impact-note');if(note)note.style.display=date?'none':'';
+}
 function renderPublic(){
  document.querySelectorAll('[data-central-en]').forEach(e=>e.textContent=L(e.dataset.centralEn,e.dataset.centralMl));
+ renderHomepageMedia();
  const eq=funds().filter(f=>f.id!=='BUILD');const total=eqItems.reduce((s,i)=>s+(fund(i.id)?.proposed_target??i.target),0);
  const sums=key=>publicState?eq.reduce((s,f)=>s+f[key],0):null;
  $('eqsummary').replaceChildren(...[[tr('Proposed collection'),fmt(total)],[tr('Verified'),amountText(sums('verified'))],[tr('Reserved / pending'),amountText(sums('pending'))],[tr('Available'),amountText(sums('available'))]].map(([a,b])=>{const d=node('div',null,'border rounded-2xl p-4');d.append(node('p',a,'text-xs text-slate-500'),node('p',b,'text-xl font-bold text-shadeNavy mt-1'));return d;}));
@@ -37,6 +54,7 @@ function renderPublic(){
  const outer=$('fundbarouter');if(pct===null){outer.removeAttribute('aria-valuenow');outer.setAttribute('aria-valuetext',unknown());}else{outer.setAttribute('aria-valuenow',String(Math.round(pct)));outer.removeAttribute('aria-valuetext');}
  $('fundpercent').textContent=pct===null?tr('Target not set'):pct.toFixed(1)+'% '+tr('received');$('fundbalance').textContent=building?.proposed_target?tr('Remaining')+': '+fmt(Math.max(0,building.proposed_target-building.verified)):tr('Balance pending target');$('fundpending').textContent=tr('Awaiting verification (not reserved)')+': '+amountText(building?.pending);
  const completed=$('eqcompleted');completed.replaceChildren(...eq.filter(f=>f.verified>=f.proposed_target).map(f=>node('div',tr(eqItems.find(i=>i.id===f.id)?.name||f.name)+' — '+L('Funding verified; procurement status awaiting confirmation','സമാഹരണം സ്ഥിരീകരിച്ചു; വാങ്ങൽ വിവരങ്ങൾ സ്ഥിരീകരിക്കാനുണ്ട്'))));
+ const empty=$('impact-empty-title').closest('.shade-impact-empty');if(empty)empty.style.display=completed.childElementCount?'none':'';
  $('impact-empty-title').textContent=publicState?L('No fully funded equipment recorded yet','സമാഹരണം പൂർത്തിയായ ഉപകരണങ്ങൾ ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല'):L('Verified equipment updates are currently unavailable','സ്ഥിരീകരിച്ച ഉപകരണ വിവരങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല');
 }
 async function refreshPublic(){
