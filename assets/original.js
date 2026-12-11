@@ -58,21 +58,21 @@
                     cta_donate: { en: 'Support & Donate', ml: 'സഹായിക്കാം' },
 
                     // Hero
-                    hero_badge: { en: '10+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി 10 വർഷം' },
+                    hero_badge: { en: '13+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി 13+ വർഷം' },
                     hero_title1: { en: 'A Decade of Holding Hands', ml: 'നിരാലംബരായ മനുഷ്യരെ' },
                     hero_title2: { en: 'With the Helpless — Moving Forward', ml: 'ചേർത്തുപിടിച്ച ഒരു പതിറ്റാണ്ട്, ഇനിയും മുന്നോട്ട്' },
                     hero_desc: { 
                         en: 'Shihab Thangal Alliance for Development and Empowerment (SHADE) Charity Cell is the parent charitable organisation serving underprivileged communities in Peruvallur, Kadappadi. Its healthcare initiatives include the Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan.',
                         ml: 'സമൂഹത്തിലെ പിന്നോക്ക ജനവിഭാഗത്തിന്റെ ആരോഗ്യ, വിദ്യാഭ്യാസ, തൊഴിൽ പുരോഗതിക്ക് ആവശ്യമായ പദ്ധതികൾ ആവിഷ്കരിച്ച് നടപ്പാക്കുന്നതിലൂടെ അവർക്ക് മെച്ചപ്പെട്ട ജീവിത നിലവാരം ഉറപ്പുവരുത്താൻ ഷെയ്‌ഡ് പ്രവർത്തിക്കുന്നു.'
                     },
-                    badge_beds: { en: 'Free Dialysis Beds', ml: 'സൗജന്യ ഡയാലിസിസ് ബെഡുകൾ' },
+                    badge_beds: { en: 'Dialysis Machines', ml: 'ഡയാലിസിസ് മെഷീനുകൾ' },
                     badge_ambulance: { en: 'Free Emergency Ambulance', ml: 'സൗജന്യ ആംബുലൻസ്' },
                     badge_years: { en: 'Years of Service', ml: 'വർഷങ്ങളുടെ ജീവകാരുണ്യം' },
                     btn_support: { en: 'Support & Donate Now', ml: 'പ്രവർത്തനങ്ങളെ സഹായിക്കാം' },
                     btn_assistance: { en: 'Request Patient Support', ml: 'സേവനങ്ങൾക്ക് ബന്ധപ്പെടുക' },
                     hero_card_sub: { en: 'Vallikkunnu Constituency 1st Free Dialysis Center', ml: 'വള്ളിക്കുന്ന് മണ്ഡലത്തിലെ ആദ്യത്തെ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം' },
                     hero_card_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
-                    hero_point1: { en: '10 Beds fully equipped free dialysis facility', ml: '10 ബെഡോട് കൂടിയ സൗജന്യ ഡയാലിസിസ് സെന്റർ' },
+                    hero_point1: { en: '13 dialysis machines providing free dialysis care', ml: '13 മെഷീനുകളുള്ള സൗജന്യ ഡയാലിസിസ് സെന്റർ' },
                     hero_point2: { en: '8,000 Sq.Ft 2-story building on 31 cents land', ml: '8000 സ്‌ക്വയർ ഫീറ്റ് ഇരുനില കെട്ടിടം (31 സെന്റ് ഭൂമി)' },
                     hero_point3: { en: 'Free Alto car pick-up & drop for kidney patients', ml: 'രോഗികൾക്കായി പ്രത്യേക വാഹന സൗകര്യം (Alto)' },
                     hero_learn_more: { en: 'View Dialysis Center Details', ml: 'ഡയാലിസിസ് സെന്റർ വിവരങ്ങൾ' },
@@ -92,8 +92,8 @@
                         ml: '2013 സെപ്റ്റംബർ 10-ന് മലപ്പുറം ജില്ലയിലെ വള്ളിക്കുന്ന് നിയോജക മണ്ഡലത്തിൽ പെരുവള്ളൂർ കാടപ്പടി ആസ്ഥാനമായി സ്ഥാപിതമായ ചാരിറ്റി ഓർഗനൈസേഷനാണ് ഷെയ്‌ഡ് ചാരിറ്റി സെൽ.'
                     },
                     history_p2: {
-                        en: 'Over the past 10 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.',
-                        ml: 'ഷെയ്‌ഡ് സ്ഥാപിതമായി 10 വർഷങ്ങൾ പിന്നിടുമ്പോൾ അനേകം ജീവകാരുണ്യ പ്രവർത്തനങ്ങൾ സാധ്യമാക്കി. 2015ൽ ആരംഭിച്ച സൗജന്യ ആംബുലൻസ് സർവീസും, കിഡ്നി രോഗികൾക്കുള്ള വാഹന സൗകര്യവും, പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്ററും ഇതിൽ പ്രമുഖമാണ്.'
+                        en: 'Over more than 13 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.',
+                        ml: 'ഷെയ്‌ഡ് സ്ഥാപിതമായി 13 വർഷങ്ങൾ പിന്നിടുമ്പോൾ അനേകം ജീവകാരുണ്യ പ്രവർത്തനങ്ങൾ സാധ്യമാക്കി. 2015ൽ ആരംഭിച്ച സൗജന്യ ആംബുലൻസ് സർവീസും, കിഡ്നി രോഗികൾക്കുള്ള വാഹന സൗകര്യവും, പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്ററും ഇതിൽ പ്രമുഖമാണ്.'
                     },
                     legacy_title: { en: 'Values of Empathy & Self-Reliance', ml: 'കാരുണ്യത്തിന്റെ വഴികാട്ടി' },
                     legacy_desc: {
@@ -114,7 +114,7 @@
                     services_title: { en: 'Ongoing Projects & Healthcare Services', ml: 'ജനക്ഷേമ പദ്ധതികൾ' },
                     services_desc: { en: 'Direct, free, and accessible support systems serving thousands across Malappuram.', ml: 'അനേകായിരം മനുഷ്യർക്ക് തണൽ വിരിച്ച് ഷെയ്‌ഡ് കർമ്മ വീഥിയിൽ മുന്നേറുന്നു.' },
                     srv1_title: { en: 'Pookoya Thangal Dialysis Center', ml: 'സൗജന്യ ഡയാലിസിസ് സെന്റർ' },
-                    srv1_desc: { en: '10-bed modern dialysis unit providing 100% free sessions for impoverished kidney patients at Karunya Bhavan, Kadappadi.', ml: 'സാമ്പത്തികമായി പിന്നോക്കം നിൽക്കുന്ന കിഡ്നി രോഗികൾക്കായി സജ്ജമാക്കിയ 10 ബെഡോട് കൂടിയ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം.' },
+                    srv1_desc: { en: '13 dialysis machines providing completely free dialysis to around 40 eligible patients in need at Karunya Bhavan, Kadappadi.', ml: 'കടപ്പാടി കാരുണ്യ ഭവനിൽ 13 ഡയാലിസിസ് മെഷീനുകളിലൂടെ ഏകദേശം 40 അർഹരായ നിർധന രോഗികൾക്ക് പൂർണ്ണമായും സൗജന്യ ഡയാലിസിസ് നൽകുന്നു.' },
                     srv2_title: { en: '24/7 Free Ambulance Service', ml: '24 മണിക്കൂർ സൗജന്യ ആംബുലൻസ്' },
                     srv2_desc: { en: 'Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.', ml: 'അത്യാഹിത ഘട്ടങ്ങളിൽ പെരുവള്ളൂർ പഞ്ചായത്തിൽ 2015 മുതൽ പ്രവർത്തിക്കുന്ന സൗജന്യ ആംബുലൻസ് സർവീസ്.' },
                     srv3_title: { en: 'Alto Dialysis Patient Transport', ml: 'ഡയാലിസിസ് രോഗികൾക്ക് വാഹന സൗകര്യം' },
@@ -163,7 +163,7 @@
                     future_title1: { en: 'Building Permanent Revenue for', ml: 'സൗജന്യ ഡയാലിസിസ് സെന്ററിന്റെ' },
                     future_title2: { en: 'Free Dialysis Operations', ml: 'ശാശ്വതമായ നടത്തിപ്പിനായി ഒരു കെട്ടിട സമുച്ചയം' },
                     future_desc: {
-                        en: 'Running a 10-bed free dialysis center requires recurring operational capital. SHADE is constructing a commercial shopping complex to generate permanent monthly rental income for free dialysis care.',
+                        en: 'Running a free dialysis center requires recurring operational capital. SHADE is constructing a commercial shopping complex to generate permanent monthly rental income for free dialysis care.',
                         ml: 'ഡയാലിസിസ് സെന്റർ സൗജന്യമായി മുന്നോട്ട് കൊണ്ടുപോകാൻ സ്ഥിര വരുമാനം ആവശ്യമാണ്. ഇതിനായി ഒരു ഷോപ്പിംഗ് കോംപ്ലക്സ് നിർമ്മിച്ച് അതിൽ നിന്നുള്ള തുക ചാരിറ്റി പ്രവർത്തനങ്ങൾക്ക് വിനിയോഗിക്കുന്നു.'
                     },
                     calc_title: { en: 'Sponsor Building Construction (Square-Foot Drive)', ml: 'കെട്ടിട നിർമ്മാണത്തിലേക്ക് സ്ക്വയർ ഫീറ്റ് സ്പോൺസർഷിപ്പ്' },

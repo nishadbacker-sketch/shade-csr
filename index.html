@@ -303,6 +303,20 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 @media(max-width:639px){header .shade-header-brand{gap:6px}header .shade-header-brand .shade-parent-mark img{width:54px;height:54px}header .shade-dialysis-mark{padding-left:6px}header .shade-dialysis-mark img{width:clamp(100px,31vw,145px);max-height:60px}header .shade-header-row{column-gap:8px}header .shade-header-actions a{padding-inline:9px;font-size:10px;gap:4px}}
 @media(max-width:359px){header .shade-header-brand .shade-parent-mark img{width:44px;height:44px}header .shade-dialysis-mark img{width:96px}header .shade-header-actions a{padding-inline:6px}}
 </style>
+<style id="shade-health-statistics-styles">
+#healthcare-statistics{background:#76874d;color:#fff;padding:clamp(28px,4vw,48px) 0;text-align:center}
+#healthcare-statistics .shade-health-statistics-heading{margin:0 auto 24px}
+#healthcare-statistics .shade-health-statistics-heading p{font-size:.7rem;letter-spacing:.13em;font-weight:800;color:#e6edcb;margin:0 0 7px}
+#healthcare-statistics h2{font-size:clamp(1.35rem,2.5vw,2rem);font-weight:800;line-height:1.3;color:#fff;margin:0}
+#healthcare-statistics .shade-health-statistics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#healthcare-statistics article{padding:12px clamp(8px,2vw,24px);display:flex;align-items:center;flex-direction:column;gap:7px;border-right:1px solid #ffffff30;min-width:0}
+#healthcare-statistics article:last-child{border-right:0}
+#healthcare-statistics article i{color:#e6edcb;font-size:1.55rem;margin-bottom:3px}
+#healthcare-statistics article strong{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+#healthcare-statistics article h3{font-size:.9rem;font-weight:750;line-height:1.5;color:#fff;margin:0}
+#healthcare-statistics article p{font-size:.75rem;line-height:1.5;color:#eef3df;margin:0}
+@media(max-width:767px){#healthcare-statistics .shade-health-statistics-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}#healthcare-statistics article:nth-child(2){border-right:0}#healthcare-statistics article{padding-inline:10px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -363,7 +377,7 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <div class="lg:col-span-7 space-y-6">
 <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold px-3.5 py-1.5 rounded-full">
 <span class="w-2 h-2 rounded-full bg-shadeEmerald animate-ping"></span>
-<span x-text="t('hero_badge')">10+ Years of Humanitarian Service in Malappuram</span>
+<span x-text="t('hero_badge')">13+ Years of Humanitarian Service in Malappuram</span>
 </div>
 <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
 <span class="block text-shadeNavy" x-text="t('hero_title1')">A Decade of Holding Hands</span>
@@ -373,15 +387,15 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <!-- Key Feature Badges Grid -->
 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
 <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold">10</div>
-<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_beds')">Free Dialysis Beds</div>
+<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold">13</div>
+<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_beds')">Dialysis Machines</div>
 </div>
 <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
 <div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold">24/7</div>
 <div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_ambulance')">Free Emergency Ambulance</div>
 </div>
 <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center gap-3 col-span-2 sm:col-span-1">
-<div class="w-10 h-10 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center text-lg font-bold">10+</div>
+<div class="w-10 h-10 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center text-lg font-bold">13+</div>
 <div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_years')">Years of Service</div>
 </div>
 </div>
@@ -414,7 +428,7 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <div class="space-y-2.5 text-xs text-slate-600">
 <div class="flex items-start gap-2.5">
 <i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
-<span x-text="t('hero_point1')">10 Beds fully equipped free dialysis facility</span>
+<span x-text="t('hero_point1')">13 dialysis machines providing free dialysis care</span>
 </div>
 <div class="flex items-start gap-2.5">
 <i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
@@ -438,25 +452,14 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 </div>
 </section>
 <!-- IMPACT METRICS COUNTER BAR -->
-<section class="bg-shadeNavy text-white py-10 relative overflow-hidden">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-<div class="p-4 border-r border-white/10 last:border-0">
-<div class="text-3xl md:text-4xl font-extrabold text-shadeLime mb-1">10+</div>
-<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_years')">Humanitarian Service Since 2013</div>
-</div>
-<div class="p-4 border-r border-white/10 last:border-0">
-<div class="text-4xl md:text-5xl font-extrabold text-white drop-shadow-md mb-1">10</div>
-<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_beds')">Equipped Dialysis Units</div>
-</div>
-<div class="p-4 border-r border-white/10 last:border-0">
-<div class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-md mb-1 whitespace-nowrap">8,000 Sq. Ft.</div>
-<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_facility')">Karunya Bhavan Complex</div>
-</div>
-<div class="p-4">
-<div class="text-3xl md:text-4xl font-extrabold text-amber-300 mb-1">100% Free</div>
-<div class="text-xs md:text-sm text-slate-300 font-medium" x-text="t('metric_free')">Free Treatment to Needy</div>
-</div>
+<section id="healthcare-statistics" class="shade-section shade-health-statistics" aria-labelledby="health-statistics-title">
+<div class="max-w-7xl mx-auto">
+<div class="shade-health-statistics-heading"><p data-central-en="OUR IMPACT IN NUMBERS" data-central-ml="ഞങ്ങളുടെ സേവനം കണക്കുകളിൽ">OUR IMPACT IN NUMBERS</p><h2 id="health-statistics-title" data-central-en="Transforming Lives Through Care" data-central-ml="പരിചരണത്തിലൂടെ ജീവിതങ്ങൾ മാറ്റുന്നു">Transforming Lives Through Care</h2></div>
+<div class="shade-health-statistics-grid">
+<article><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><strong>13+</strong><h3 data-central-en="Years of Humanitarian Service" data-central-ml="ജീവകാരുണ്യ സേവന വർഷങ്ങൾ">Years of Humanitarian Service</h3><p data-central-en="Serving since 2013" data-central-ml="2013 മുതൽ സേവന രംഗത്ത്">Serving since 2013</p></article>
+<article><i class="fa-solid fa-hospital" aria-hidden="true"></i><strong>13</strong><h3 data-central-en="Dialysis Machines" data-central-ml="ഡയാലിസിസ് മെഷീനുകൾ">Dialysis Machines</h3><p data-central-en="Modern healthcare facility" data-central-ml="ആധുനിക ആരോഗ്യപരിചരണ സൗകര്യം">Modern healthcare facility</p></article>
+<article><i class="fa-solid fa-users" aria-hidden="true"></i><strong>~40</strong><h3 data-central-en="Patients Receiving Free Dialysis" data-central-ml="സൗജന്യ ഡയാലിസിസ് ലഭിക്കുന്ന രോഗികൾ">Patients Receiving Free Dialysis</h3><p data-central-en="Approximately 40 patients" data-central-ml="ഏകദേശം 40 രോഗികൾ">Approximately 40 patients</p></article>
+<article><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><strong>100%</strong><h3 data-central-en="Free Dialysis Treatment" data-central-ml="സൗജന്യ ഡയാലിസിസ് ചികിത്സ">Free Dialysis Treatment</h3><p data-central-en="For eligible patients in need" data-central-ml="അർഹരായ നിർധന രോഗികൾക്ക്">For eligible patients in need</p></article>
 </div>
 </div>
 </section>
@@ -473,7 +476,7 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <div class="lg:col-span-6 space-y-6">
 <h3 class="text-2xl font-bold text-shadeNavy" x-text="t('history_heading')">Founded in Memory of Sayyid Muhammedali Shihab Thangal</h3>
 <p class="text-slate-600 leading-relaxed" x-text="t('history_p1')">Established on September 10, 2013 at Kadappadi, Peruvallur (Malappuram Dt), SHADE Charity Cell was formed to ensure better living standards and healthcare access for marginalized sections of society.</p>
-<p class="text-slate-600 leading-relaxed" x-text="t('history_p2')">Over the past 10 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.</p>
+<p class="text-slate-600 leading-relaxed" x-text="t('history_p2')">Over more than 13 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.</p>
 <div class="bg-slate-50 border-l-4 border-shadeEmerald p-5 rounded-r-xl space-y-2">
 <div class="text-xs font-bold text-shadeEmerald uppercase" x-text="t('legacy_title')">Values of Empathy &amp; Self-Reliance</div>
 <p class="text-slate-700 font-medium text-sm italic" x-text="t('legacy_desc')">"Extending timely medical support, uplifting education, and standing by the underprivileged with dignity and compassion."</p>
@@ -541,10 +544,10 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 </div>
 <span class="text-xs font-bold text-shadeCyan uppercase tracking-wider block mb-1">Healthcare initiative of SHADE Charity Cell</span>
 <h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv1_title')">Pookoya Thangal Dialysis Center</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv1_desc')">10-bed modern dialysis unit providing 100% free sessions for impoverished kidney patients at Karunya Bhavan, Kadappadi.</p>
+<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv1_desc')">13 dialysis machines providing completely free dialysis to around 40 eligible patients in need at Karunya Bhavan, Kadappadi.</p>
 </div>
 <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md"><span data-shade-i18n="10 Beds • 8000 Sq.Ft">10 Beds • 8000 Sq.Ft</span></span>
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md"><span data-central-en="13 Machines • 8,000 Sq.Ft" data-central-ml="13 മെഷീനുകൾ • 8,000 ചതുരശ്ര അടി">13 Machines • 8,000 Sq.Ft</span></span>
 <button @click="openModal('request', 'dialysis')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
 <span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
 </button>
@@ -670,7 +673,7 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <span class="block" x-text="t('future_title1')">Building Permanent Revenue for</span>
 <span class="text-shadeLime" x-text="t('future_title2')">Free Dialysis Operations</span>
 </h2>
-<p class="text-slate-300 text-sm md:text-base leading-relaxed" x-text="t('future_desc')">Running a 10-bed free dialysis center requires recurring operational capital. SHADE is constructing a commercial shopping complex to generate permanent monthly rental income for free dialysis care.</p>
+<p class="text-slate-300 text-sm md:text-base leading-relaxed" x-text="t('future_desc')">Running a free dialysis center requires recurring operational capital. SHADE is constructing a commercial shopping complex to generate permanent monthly rental income for free dialysis care.</p>
 <!-- Interactive Square Foot Sponsor Calculator -->
 <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 space-y-4">
 <h4 class="text-sm font-bold text-white flex items-center gap-2">
@@ -827,6 +830,6 @@ header .shade-dialysis-mark img{display:block;width:clamp(138px,13vw,180px);heig
 <span x-text="toast.message"></span>
 </div>
 <!-- ALPINE JS BILINGUAL DICTIONARY & LOGIC -->
-<script src="assets/original.js"></script>
+<script src="assets/original.js?v=healthstats-20261211"></script>
 <a id="shade-equipment-shortcut" href="#sponsor-equipment" style="position:fixed;bottom:20px;left:20px;z-index:40;background:#71834B;color:white;padding:12px 18px;border-radius:30px;font:600 14px sans-serif;box-shadow:0 4px 18px #0003"><span data-shade-i18n="Equipment sponsorship">Equipment sponsorship</span></a><script src="assets/public-donations.js?v=impact-journey-20261211"></script></body>
 </html>
