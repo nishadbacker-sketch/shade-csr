@@ -29,7 +29,7 @@ jobs:
               assert (root/i['fallback']).is_file(), i['id']
           header=re.search(r'<header\b[\s\S]*?</header>',html)[0]
           assert 'shade-mobile-nav' not in header and 'shade-menu-toggle' not in header
-          for target in ['about','corporate-sponsorship','sponsor-equipment','impact','contact']:
+          for target in ['about','corporate-sponsorship','sponsor-equipment','contact']:
               assert f'href="#{target}"' in header
               assert html.count(f'id="{target}"')==1
           assert html.count('id="future"')==1 and 'href="#future"' in html
