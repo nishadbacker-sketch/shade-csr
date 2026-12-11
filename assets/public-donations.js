@@ -5,7 +5,7 @@ let publicState=null,publicFilter='All',publicBusy=false;
 const $=id=>document.getElementById(id);
 const L=(en,ml)=>document.documentElement.lang==='ml'?ml:en;
 const fmt=n=>'₹'+n.toLocaleString('en-IN');
-const unknown=()=>L('Not available','ലഭ്യമല്ല');
+const unknown=()=>L('Awaiting verification','സ്ഥിരീകരണം കാത്തിരിക്കുന്നു');
 const amountText=n=>Number.isSafeInteger(n)&&n>=0?fmt(n):unknown();
 const funds=()=>publicState?.funds||[];
 const fund=id=>funds().find(f=>f.id===id);
@@ -16,7 +16,6 @@ function fundOpen(n){contribution('BUILD',n);}
 function eqOpen(id){contribution(id);}
 function renderPublic(){
  document.querySelectorAll('[data-central-en]').forEach(e=>e.textContent=L(e.dataset.centralEn,e.dataset.centralMl));
- const state=$('shade-central-status');state.textContent=publicBusy&&!publicState?L('Checking verified collection records…','സ്ഥിരീകരിച്ച സമാഹരണം പരിശോധിക്കുന്നു…'):publicState?L('Bank-verified collections · updated ','ബാങ്ക് സ്ഥിരീകരിച്ച സമാഹരണം · പുതുക്കിയത് ')+publicState.updated.toLocaleString('en-IN'):L('Verified collection records are currently unavailable. Contact SHADE for contribution assistance.','സ്ഥിരീകരിച്ച സമാഹരണ വിവരങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. സംഭാവനയ്ക്കായി ഷെയ്‌ഡുമായി ബന്ധപ്പെടുക.');
  const eq=funds().filter(f=>f.id!=='BUILD');const total=eqItems.reduce((s,i)=>s+(fund(i.id)?.proposed_target??i.target),0);
  const sums=key=>publicState?eq.reduce((s,f)=>s+f[key],0):null;
  $('eqsummary').replaceChildren(...[[tr('Proposed collection'),fmt(total)],[tr('Verified'),amountText(sums('verified'))],[tr('Reserved / pending'),amountText(sums('pending'))],[tr('Available'),amountText(sums('available'))]].map(([a,b])=>{const d=node('div',null,'border rounded-2xl p-4');d.append(node('p',a,'text-xs text-slate-500'),node('p',b,'text-xl font-bold text-shadeNavy mt-1'));return d;}));
@@ -38,13 +37,12 @@ function renderPublic(){
  $('fundpercent').textContent=pct===null?tr('Target not set'):pct.toFixed(1)+'% '+tr('received');$('fundbalance').textContent=building?.proposed_target?tr('Remaining')+': '+fmt(Math.max(0,building.proposed_target-building.verified)):tr('Balance pending target');$('fundpending').textContent=tr('Awaiting verification (not reserved)')+': '+amountText(building?.pending);
  const completed=$('eqcompleted');completed.replaceChildren(...eq.filter(f=>f.verified>=f.proposed_target).map(f=>node('div',tr(eqItems.find(i=>i.id===f.id)?.name||f.name)+' — '+L('Funding verified; procurement status awaiting confirmation','സമാഹരണം സ്ഥിരീകരിച്ചു; വാങ്ങൽ വിവരങ്ങൾ സ്ഥിരീകരിക്കാനുണ്ട്'))));
  $('impact-empty-title').textContent=publicState?L('No fully funded equipment recorded yet','സമാഹരണം പൂർത്തിയായ ഉപകരണങ്ങൾ ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല'):L('Verified equipment updates are currently unavailable','സ്ഥിരീകരിച്ച ഉപകരണ വിവരങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല');
- $('shade-payment-notice').textContent=approved()?L('Select equipment or building fund to continue.','ഉപകരണമോ കെട്ടിട ഫണ്ടോ തിരഞ്ഞെടുക്കുക.'):L('Online donation processing is not yet available. For approved UPI or bank transfer instructions, contact SHADE directly.','ഓൺലൈൻ സംഭാവന സംവിധാനം ഇപ്പോൾ ലഭ്യമല്ല. അംഗീകൃത UPI അല്ലെങ്കിൽ ബാങ്ക് ട്രാൻസ്ഫർ വിവരങ്ങൾക്ക് ഷെയ്‌ഡുമായി നേരിട്ട് ബന്ധപ്പെടുക.');
 }
 async function refreshPublic(){
- if(publicBusy)return;publicBusy=true;$('shade-central-refresh').disabled=true;
+ if(publicBusy)return;publicBusy=true;
  if(!publicState)renderPublic();const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),8000);
- try{const res=await fetch('donations.php?summary=1',{cache:'no-store',credentials:'omit',signal:ac.signal});if(!res.ok)throw Error('unavailable');const d=await res.json();const ids=[...eqItems.map(i=>i.id),'BUILD'];const int=n=>Number.isSafeInteger(n)&&n>=0;if(d.mode!=='central-ledger'||!Array.isArray(d.funds)||d.funds.length!==ids.length||!ids.every(id=>d.funds.filter(f=>f.id===id).length===1)||!d.funds.every(f=>int(f.verified)&&int(f.pending)&&(f.id==='BUILD'?(f.proposed_target===null||int(f.proposed_target)&&f.proposed_target>0):int(f.proposed_target)&&f.proposed_target>0&&int(f.available))))throw Error('invalid');publicState={...d,updated:new Date()};}catch(e){publicState=null;}finally{clearTimeout(timer);publicBusy=false;$('shade-central-refresh').disabled=false;renderPublic();}
+ try{const res=await fetch('donations.php?summary=1',{cache:'no-store',credentials:'omit',signal:ac.signal});if(!res.ok)throw Error('unavailable');const d=await res.json();const ids=[...eqItems.map(i=>i.id),'BUILD'];const int=n=>Number.isSafeInteger(n)&&n>=0;if(d.mode!=='central-ledger'||!Array.isArray(d.funds)||d.funds.length!==ids.length||!ids.every(id=>d.funds.filter(f=>f.id===id).length===1)||!d.funds.every(f=>int(f.verified)&&int(f.pending)&&(f.id==='BUILD'?(f.proposed_target===null||int(f.proposed_target)&&f.proposed_target>0):int(f.proposed_target)&&f.proposed_target>0&&int(f.available))))throw Error('invalid');publicState={...d,updated:new Date()};}catch(e){publicState=null;}finally{clearTimeout(timer);publicBusy=false;renderPublic();}
 }
-function eqRender(){renderPublic()}
-function startPublic(){renderPublic();$('shade-central-refresh').addEventListener('click',refreshPublic);refreshPublic();setInterval(()=>{if(!document.hidden)refreshPublic()},60000);const header=document.querySelector('header');if(header&&typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(Math.ceil(header.getBoundingClientRect().height)+12)+'px'}).observe(header);}
+function eqRender(){if($('eqcards'))renderPublic()}
+function startPublic(){renderPublic();refreshPublic();setInterval(()=>{if(!document.hidden)refreshPublic()},60000);const header=document.querySelector('header');if(header&&typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{document.documentElement.style.scrollPaddingTop=(Math.ceil(header.getBoundingClientRect().height)+12)+'px'}).observe(header);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startPublic,{once:true});else startPublic();
