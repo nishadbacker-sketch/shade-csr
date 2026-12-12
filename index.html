@@ -576,6 +576,29 @@ header .shade-csr-header-cta{background:#3e4d30;color:#fff}
 @media(max-width:380px){#eqcards .eq-compact-actions .eq-compact-sponsor{font-size:.66rem}#eqcards .eq-compact-actions .eq-share{flex-basis:40px}#eqcards .eq-compact-actions .eq-share>summary{width:40px}#future .shade-custom-fund>div{flex-wrap:wrap}#future .shade-custom-fund input,#future .shade-custom-fund button{flex-basis:100%}}
 </style>
 <style id="shade-image-credit-style">.shade-expansion-credit{display:inline-block;margin-left:.25rem;text-decoration:underline;text-underline-offset:2px;font-size:inherit;color:inherit}</style>
+<style id="shade-services-compact-mobile">
+@media(max-width:767px){
+#services{padding-block:24px}
+#services>.max-w-7xl>.text-center.max-w-3xl{margin-bottom:16px}
+#services>.max-w-7xl>.text-center.max-w-3xl h2{font-size:clamp(20px,5vw,26px);line-height:1.3}
+#services>.max-w-7xl>.text-center.max-w-3xl p{font-size:13px;line-height:1.5;margin-top:6px}
+#services .shade-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;align-items:stretch}
+#services .shade-standard-card{min-width:0;padding:10px;border-radius:10px;gap:6px;overflow-wrap:anywhere}
+#services .shade-standard-card>div:first-child{min-width:0}
+#services .shade-healthcare-media{height:88px;min-height:88px;margin-bottom:8px;padding:4px}
+#services .shade-healthcare-media img,#services .shade-vehicle-media img.shade-vehicle-illustration{height:80px;max-width:100%;width:100%;object-fit:contain}
+#services .shade-healthcare-media.shade-ward-photo img{height:100%;object-fit:contain}
+#services .shade-standard-card>div:first-child>div:first-child:not(.shade-healthcare-media){width:40px;height:40px;font-size:18px;margin-bottom:8px}
+#services .shade-standard-card>div:first-child>span{font-size:10px;line-height:1.4;letter-spacing:0}
+#services .shade-standard-card h3{font-size:14px;line-height:1.4;margin:4px 0 6px}
+#services .shade-standard-card p{font-size:12px;line-height:1.5;margin-bottom:6px}
+#services .shade-standard-card>div:last-child{flex-direction:column;align-items:stretch;gap:4px;padding-top:6px;min-height:0}
+#services .shade-standard-card>div:last-child>span{font-size:10px;line-height:1.4;padding:4px 5px;white-space:normal}
+#services .shade-standard-card>div:last-child>button{min-height:44px;justify-content:center;text-align:center;font-size:12px;line-height:1.35;gap:4px}
+#services .shade-standard-card>div:last-child>button i{flex-shrink:0}
+}
+@media(max-width:359px){#services .shade-standard-card{padding:8px}#services .shade-card-grid{gap:6px!important}#services .shade-standard-card h3{font-size:13px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
