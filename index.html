@@ -653,6 +653,10 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 }
 @media(max-width:359px){header .shade-header-brand{gap:3px}header .shade-dialysis-mark{padding-left:3px}header .shade-dialysis-mark img{width:78px}header .shade-header-actions a{font-size:10px}}
 </style>
+<style id="shade-menu-left">
+@media(max-width:900px){header .shade-header-brand{gap:5px}header .shade-header-brand #shade-mobile-menu{flex:0 0 44px;margin-right:2px}header .shade-header-actions{gap:0}header .shade-dialysis-mark{flex:0 1 auto;min-width:0}header .shade-dialysis-mark img{max-width:100%}}
+@media(max-width:359px){header .shade-header-brand{gap:3px}header .shade-header-brand #shade-mobile-menu{margin-right:0}header .shade-header-actions a{width:76px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -679,7 +683,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="shade-header-row flex justify-between items-center h-20">
 <!-- Parent charity and dialysis initiative logos -->
-<div class="shade-header-brand">
+<div class="shade-header-brand"><button id="shade-mobile-menu" type="button" aria-label="Menu" aria-controls="shade-main-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="shade-menu-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="shade-menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
 <!-- Parent organisation: exact SHADE Charity Cell logo -->
 <a aria-label="SHADE Charity Cell Kadappadi home" class="shade-parent-mark flex items-center group flex-shrink-0" href="#home">
 <img alt="SHADE Charity Cell logo" class="h-[68px] w-[68px] sm:h-[76px] sm:w-[76px] object-contain flex-shrink-0" decoding="async" height="1254" src="assets/shade-logo.webp" width="1254"/>
@@ -695,7 +699,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <a class="hover:text-shadeNavy transition shade-csr-nav" href="#corporate-sponsorship" data-central-en="CSR Partnership" data-central-ml="CSR പങ്കാളിത്തം">CSR Partnership</a>
 <a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
 <!-- Action CTAs -->
-<div class="shade-header-actions flex items-center gap-3"><button id="shade-mobile-menu" type="button" aria-label="Menu" aria-controls="shade-main-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="shade-menu-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="shade-menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
+<div class="shade-header-actions flex items-center gap-3">
 <a class="shade-csr-header-cta bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#corporate-sponsorship">
 <i class="fa-solid fa-handshake" aria-hidden="true"></i>
 <span data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</span>
