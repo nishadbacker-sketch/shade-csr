@@ -87,7 +87,8 @@ with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
    post('commitments','csr_commitment','Amount cannot be below',**(commit|{'id':1,'amount':5000}))
    post('proposals','csr_proposal','Existing commitments require',**(proposal|{'id':1,'status':'declined','submitted':'2026-12-12'}))
    assert rows('SELECT ref,commitment_id FROM receipt_links')==[('QA-VERIFIED',1)]
-   b=req(url+'&tab=reports',cookie=auth)[2];assert '₹10,000' in b and '₹40,000' in b and 'Linked verified receipt QA-VERIFIED' in b
+   b=req(url+'&tab=reports',cookie=auth)[2];assert '₹10,000' in b and '₹40,000' in b
+   b=req('/donations.php?admin=1&view=reports&tab=audit',cookie=auth)[2];assert 'Linked verified receipt QA-VERIFIED' in b and 'Financial ledger audit trail' in b
    st,h,b=req(url+'&tab=reports&export=commitments',cookie=auth);assert st==200 and 'text/csv' in h['Content-Type'] and "'=QA-REF" in b and '10000,40000' in b
    post('commitments','csr_unlink','Financial ledger unchanged.',commitment_id=1,receipt_ref='QA-VERIFIED')
    assert not rows('SELECT * FROM receipt_links')
@@ -97,6 +98,29 @@ with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
     assert list(db.execute('SELECT * FROM donations ORDER BY ref'))==before
     assert list(db.execute('SELECT * FROM equipment_rfq'))==rfq
    for tab in ('overview','companies','enquiries','proposals','followups','commitments','reports'):assert req(url+'&tab='+tab,cookie=auth)[0]==200
+   # Consolidated navigation, shared registers and legacy routes.
+   paths=['dashboard','donations','verification','reservations','building','equipment','quotations','reports','settings']
+   for view in paths:
+    st,_,b=req('/donations.php?admin=1&view='+view,cookie=auth);assert st==200,view
+    nav=re.search(r'<nav aria-label="Administration" id="admin-main-nav">(.*?)</nav>',b,re.S).group(1)
+    assert nav.count('<a ')==7 and nav.count('aria-current="page"')==1,view
+   st,_,b=req('/donations.php?admin=1&view=dashboard',cookie=auth)
+   assert 'Executive Dashboard' in b and 'CSR funding pipeline' in b and 'Existing verified equipment &amp; building ledger' not in b and 'Collection overview' not in b
+   b=req(url+'&tab=overview',cookie=auth)[2];assert 'Executive Dashboard' in b and 'CSR funding pipeline' in b
+   b=req('/donations.php?admin=1&view=building',cookie=auth)[2];assert 'Open filtered donation register' in b and 'Save approved target' in b and 'Apply filters' not in b
+   b=req('/donations.php?admin=1&view=building&status=verified',cookie=auth)[2];assert 'Donation register' in b and 'Apply filters' in b
+   b=req('/donations.php?admin=1&view=reservations',cookie=auth)[2];assert 'Record bank-confirmed contribution' in b and 'Pending bank verification & active reservations' in b
+   b=req('/donations.php?admin=1&view=equipment',cookie=auth)[2];assert 'Master funding register' in b and 'Permanent revenue building fund' in b
+   b=req(url+'&tab=enquiries',cookie=auth)[2];assert 'Effective stage' in b and 'Funding approved' in b
+   b=req(url+'&tab=reports&report=impact',cookie=auth)[2];assert 'Implementation & impact evidence register' in b
+   # Supplier follow-up fixture in isolated DB; both sources are visible in common agenda.
+   with sqlite3.connect(ledger) as db:
+    db.execute("INSERT INTO equipment_rfq(item,state,contact_name,phone,email,amount,quote_ref,follow_up,notes,updated) VALUES('US','follow_up','','','',NULL,'','2026-12-12','QA RFQ',?)",(int(time.time()),))
+   b=req(url+'&tab=followups',cookie=auth)[2];assert 'QA RFQ' in b and 'QA only' in b
+   b=req(url+'&tab=followups&source=supplier',cookie=auth)[2];assert 'QA RFQ' in b and 'QA only' not in b and 'Open quotation' in b
+   b=req(url+'&tab=followups&source=corporate',cookie=auth)[2];assert 'QA only' in b and 'QA RFQ' not in b
+   assert summary()==before_summary
+   print('PASS: seven-module navigation, legacy routes, master register, unified dashboard, proposal-aware stage, shared corporate/supplier follow-up and report centre.')
    assert req('/donations.php?admin=1',{'csrf':csrf,'action':'logout'},auth)[0]==303
    assert 'Admin login' in req(url,cookie=auth)[2]
    assert req(url,{'csrf':csrf,'action':'csr_company','name':'After logout'},auth)[0]==403
