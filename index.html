@@ -635,22 +635,6 @@ section h2,section h3,footer a,footer p{overflow-wrap:anywhere}
 #csr-documentation .shade-csr-doc-grid{grid-template-columns:1fr}
 }
 </style>
-<style id="shade-journey-mobile-final">
-@media(max-width:900px){
-#shade-journey .journey-scroll{overflow:visible;scroll-snap-type:none;padding:0 0 4px;min-width:0}
-#shade-journey .journey-track{display:flex;flex-direction:column;min-width:0;width:100%;gap:0;padding:0;position:relative}
-#shade-journey .journey-track:before{display:block;content:"";position:absolute;left:17px;right:auto;top:20px;bottom:28px;width:2px;height:auto;background:#b6c4a0}
-#shade-journey .journey-track li{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;grid-row:auto;column-gap:12px;row-gap:4px;text-align:left;align-items:start;padding:8px 0 20px;min-width:0;scroll-snap-align:none}
-#shade-journey .journey-track li:last-child{padding-bottom:8px}
-#shade-journey .journey-dot{grid-column:1;grid-row:1/4;margin:0 auto;width:34px;height:34px;font-size:13px;z-index:1}
-#shade-journey .journey-date{grid-column:2;grid-row:1;font-size:15px;line-height:1.4;margin:0;text-align:left}
-#shade-journey .journey-track h3{grid-column:2;grid-row:2;min-height:0;font-size:16px;line-height:1.4;margin:0;text-align:left;overflow-wrap:anywhere}
-#shade-journey .journey-description{grid-column:2;grid-row:3;font-size:14px;line-height:1.65;margin:0;text-align:left;overflow-wrap:anywhere}
-#shade-journey .journey-hint{display:none}
-#shade-journey .journey-heading{margin-bottom:20px}
-#shade-journey .journey-heading p{font-size:14px;line-height:1.5}
-}
-</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
