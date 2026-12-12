@@ -635,6 +635,24 @@ body>.bg-shadeNavy:first-of-type>.max-w-7xl>div:last-child>a{font-size:11px;line
 }
 @media(max-width:359px){header>.max-w-7xl{padding-inline:8px}header .shade-header-row{column-gap:5px}header .shade-header-actions a{font-size:10px}header .shade-nav a{font-size:11px}}
 </style>
+<style id="shade-compact-mobile-nav">
+#shade-mobile-menu{display:none}
+@media(max-width:900px){
+header .shade-header-row{grid-template-columns:minmax(0,1fr) auto}
+header .shade-header-actions{gap:4px;align-items:center;min-width:0}
+header .shade-header-actions a{width:clamp(76px,24vw,140px);padding:5px 4px;min-height:44px}
+header .shade-header-actions a i{display:none}
+header .shade-dialysis-mark img{width:clamp(78px,28vw,155px)}
+#shade-mobile-menu{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid #dce4d1;border-radius:8px;background:white;color:#3e4d30;padding:0;cursor:pointer}
+#shade-mobile-menu .shade-menu-close,#shade-mobile-menu[aria-expanded=true] .shade-menu-bars{display:none}
+#shade-mobile-menu[aria-expanded=true] .shade-menu-close{display:block}
+#shade-mobile-menu:focus-visible,header .shade-nav a:focus-visible{outline:2px solid #71834b;outline-offset:2px}
+header .shade-header-row[data-menu-ready=true] .shade-nav{display:none!important}
+header .shade-header-row[data-menu-ready=true][data-menu-open=true] .shade-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:6px 0 2px}
+header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-height:44px}
+}
+@media(max-width:359px){header .shade-header-brand{gap:3px}header .shade-dialysis-mark{padding-left:3px}header .shade-dialysis-mark img{width:78px}header .shade-header-actions a{font-size:10px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -672,12 +690,12 @@ body>.bg-shadeNavy:first-of-type>.max-w-7xl>div:last-child>a{font-size:11px;line
 <img src="assets/shade-dialysis-header.webp" alt="Shade Pookoya Thangal Dialysis Center, Shihab Thangal Kariunya Bhavan, Kadappadi" width="560" height="239" decoding="async" loading="eager"/>
 </a></div>
 <!-- Desktop Navigation Links -->
-<nav aria-label="Main navigation" class="shade-nav">
+<nav id="shade-main-navigation" aria-label="Main navigation" class="shade-nav">
 <a class="hover:text-shadeNavy transition" href="#about" x-text="t('nav_about')">About SHADE</a>
 <a class="hover:text-shadeNavy transition shade-csr-nav" href="#corporate-sponsorship" data-central-en="CSR Partnership" data-central-ml="CSR പങ്കാളിത്തം">CSR Partnership</a>
 <a class="hover:text-shadeNavy transition" href="#sponsor-equipment"><span data-shade-i18n="Sponsor Equipment">Sponsor Equipment</span></a><a class="hover:text-shadeNavy transition" href="#contact"><span data-shade-i18n="Contact">Contact</span></a></nav>
 <!-- Action CTAs -->
-<div class="shade-header-actions flex items-center gap-3">
+<div class="shade-header-actions flex items-center gap-3"><button id="shade-mobile-menu" type="button" aria-label="Menu" aria-controls="shade-main-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="shade-menu-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="shade-menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
 <a class="shade-csr-header-cta bg-gradient-to-r from-shadeNavy to-shadeCyan text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-shadeNavy/20 hover:shadow-lg transition flex items-center gap-2 transform hover:-translate-y-0.5" href="#corporate-sponsorship">
 <i class="fa-solid fa-handshake" aria-hidden="true"></i>
 <span data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</span>
@@ -1176,5 +1194,6 @@ body>.bg-shadeNavy:first-of-type>.max-w-7xl>div:last-child>a{font-size:11px;line
 <script src="assets/public-donations.js?v=official-name-20261212"></script><script id="shade-csr-enquiry-script">
 (function(){'use strict';const form=document.getElementById('csr-enquiry-form');if(!form)return;form.addEventListener('input',e=>{if(typeof e.target.setCustomValidity==='function')e.target.setCustomValidity('');});form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const get=key=>String(d.get(key)||'').trim();for(const name of ['organisation','contact','email','phone','project']){const field=form.elements.namedItem(name);if(!get(name)){field.setCustomValidity(document.documentElement.lang==='ml'?'ഈ വിവരം നൽകുക':'Please enter this information.');field.reportValidity();return;}}if(!d.get('consent'))return;const message=['Hello SHADE, our organisation would like to discuss a corporate partnership.','','Organisation: '+get('organisation'),'Contact person: '+get('contact'),'Designation: '+(get('designation')||'Not specified'),'Email: '+get('email'),'Contact number: '+get('phone'),'Preferred project: '+get('project'),'Indicative budget: '+(get('budget')||'To discuss'),'Additional information: '+(get('message')||'None'),'','I agree to be contacted about this enquiry.'].join('\n');window.location.assign('https://wa.me/919048824545?text='+encodeURIComponent(message));});})();
 </script><script id="shade-journey-wave-script">(()=>{const root=document.getElementById('shade-journey');if(!root)return;const buttons=[...root.querySelectorAll('[data-journey-index]')],items=[...root.querySelectorAll('.journey-track>li')];const mq=matchMedia('(max-width:900px)');let active=0;function render(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));items.forEach((el,i)=>{el.hidden=mq.matches&&i!==active;el.classList.toggle('shade-journey-selected',i===active);});}buttons.forEach((b,i)=>b.addEventListener('click',()=>renderAfter(i)));function renderAfter(i){active=i;render();}if(mq.addEventListener)mq.addEventListener('change',render);else mq.addListener(render);render();})();</script>
+<script id="shade-mobile-nav-behavior">(()=>{const b=document.getElementById('shade-mobile-menu'),n=document.getElementById('shade-main-navigation'),r=b?.closest('.shade-header-row');if(!b||!n||!r)return;const mq=matchMedia('(max-width:900px)');function label(){b.setAttribute('aria-label',document.documentElement.lang==='ml'?(b.getAttribute('aria-expanded')==='true'?'മെനു അടയ്ക്കുക':'മെനു തുറക്കുക'):(b.getAttribute('aria-expanded')==='true'?'Close navigation':'Open navigation'))}function set(open){r.dataset.menuOpen=String(open);b.setAttribute('aria-expanded',String(open));label()}r.dataset.menuReady='true';set(false);b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)set(false)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mq.matches&&r.dataset.menuOpen==='true'){set(false);b.focus()}});document.addEventListener('click',e=>{if(mq.matches&&r.dataset.menuOpen==='true'&&!r.contains(e.target))set(false)});if(mq.addEventListener)mq.addEventListener('change',()=>set(false));else mq.addListener(()=>set(false));new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 </body>
 </html>
