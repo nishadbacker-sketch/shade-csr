@@ -14,6 +14,7 @@ jobs:
       - name: Source checks
         run: |
           php -l donations.php
+          php -l csr-admin.php
           node --check assets/public-donations.js
           node --check assets/building.js
           node --check assets/original.js
@@ -101,3 +102,6 @@ jobs:
           assert all(x['verified']==0 for x in json.loads(get('?summary=1')[1])['funds'])
           print('Isolated disabled-state, initial balances and unauthorized mutation checks passed.')
           PY
+
+      - name: Isolated CSR integration checks
+        run: python3 tests/csr-integration.py

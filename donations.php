@@ -81,9 +81,24 @@ $public=($c['public_reservations_enabled']??false)===true;
 $stored=query($db,"SELECT value FROM fund_settings WHERE name='building_target'")->fetchColumn();
 if($stored!==false)$building=(int)$stored;
 $isAdmin=admin($c);
-$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','quotations'=>'Supplier quotations','building'=>'Building fund','reports'=>'Reports & audit','settings'=>'Settings'];
+$views=['dashboard'=>'Dashboard','donations'=>'Donations','reservations'=>'Reservations','verification'=>'Bank verification','equipment'=>'Equipment management','quotations'=>'Supplier quotations','building'=>'Building fund','reports'=>'Reports & audit','csr'=>'CSR management','settings'=>'Settings'];
 $view=is_string($_GET['view']??null)&&isset($views[$_GET['view']])?$_GET['view']:'dashboard';
 $msg=is_string($_SESSION['flash']??null)?$_SESSION['flash']:'';unset($_SESSION['flash']);
+// CSR records are separate and only opened through this authenticated admin view.
+if($view==='csr'&&$_SERVER['REQUEST_METHOD']==='POST'&&!$isAdmin)fail(403,'Administrator required.');
+if($view==='csr'&&$isAdmin&&!isset($_GET['summary'])){
+ if($_SERVER['REQUEST_METHOD']==='POST'&&(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf'])))fail(403,'Invalid form token.');
+ define('SHADE_CSR_ADMIN',true);
+ require __DIR__.'/csr-admin.php';
+ date_default_timezone_set('Asia/Kolkata');
+ try{$csr=csrOpen($private);}catch(Throwable $e){error_log('SHADE CSR storage unavailable');fail(503,'CSR management unavailable. Existing ledger is unchanged.');}
+ $csrTab=csrTab($_GET['tab']??'overview');
+ if($_SERVER['REQUEST_METHOD']==='POST'){
+  try{$msg=csrWrite($csr,$db,$names); }catch(DomainException $e){$msg=$e->getMessage();}catch(Throwable $e){error_log('SHADE CSR write failed');$msg='Unable to save CSR record. Check duplicate references or contact the administrator.';}
+  $_SESSION['flash']=$msg;header('Location: donations.php?admin=1&view=csr&tab='.rawurlencode($csrTab),true,303);exit;
+ }
+ if(($_GET['export']??null)==='commitments')csrExport($csr,$db,$names);
+}
 if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf']))fail(403,'Invalid form token.');
  $act=$_POST['action']??'';
@@ -171,7 +186,7 @@ if(isset($_GET['summary'])){header('Content-Type: application/json; charset=UTF-
 
 header('Content-Type: text/html; charset=UTF-8');
 date_default_timezone_set('Asia/Kolkata');
-$adminPage=isset($_GET['admin'])||$isAdmin;
+$adminPage=isset($_GET['admin'])||$isAdmin||$view==='csr';
 $equipment=array_values(array_filter($summary,fn($s)=>$s['id']!=='BUILD'));
 $build=end($summary);
 $total=array_sum(array_column($equipment,'proposed_target'));
@@ -259,6 +274,8 @@ $body="Dear ".$v['name']." team,\n\nSHADE Charitable Trust, Kadappadi, Malappura
 <?php endforeach;?>
 <?php elseif($view==='reports'):?>
 <div class="metrics"><?php metric('Total verified',money($verified+$build['verified']),'Equipment + building');metric('Equipment verified',money($verified));metric('Building verified',money($build['verified']));metric('Verified receipts',(string)$receiptCount);?></div><section class="panel"><div class="panel-head"><h2>Fund-wise report</h2></div><?php collectionTable($summary)?></section><section class="panel"><div class="panel-head"><h2>Audit trail</h2><small>Latest 100 recorded actions</small></div><?php if(!$auditRows):?><div class="empty">No ledger actions recorded yet.</div><?php else:?><div class="table-wrap"><table><thead><tr><th>Time (IST)</th><th>Reference</th><th>Action</th></tr></thead><tbody><?php foreach($auditRows as $r):?><tr><td><?=h(dt($r['at']))?></td><td><?=h($r['ref'])?></td><td><?=h($r['action'])?></td></tr><?php endforeach;?></tbody></table></div><?php endif;?></section>
+<?php elseif($view==='csr'):?>
+<?php csrRender($csr,$db,$names,$summary,$csrTab);?>
 <?php elseif($view==='settings'):?>
 <section class="panel"><div class="panel-head"><h2>Production configuration</h2></div><div class="checklist"><div><span class="setting-label">Central ledger</span><span class="status verified">Connected</span></div><div><span class="setting-label">Public reservations</span><span class="status <?=$public?'verified':'pending'?>"><?=$public?'Enabled':'Disabled'?></span></div><div><span class="setting-label">Online payment processing</span><span class="status pending">Disabled</span></div><div><span class="setting-label">Equipment reservation expiry</span><span>30 minutes</span></div><div><span class="setting-label">Bank reconciliation</span><span>Manual confirmation</span></div><div><span class="setting-label">Admin session duration</span><span>30 minutes</span></div><div><span class="setting-label">Building target</span><a href="?admin=1&amp;view=building">Manage approved target</a></div></div><p class="notice">Payment settings require approved private server configuration and separate testing. Passwords and bank credentials are not displayed. Backup scheduling and restore verification must be completed on the server.</p></section>
 <?php endif;?>
