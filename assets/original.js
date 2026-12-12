@@ -72,7 +72,7 @@
                     btn_assistance: { en: 'Request Patient Support', ml: 'സേവനങ്ങൾക്ക് ബന്ധപ്പെടുക' },
                     hero_card_sub: { en: 'Vallikkunnu Constituency 1st Free Dialysis Center', ml: 'വള്ളിക്കുന്ന് മണ്ഡലത്തിലെ ആദ്യത്തെ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം' },
                     hero_card_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
-                    hero_point1: { en: '13 dialysis machines providing free dialysis care', ml: '13 മെഷീനുകളുള്ള സൗജന്യ ഡയാലിസിസ് സെന്റർ' },
+                    hero_point1: { en: 'Opened as a 10-bed free dialysis unit. SHADE now reports 13 dialysis machines.', ml: '10 കിടക്കകളുള്ള സൗജന്യ ഡയാലിസിസ് യൂണിറ്റായി ആരംഭിച്ചു. നിലവിൽ 13 ഡയാലിസിസ് മെഷീനുകളുണ്ടെന്ന് SHADE റിപ്പോർട്ട് ചെയ്യുന്നു.' },
                     hero_point2: { en: '8,000 Sq.Ft 2-story building on 31 cents land', ml: '8000 സ്‌ക്വയർ ഫീറ്റ് ഇരുനില കെട്ടിടം (31 സെന്റ് ഭൂമി)' },
                     hero_point3: { en: 'Free Alto car pick-up & drop for kidney patients', ml: 'രോഗികൾക്കായി പ്രത്യേക വാഹന സൗകര്യം (Alto)' },
                     hero_learn_more: { en: 'View Dialysis Center Details', ml: 'ഡയാലിസിസ് സെന്റർ വിവരങ്ങൾ' },
@@ -103,7 +103,7 @@
                     established_lbl: { en: 'Established Date', ml: 'ആരംഭിച്ചത്' },
                     location_lbl: { en: 'Headquarters', ml: 'ആസ്ഥാനം' },
                     chairman_name: { en: 'Sayyid Munavvarali Shihab Thangal', ml: 'സയ്യിദ് മുനവ്വറലി ശിഹാബ് തങ്ങൾ' },
-                    chairman_role: { en: 'Chairman, SHADE Charity Center', ml: 'ചെയർമാൻ, ഷെയ്‌ഡ് ചാരിറ്റി സെന്റർ' },
+                    chairman_role: { en: 'Chairman, SHADE Charity Cell', ml: 'ചെയർമാൻ, ഷെയ്‌ഡ് ചാരിറ്റി സെൽ' },
                     chairman_quote: {
                         en: '"My revered father’s vision lives through SHADE. We have completed the 10-bed Pookoya Thangal Free Dialysis Center. As managing a dialysis center requires continuous funding, we are planning a commercial complex to generate permanent recurring revenue for uninterrupted free operations."',
                         ml: '"എന്റെ വന്ദ്യ പിതാവിൻ്റെ നാമധേയത്തിൽ പ്രവർത്തിക്കുന്ന ചാരിറ്റിയാണ് ഷെയ്‌ഡ്. മർഹൂം പൂക്കോയ തങ്ങളുടെ നാമധേയത്തിൽ വള്ളിക്കുന്ന് മണ്ഡലത്തിലെ ആദ്യ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം ഇവിടെ സജ്ജമായിരിക്കുകയാണ്. ഇതിന്റെ സ്ഥിരമായ നടത്തിപ്പിനായി ഒരു ഷോപ്പിംഗ് കോംപ്ലക്സ് കൂടി നിർമ്മിക്കാൻ നമ്മൾ പദ്ധതിയിടുന്നു. നിങ്ങളുടെ പ്രാർത്ഥനയും സഹായവും അഭ്യർത്ഥിക്കുന്നു."'
@@ -197,12 +197,12 @@
                     dialysis_modal_sub: { en: 'Shihab Thangal Karunya Bhavan', ml: 'ശിഹാബ് തങ്ങൾ കാരുണ്യ ഭവൻ' },
                     dialysis_modal_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
                     dialysis_modal_p1: {
-                        en: 'Kidney dialysis requires expensive and continuous medical procedures. Needy patients often struggle to afford weekly treatment. SHADE originally established a 10-bed dialysis center for free care; the current reported capacity is 13 dialysis machines.',
+                        en: 'Kidney dialysis requires expensive and continuous medical procedures. Needy patients often struggle to afford weekly treatment. Opened as a 10-bed free dialysis unit. SHADE now reports 13 dialysis machines.',
                         ml: 'കിഡ്നി രോഗികൾ അനുദിനം വർദ്ധിക്കുമ്പോൾ ഭീമമായ ചെലവാണ് ഡയാലിസിസിന് വരുന്നത്. ഈ സാഹചര്യത്തിലാണ് നിർധനരായ രോഗികൾക്കായി വള്ളിക്കുന്ന് മണ്ഡലത്തിൽ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം ആരംഭിക്കുന്നത്.'
                     },
                     dialysis_modal_p2: {
                         en: 'Equipped with state-of-the-art dialysis machines and expert healthcare staff, the facility ensures safety, dignity, and free transport for every registered patient.',
-                        ml: 'ആദ്യഘട്ടത്തിൽ 10 കിടക്കകളോടെ ആരംഭിച്ച കേന്ദ്രത്തിൽ നിലവിൽ 13 ഡയാലിസിസ് മെഷീനുകൾ ഉണ്ടെന്നാണ് റിപ്പോർട്ട്. ഡയാലിസിസ് രോഗികൾക്കായി പ്രത്യേക ആൾട്ടോ വാഹനം വഴി സൗജന്യ ട്രാൻസ്പോർട്ടേഷനും നൽകുന്നു.'
+                        ml: '10 കിടക്കകളുള്ള സൗജന്യ ഡയാലിസിസ് യൂണിറ്റായി ആരംഭിച്ചു. നിലവിൽ 13 ഡയാലിസിസ് മെഷീനുകളുണ്ടെന്ന് SHADE റിപ്പോർട്ട് ചെയ്യുന്നു. ഡയാലിസിസ് രോഗികൾക്കായി പ്രത്യേക ആൾട്ടോ വാഹനം വഴി സൗജന്യ ട്രാൻസ്പോർട്ടേഷനും നൽകുന്നു.'
                     }
                 },
 
