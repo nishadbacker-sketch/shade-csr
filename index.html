@@ -616,6 +616,25 @@ header .shade-csr-header-cta{background:#3e4d30;color:#fff}
 #shade-journey .journey-track li.shade-journey-selected{background:#f0f4e9;border-radius:8px}
 @media(max-width:900px){#shade-journey .journey-track{display:block}#shade-journey .journey-track li{padding:10px 12px;text-align:left;grid-template-rows:auto auto auto}#shade-journey .journey-track h3{font-size:15px;line-height:1.4;margin:2px 0 4px;min-height:0}#shade-journey .journey-description{font-size:13px;line-height:1.5}#shade-journey .journey-heading{margin-bottom:12px}#shade-journey .journey-date{font-size:14px}#shade-journey .shade-wave-map{margin-bottom:6px}}
 </style>
+<style id="shade-header-compact-fix">
+@media(max-width:900px){
+header>.max-w-7xl{padding-inline:12px}
+header .shade-header-row{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;padding:5px 0 4px;min-height:0}
+header .shade-header-brand{gap:6px;min-width:0}
+header .shade-parent-mark img{width:clamp(40px,12vw,58px);height:clamp(40px,12vw,58px);object-fit:contain}
+header .shade-dialysis-mark{padding-left:6px;min-width:0}
+header .shade-dialysis-mark img{width:clamp(90px,30vw,155px);max-width:100%;height:auto;max-height:58px}
+header .shade-header-actions{min-width:0;grid-column:2;grid-row:1}
+header .shade-header-actions a{width:clamp(88px,28vw,140px);min-height:44px;padding:5px 7px;font-size:11px;line-height:1.35;gap:4px;white-space:normal;overflow-wrap:anywhere}
+header .shade-header-actions a i{flex-shrink:0}
+header .shade-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;grid-row:2;gap:2px;border-top:1px solid #e1e7d8;padding-top:2px;align-items:stretch}
+header .shade-nav a{min-width:0;min-height:44px;padding:3px 2px;text-align:center;font-size:clamp(11px,2.9vw,13px);line-height:1.3;overflow-wrap:anywhere}
+body>.bg-shadeNavy:first-of-type>.max-w-7xl{padding-inline:10px;gap:4px}
+body>.bg-shadeNavy:first-of-type>.max-w-7xl>div:last-child{gap:4px 8px;min-width:0}
+body>.bg-shadeNavy:first-of-type>.max-w-7xl>div:last-child>a{font-size:11px;line-height:1.3}
+}
+@media(max-width:359px){header>.max-w-7xl{padding-inline:8px}header .shade-header-row{column-gap:5px}header .shade-header-actions a{font-size:10px}header .shade-nav a{font-size:11px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
