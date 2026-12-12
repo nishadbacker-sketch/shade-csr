@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
    # Synthetic fixtures in temporary test ledger only.
    with sqlite3.connect(ledger) as db:
     now=int(time.time())
-    for ref,fund,amount,state in [('QA-VERIFIED','US',10000,'verified'),('QA-WRONG','XR',2000,'verified'),('QA-PENDING','US',1000,'pending'),('QA-OVER','US',45000,'verified')]:
+    for ref,fund,amount,state in [('QA-VERIFIED','US',10000,'verified'),('QA-WRONG','XR',2000,'verified'),('QA-PENDING','US',1000,'pending'),('QA-OVER','US',55000,'verified')]:
      db.execute('INSERT INTO donations(ref,item,amount,status,created,owner) VALUES(?,?,?,?,?,?)',(ref,fund,amount,state,now,'isolated-test'))
     before=list(db.execute('SELECT * FROM donations ORDER BY ref'));rfq=list(db.execute('SELECT * FROM equipment_rfq'))
    before_summary=summary()
