@@ -1,9 +1,10 @@
 """Run only with temporary SQLite databases and a random test password."""
-import http.client, json, pathlib, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, time, urllib.parse
+import base64, http.client, json, os, pathlib, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, time, urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
  root=pathlib.Path(tmp);site=root/'site';site.mkdir();private=root/'shade-private';private.mkdir(mode=0o700)
  for n in ('donations.php','csr-admin.php'):shutil.copy2(ROOT/n,site/n)
+ (site/'assets').mkdir();shutil.copy2(ROOT/'assets/shade-logo.webp',site/'assets/shade-logo.webp')
  password=secrets.token_hex(24)
  pw=subprocess.check_output(['php','-r','echo password_hash($argv[1], PASSWORD_DEFAULT);',password],text=True)
  (private/'config.php').write_text("<?php return ['enabled'=>true,'admin_password_hash'=>'"+pw+"','public_reservations_enabled'=>false,'building_target_rupees'=>null];")
@@ -42,6 +43,10 @@ with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
    auth=cookie(h);assert auth!=anon
    st,_,b=req(url,cookie=auth);assert st==200 and 'CSR funding pipeline' in b
    csrf=token(b);dbfile=private/'csr.sqlite';assert dbfile.is_file() and dbfile.stat().st_mode&0o777==0o600
+   logo=re.search(r'id="admin-sidebar-logo" src="data:image/webp;base64,([^"]+)"',b)
+   assert logo and base64.b64decode(logo.group(1))==(ROOT/'assets/shade-logo.webp').read_bytes()
+   if os.environ.get('SHADE_BROWSER_LOGO_TEST')=='1':
+    subprocess.run(['node',str(ROOT/'tests/admin-logo-browser.cjs')],check=True,env={**os.environ,'SHADE_LOCAL_URL':f'http://127.0.0.1:{port}','SHADE_LOCAL_COOKIE':auth})
    assert req(url,{'csrf':'wrong','action':'csr_company','name':'Forbidden'},auth)[0]==403
    def post(tab,action,expected,**fields):
     path=url+'&tab='+tab
