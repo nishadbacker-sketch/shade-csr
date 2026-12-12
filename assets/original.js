@@ -51,7 +51,7 @@
                     // Navigation
                     nav_about: { en: 'About SHADE', ml: 'ഷെയ്‌ഡിനെ അറിയാം' },
                     nav_services: { en: 'Ongoing Services', ml: 'സേവനങ്ങൾ' },
-                    nav_dialysis: { en: 'Pookoya Thangal Dialysis Center', ml: 'പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
+                    nav_dialysis: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
                     nav_diagnostics: { en: 'Diagnostic Wing', ml: 'രോഗനിർണ്ണയ ഉപകരണങ്ങൾ' },
                     nav_future: { en: 'Future Vision', ml: 'ഭാവി പദ്ധതി' },
                     cta_request: { en: 'Request Assistance', ml: 'സേവനം ആവശ്യപ്പെടാം' },
@@ -105,7 +105,7 @@
                     chairman_name: { en: 'Sayyid Munavvarali Shihab Thangal', ml: 'സയ്യിദ് മുനവ്വറലി ശിഹാബ് തങ്ങൾ' },
                     chairman_role: { en: 'Chairman, SHADE Charity Cell', ml: 'ചെയർമാൻ, ഷെയ്‌ഡ് ചാരിറ്റി സെൽ' },
                     chairman_quote: {
-                        en: '"My revered father’s vision lives through SHADE. We have completed the 10-bed Pookoya Thangal Free Dialysis Center. As managing a dialysis center requires continuous funding, we are planning a commercial complex to generate permanent recurring revenue for uninterrupted free operations."',
+                        en: '"My revered father’s vision lives through SHADE. We have completed the 10-bed Shade Pookoya Thangal Dialysis Center. As managing a dialysis center requires continuous funding, we are planning a commercial complex to generate permanent recurring revenue for uninterrupted free operations."',
                         ml: '"എന്റെ വന്ദ്യ പിതാവിൻ്റെ നാമധേയത്തിൽ പ്രവർത്തിക്കുന്ന ചാരിറ്റിയാണ് ഷെയ്‌ഡ്. മർഹൂം പൂക്കോയ തങ്ങളുടെ നാമധേയത്തിൽ വള്ളിക്കുന്ന് മണ്ഡലത്തിലെ ആദ്യ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം ഇവിടെ സജ്ജമായിരിക്കുകയാണ്. ഇതിന്റെ സ്ഥിരമായ നടത്തിപ്പിനായി ഒരു ഷോപ്പിംഗ് കോംപ്ലക്സ് കൂടി നിർമ്മിക്കാൻ നമ്മൾ പദ്ധതിയിടുന്നു. നിങ്ങളുടെ പ്രാർത്ഥനയും സഹായവും അഭ്യർത്ഥിക്കുന്നു."'
                     },
 
@@ -113,7 +113,7 @@
                     services_sub: { en: 'What We Do', ml: 'പ്രധാന സേവനങ്ങൾ' },
                     services_title: { en: 'Ongoing Projects & Healthcare Services', ml: 'ജനക്ഷേമ പദ്ധതികൾ' },
                     services_desc: { en: 'Direct, free, and accessible support systems serving thousands across Malappuram.', ml: 'അനേകായിരം മനുഷ്യർക്ക് തണൽ വിരിച്ച് ഷെയ്‌ഡ് കർമ്മ വീഥിയിൽ മുന്നേറുന്നു.' },
-                    srv1_title: { en: 'Pookoya Thangal Dialysis Center', ml: 'സൗജന്യ ഡയാലിസിസ് സെന്റർ' },
+                    srv1_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
                     srv1_desc: { en: 'Free dialysis for eligible patients at Karunya Bhavan, Kadappadi.', ml: 'കടപ്പാടി കാരുണ്യ ഭവനിൽ അർഹരായ രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ്.' },
                     srv2_title: { en: '24/7 Free Ambulance Service', ml: '24 മണിക്കൂർ സൗജന്യ ആംബുലൻസ്' },
                     srv2_desc: { en: 'Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.', ml: 'അത്യാഹിത ഘട്ടങ്ങളിൽ പെരുവള്ളൂർ പഞ്ചായത്തിൽ 2015 മുതൽ പ്രവർത്തിക്കുന്ന സൗജന്യ ആംബുലൻസ് സർവീസ്.' },
