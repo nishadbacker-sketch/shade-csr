@@ -1,0 +1,33 @@
+name: SHADE live browser QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shade-live-browser-qa
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Read-only production browser tests
+        run: node tests/live-browser.cjs
+      - name: Publish test results
+        if: always()
+        run: |
+          if test -f shade-browser-results.json; then
+            printf '## SHADE browser QA\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat shade-browser-results.json >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
