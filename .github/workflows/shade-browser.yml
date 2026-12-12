@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
       - name: Install pinned Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install chromium
+          npx playwright install chromium --with-deps
       - name: Read-only production browser tests
         run: node tests/live-browser.cjs
       - name: Publish test results
