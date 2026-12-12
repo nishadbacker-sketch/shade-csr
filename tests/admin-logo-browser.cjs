@@ -14,7 +14,11 @@ const assert=require('node:assert/strict');
     const logo=page.locator('#admin-sidebar-logo');await logo.waitFor({state:'visible',timeout:10000});
     const info=await logo.evaluate(async e=>{await e.decode();const r=e.getBoundingClientRect();return {loaded:e.complete&&e.naturalWidth>0&&e.naturalHeight>0,width:r.width,height:r.height,visible:getComputedStyle(e).visibility==='visible',original:e.src.startsWith('data:image/webp;base64,')};});
     assert.ok(info.loaded&&info.visible&&info.original&&info.width>=68&&info.height>=68,JSON.stringify(info));
-    console.log('PASS authenticated sidebar original logo at '+width+'px '+JSON.stringify(info));
+    const icons=page.locator('#admin-main-nav a .admin-menu-icon');
+    assert.equal(await icons.count(),7);
+    const iconInfo=await icons.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,visible:getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility==='visible',label:e.parentElement.innerText.trim(),drawn:e.children.length>0};}));
+    assert.ok(iconInfo.every(e=>e.visible&&e.drawn&&e.label.length>0&&e.width>=19&&e.height>=19),JSON.stringify(iconInfo));
+    console.log('PASS authenticated sidebar original logo and seven navigation icons at '+width+'px '+JSON.stringify(iconInfo.map(e=>e.label)));
    }finally{await context.close();}
   }
  }finally{await browser.close();}

@@ -109,6 +109,7 @@ with tempfile.TemporaryDirectory(prefix='shade-csr-qa-') as tmp:
     st,_,b=req('/donations.php?admin=1&view='+view,cookie=auth);assert st==200,view
     nav=re.search(r'<nav aria-label="Administration" id="admin-main-nav">(.*?)</nav>',b,re.S).group(1)
     assert nav.count('<a ')==7 and nav.count('aria-current="page"')==1,view
+    assert nav.count('<svg class="admin-menu-icon"')==7 and nav.count('class="admin-menu-label"')==7,view
    st,_,b=req('/donations.php?admin=1&view=dashboard',cookie=auth)
    assert 'Executive Dashboard' in b and 'CSR funding pipeline' in b and 'Existing verified equipment &amp; building ledger' not in b and 'Collection overview' not in b
    b=req(url+'&tab=overview',cookie=auth)[2];assert 'Executive Dashboard' in b and 'CSR funding pipeline' in b
