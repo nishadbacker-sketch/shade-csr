@@ -119,7 +119,7 @@
                     srv2_desc: { en: 'Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.', ml: 'അത്യാഹിത ഘട്ടങ്ങളിൽ പെരുവള്ളൂർ പഞ്ചായത്തിൽ 2015 മുതൽ പ്രവർത്തിക്കുന്ന സൗജന്യ ആംബുലൻസ് സർവീസ്.' },
                     srv3_title: { en: 'Alto Dialysis Patient Transport', ml: 'ഡയാലിസിസ് രോഗികൾക്ക് വാഹന സൗകര്യം' },
                     srv3_desc: { en: 'Dedicated Alto car for picking up kidney patients from home to the dialysis center and safely returning them.', ml: 'ഡയാലിസിസ് രോഗികളെ വീട്ടിൽ നിന്ന് സെന്ററിലേക്കും തിരിച്ച് വീട്ടിലേക്കും എത്തിക്കുന്നതിനുള്ള പ്രത്യേക വാഹനം.' },
-                    srv4_title: { en: 'Medical Equipment Bank', ml: 'ഷെയ്ഡ് ഹെൽത്ത് കെയർ സപ്പോർട്ട്' },
+                    srv4_title: { en: 'Medical Equipment Bank', ml: 'മെഡിക്കൽ ഉപകരണ ബാങ്ക്' },
                     srv4_desc: { en: 'Free availability of wheelchairs, walkers, air beds, water beds, and oxygen cylinders for bedridden and disabled patients.', ml: 'കിടപ്പു രോഗികൾക്കും വയോജനങ്ങൾക്കുമായി വീൽചെയർ, വാക്കർ, എയർ ബെഡ്, വാട്ടർ ബെഡ്, ഓക്സിജൻ സൗജന്യമായി ലഭ്യമാക്കുന്നു.' },
                     srv5_title: { en: 'Blood Donation Support', ml: 'ഷെയ്‌ഡ് ബ്ലഡ് ഡൊണേഷൻ സപ്പോർട്ട്' },
                     srv5_desc: { en: 'Maintains an active emergency blood donor directory and volunteer network to provide instant blood matching.', ml: 'അത്യാഹിത ഘട്ടങ്ങളിൽ രക്തം നൽകാൻ സന്നദ്ധരായ വളണ്ടിയർമാരും ബ്ലഡ് ഗ്രൂപ്പ് ഡയറക്ടറിയും സജ്ജമാണ്.' },
