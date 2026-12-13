@@ -718,6 +718,28 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #csr-enquiry .shade-csr-enquiry-actions{margin-top:8px}
 @media(max-width:340px){#csr-enquiry .shade-csr-enquiry-grid,.shade-visit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="shade-existing-footer-compact">
+#contact{padding-top:22px;padding-bottom:14px}
+#contact>.max-w-7xl>.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding-bottom:14px;align-items:start}
+#contact>.max-w-7xl>.grid>div{grid-column:auto;min-width:0}
+#contact>.max-w-7xl>.grid>div>*+*{margin-top:6px}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{gap:6px;max-width:none}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child>div{height:76px;padding:5px}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:nth-of-type(2){gap:6px;padding-top:0;flex-wrap:wrap}
+#contact h4,#contact .shade-csr-contact-desk h3{font-size:13px;line-height:1.4;margin:0 0 5px}
+#contact .shade-footer-links{display:grid;gap:4px;list-style:none;margin:0;padding:0}
+#contact .shade-footer-links li{margin:0}
+#contact .shade-footer-links a{display:inline-block;padding:2px 0}
+#contact p,#contact a,#contact .shade-csr-contact-desk{overflow-wrap:anywhere}
+#contact .space-y-2\.5>*+*{margin-top:4px}
+#contact .shade-footer-hours{margin-top:8px;font-size:12px;line-height:1.5}
+#contact .shade-footer-hours p{margin:2px 0}
+#contact .shade-csr-contact-desk{border:0;padding:0;margin:0;gap:4px;background:transparent}
+#contact .shade-footer-social-handle{margin:4px 0}
+#contact>.max-w-7xl>div:last-child{padding-top:10px;gap:8px;font-size:11px}
+@media(max-width:900px){#contact>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#contact>.max-w-7xl>.grid>div:first-child{grid-column:auto}}
+@media(max-width:480px){#contact{padding-top:16px;padding-bottom:10px}#contact>.max-w-7xl>.grid{gap:12px 9px}#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child>div{height:58px;padding:3px}#contact h4,#contact .shade-csr-contact-desk h3{font-size:12px}#contact .shade-footer-hours,#contact .shade-csr-contact-desk{font-size:11px}#contact>.max-w-7xl>div:last-child{flex-wrap:wrap;text-align:center;justify-content:center}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1165,19 +1187,12 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <a class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 hover:text-white flex items-center justify-center transition" href="https://x.com/shadekadappadi" target="_blank" rel="noopener noreferrer" aria-label="X">
 <i class="fa-brands fa-x-twitter"></i>
 </a>
-</div>
+</div><p class="shade-footer-social-handle text-xs text-slate-400">@shadekadappadi</p>
 </div>
 <!-- Col 2: Quick Links -->
 <div class="lg:col-span-3 space-y-3">
 <h4 class="text-sm font-bold text-white uppercase tracking-wider" x-text="t('footer_nav')">Quick Navigation</h4>
-<ul class="space-y-2 text-xs">
-<li><a class="hover:text-shadeLime transition" href="#about" x-text="t('nav_about')">About SHADE</a></li>
-<li><a class="hover:text-shadeLime transition" href="#services" x-text="t('nav_services')">Ongoing Services</a></li>
-<li><a class="hover:text-shadeLime transition" href="#dialysis" x-text="t('nav_dialysis')">Shade Pookoya Thangal Dialysis Center</a></li>
-
-<li><a class="hover:text-shadeLime transition" href="#future" x-text="t('nav_future')">Future Vision</a></li>
-
-<li><a class="hover:text-shadeLime transition" href="#corporate-sponsorship"><span data-central-en="CSR Partnership" data-central-ml="CSR പങ്കാളിത്തം">CSR Partnership</span></a></li><li><a class="hover:text-shadeLime transition" href="#csr-funding-categories"><span data-central-en="CSR Funding Projects" data-central-ml="CSR ഫണ്ടിംഗ് പദ്ധതികൾ">CSR Funding Projects</span></a></li><li><a class="hover:text-shadeLime transition" href="csr-documentation.html"><span data-central-en="CSR Documentation" data-central-ml="CSR രേഖകൾ">CSR Documentation</span></a></li><li><a class="hover:text-shadeLime transition" href="#csr-enquiry"><span data-central-en="CSR Enquiry" data-central-ml="CSR അന്വേഷണം">CSR Enquiry</span></a></li><li><a class="hover:text-shadeLime transition" href="#shade-faq"><span data-central-en="Frequently Asked Questions" data-central-ml="പതിവ് ചോദ്യങ്ങൾ">Frequently Asked Questions</span></a></li><li><a class="hover:text-shadeLime transition" href="https://shadekadappadi.org/" target="_blank" rel="noopener noreferrer"><span data-central-en="Main SHADE Website" data-central-ml="SHADE പ്രധാന വെബ്സൈറ്റ്">Main SHADE Website</span></a></li><li><a class="hover:text-shadeLime" href="donations.php?admin=1" data-central-en="Admin login" data-central-ml="അഡ്മിൻ ലോഗിൻ">Admin login</a></li></ul>
+<ul class="shade-footer-links text-xs"><li><a class="hover:text-shadeLime transition" href="#about"><span data-central-en="About SHADE" data-central-ml="SHADE-നെക്കുറിച്ച്">About SHADE</span></a></li><li><a class="hover:text-shadeLime transition" href="#services"><span data-central-en="Healthcare Services" data-central-ml="ആരോഗ്യ സേവനങ്ങൾ">Healthcare Services</span></a></li><li><a class="hover:text-shadeLime transition" href="#corporate-sponsorship"><span data-central-en="CSR Partnership" data-central-ml="CSR പങ്കാളിത്തം">CSR Partnership</span></a></li><li><a class="hover:text-shadeLime transition" href="#sponsor-equipment"><span data-central-en="Sponsor Equipment" data-central-ml="ഉപകരണ സ്പോൺസർഷിപ്പ്">Sponsor Equipment</span></a></li><li><a class="hover:text-shadeLime transition" href="csr-documentation.html"><span data-central-en="CSR Documentation" data-central-ml="CSR രേഖകൾ">CSR Documentation</span></a></li><li><a class="hover:text-shadeLime transition" href="https://shadekadappadi.org/" target="_blank" rel="noopener noreferrer"><span data-central-en="Main SHADE Website" data-central-ml="SHADE പ്രധാന വെബ്സൈറ്റ്">Main SHADE Website</span></a></li></ul>
 </div>
 <!-- Col 3: Contact Info -->
 <div class="lg:col-span-4 space-y-3">
@@ -1195,18 +1210,16 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <p class="flex items-center gap-2.5">
 <i class="fa-solid fa-envelope text-shadeEmerald"></i>
 <span><a href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a></span>
-</p><div class="shade-csr-contact-desk"><h3 data-central-en="Dedicated CSR Contact Desk" data-central-ml="പ്രത്യേക CSR സമ്പർക്ക വിഭാഗം">Dedicated CSR Contact Desk</h3><strong>Sareen Banu <span data-central-en="(CSR Nodal Officer)" data-central-ml="(CSR നോഡൽ ഓഫീസർ)">(CSR Nodal Officer)</span></strong><a href="mailto:sareena@crownstun.com">sareena@crownstun.com</a><span data-central-en="Institutional Support" data-central-ml="സ്ഥാപന പിന്തുണ">Institutional Support</span><a href="mailto:support@crownstun.com">support@crownstun.com</a></div>
-<p class="flex items-center gap-2.5">
-<i class="fa-solid fa-[#00A8E8] fa-share-nodes text-slate-300"></i>
-<span>Social Handle: @shadekadappadi</span>
 </p>
+
+<div class="shade-footer-hours"><h4><span data-central-en="Office Hours" data-central-ml="ഓഫീസ് സമയം">Office Hours</span></h4><p><span data-central-en="Mon – Fri: 9:00 AM – 6:00 PM" data-central-ml="തിങ്കൾ – വെള്ളി: 9:00 AM – 6:00 PM">Mon – Fri: 9:00 AM – 6:00 PM</span></p><p><span data-central-en="Saturday: 9:00 AM – 6:30 PM" data-central-ml="ശനി: 9:00 AM – 6:30 PM">Saturday: 9:00 AM – 6:30 PM</span></p><p><span data-central-en="Sunday: Closed" data-central-ml="ഞായർ: അവധി">Sunday: Closed</span></p></div></div>
 </div>
-</div>
+<div class="shade-footer-desk"><div class="shade-csr-contact-desk"><h3 data-central-en="Dedicated CSR Contact Desk" data-central-ml="പ്രത്യേക CSR സമ്പർക്ക വിഭാഗം">Dedicated CSR Contact Desk</h3><strong>Sareen Banu <span data-central-en="(CSR Nodal Officer)" data-central-ml="(CSR നോഡൽ ഓഫീസർ)">(CSR Nodal Officer)</span></strong><a href="mailto:sareena@crownstun.com">sareena@crownstun.com</a><span data-central-en="Institutional Support" data-central-ml="സ്ഥാപന പിന്തുണ">Institutional Support</span><a href="mailto:support@crownstun.com">support@crownstun.com</a></div></div>
 </div>
 <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
 <p>© SHADE Charity Cell Kadappadi. Registered Charitable Trust No. 697/14. All rights reserved.</p>
 <p class="flex items-center gap-2">
-<i class="fa-solid fa-heart text-rose-500"></i><span data-shade-i18n="Built for Community Service &amp; Healthcare Welfare">Built for Community Service &amp; Healthcare Welfare</span></p>
+<i class="fa-solid fa-heart text-rose-500"></i><span data-shade-i18n="Built for Community Service &amp; Healthcare Welfare">Built for Community Service &amp; Healthcare Welfare</span></p><a class="hover:text-shadeLime" href="donations.php?admin=1" data-central-en="Admin login" data-central-ml="അഡ്മിൻ ലോഗിൻ">Admin login</a>
 </div>
 </div>
 </footer>
