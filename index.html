@@ -682,6 +682,28 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #csr-enquiry input:not([type=checkbox]),#csr-enquiry select,#csr-enquiry textarea{font-size:16px;min-height:44px}
 @media(max-width:767px){#corporate-sponsorship .shade-corporate-actions :is(a,button){flex-direction:column;gap:4px;font-size:.75rem;padding:8px 5px}#csr-enquiry .shade-csr-enquiry-panel{padding:10px}}
 </style>
+<style id="shade-popup-viewport-fit">
+/* Keep dialogs within the visible viewport, independently of the homepage. */
+#csr-enquiry,#csr-visit-dialog{box-sizing:border-box;position:fixed;inset:0;width:min(480px,calc(100% - 24px));max-width:calc(100% - 24px);height:auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:12px}
+#csr-enquiry:not([open]),#csr-visit-dialog:not([open]){display:none!important}
+#csr-enquiry .shade-partner-dialog-top{position:sticky;top:0;z-index:5;padding:0 6px;min-height:44px}
+#csr-enquiry .shade-csr-enquiry-panel{padding:8px;background:#fff;color:#3e4d30;gap:0}
+#csr-enquiry .shade-csr-enquiry-copy{color:#3e4d30;padding:0 4px}
+#csr-enquiry .shade-csr-enquiry-copy h2{color:#3e4d30;font-size:1.1rem;margin:0 0 6px}
+#csr-enquiry .shade-csr-enquiry-copy>p,#csr-enquiry .shade-csr-enquiry-copy>a,#csr-enquiry .shade-csr-enquiry-copy>.shade-csr-contact-desk{display:none}
+#csr-enquiry .shade-csr-enquiry-form{padding:4px}
+#csr-enquiry .shade-csr-enquiry-grid,.shade-visit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#csr-enquiry label,.shade-visit-grid label{font-size:.75rem;line-height:1.3;gap:3px;overflow-wrap:anywhere}
+#csr-enquiry input:not([type=checkbox]),#csr-enquiry select,#csr-enquiry textarea,.shade-visit-grid input,.shade-visit-grid select,.shade-visit-grid textarea{min-height:44px;padding:6px;font-size:16px;line-height:1.2;max-width:100%}
+#csr-enquiry textarea,.shade-visit-grid textarea{min-height:44px}
+#csr-enquiry .shade-csr-enquiry-consent,.shade-visit-consent{margin-top:8px}
+#csr-enquiry .shade-csr-enquiry-privacy,.shade-visit-inner .shade-visit-note{margin:6px 0;font-size:.7rem}
+.shade-visit-inner{padding:10px}
+.shade-visit-heading{position:sticky;top:0;background:#fff;z-index:5}
+.shade-visit-heading h2{font-size:1.05rem;line-height:1.3}
+.shade-visit-inner>p{margin:3px 0 8px}
+@media(max-width:340px){#csr-enquiry,#csr-visit-dialog{width:calc(100% - 16px);max-width:calc(100% - 16px)}#csr-enquiry .shade-csr-enquiry-grid,.shade-visit-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
