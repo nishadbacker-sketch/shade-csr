@@ -918,6 +918,45 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 @media(max-width:480px){#contact h4,#contact .shade-csr-contact-desk h3{font-size:12px}}
 </style>
 <style id="shade-footer-desk-icons">#contact .shade-footer-desk-row{display:flex;align-items:flex-start;gap:10px;min-width:0}#contact .shade-footer-desk-row>i{width:14px;flex:0 0 14px;text-align:center;margin-top:3px;font-size:12px}#contact .shade-footer-desk-row>div{min-width:0;overflow-wrap:anywhere}#contact .shade-footer-desk-row a{display:inline}</style>
+<style id="shade-journey-motion">
+#shade-journey .journey-trace {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  fill:none; stroke:white; stroke-width:1.2; stroke-dasharray:1 2; stroke-dashoffset:1;
+}
+#shade-journey .journey-trace path + path {
+  stroke:#a7d94a; stroke-width:6; stroke-linecap:round; stroke-dasharray:.001 2;
+}
+@media (max-width:850px) {
+  #shade-journey .journey-trace g { transform-origin:50px 50px; transform:rotate(90deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #shade-journey .journey-playing .journey-trace {
+    animation:shade-trace .64s linear var(--step-start) both;
+  }
+  #shade-journey .journey-playing .journey-icon,
+  #impact .journey-playing .impact-journey-marker {
+    animation:shade-halo .64s ease-in-out var(--step-start);
+  }
+  #impact .journey-playing li > i {
+    animation:shade-lift .64s ease-in-out var(--step-start);
+  }
+  #impact .journey-playing li:not(:last-child)::after {
+    content:""; position:absolute; top:var(--radius); left:50%;
+    width:100%; height:2px; background:#71834b; transform-origin:top left;
+    pointer-events:none; animation:shade-link .78s linear calc(var(--step-start) + .32s) both;
+  }
+  @media(max-width:800px) {
+    #impact .journey-playing li:not(:last-child)::after {
+      left:var(--radius); width:2px; height:100%; animation-name:shade-link-down;
+    }
+  }
+}
+@keyframes shade-trace { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+@keyframes shade-halo { 50% {scale:1.08;box-shadow:0 0 0 5px #a7d94a77} }
+@keyframes shade-lift { 50% {translate:0 -2px;scale:1.12} }
+@keyframes shade-link { from {scale:0 1} to {scale:1 1} }
+@keyframes shade-link-down { from {scale:1 0} to {scale:1 1} }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1526,5 +1565,43 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <script id="shade-partner-popup-script">(()=>{const d=document.getElementById('csr-enquiry'),b=document.getElementById('csr-partner-open');if(!d||!b)return;let trigger;function open(e){e.preventDefault();trigger=e.currentTarget;if(!d.open)d.showModal()}b.addEventListener('click',open);document.querySelectorAll('a[href="#csr-enquiry"],a.shade-csr-header-cta').forEach(a=>a.addEventListener('click',open));document.getElementById('csr-partner-close').addEventListener('click',()=>d.close());d.addEventListener('close',()=>trigger?.focus());if(location.hash==='#csr-enquiry')d.showModal()})();</script>
 <script id="shade-popup-step-behavior">(()=>{function setup(dialogId,formId,gridSelector,groups,extrasSelector){const dialog=document.getElementById(dialogId),form=document.getElementById(formId);if(!dialog||!form)return;const grid=form.querySelector(gridSelector),labels=[...grid.children],extras=[...form.querySelectorAll(extrasSelector)];if(labels.length!==groups.flat().length)return;let step=0;const progress=document.createElement('p');progress.className='shade-step-progress';progress.setAttribute('aria-live','polite');form.insertBefore(progress,grid);const controls=document.createElement('div');controls.className='shade-step-controls';const back=document.createElement('button'),next=document.createElement('button');back.type=next.type='button';back.dataset.back='';controls.append(back,next);form.append(controls);const ml=()=>document.documentElement.lang==='ml';function show(){const last=step===groups.length-1;labels.forEach((el,i)=>el.toggleAttribute('data-step-hidden',!groups[step].includes(i)));extras.forEach(el=>el.toggleAttribute('data-step-hidden',!last));back.hidden=step===0;next.hidden=last;back.textContent=ml()?'പിന്നോട്ട്':'Back';next.textContent=ml()?'തുടരുക':'Next';progress.textContent=(ml()?'ഘട്ടം ':'Step ')+(step+1)+' / '+groups.length;controls.toggleAttribute('data-step-hidden',false);dialog.scrollTop=0}function valid(){for(const i of groups[step])for(const field of labels[i].querySelectorAll('input,select,textarea'))if(!field.reportValidity())return false;return true}next.addEventListener('click',()=>{if(valid()){step++;show()}});back.addEventListener('click',()=>{if(step>0){step--;show()}});form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&step<groups.length-1){e.preventDefault();next.click()}});form.addEventListener('invalid',e=>{const index=labels.findIndex(l=>l.contains(e.target));if(index>=0){const s=groups.findIndex(g=>g.includes(index));if(s>=0&&s!==step){step=s;show()}}},true);dialog.addEventListener('close',()=>{step=0;show()});new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});show()}setup('csr-enquiry','csr-enquiry-form','.shade-csr-enquiry-grid',[[0,1,2],[3,4,5],[6,7]],'.shade-csr-enquiry-consent,.shade-csr-enquiry-privacy,.shade-csr-enquiry-actions');setup('csr-visit-dialog','csr-visit-form','.shade-visit-grid',[[0,1,2],[3,4,5,6],[7,8,9]],'.shade-visit-consent,.shade-visit-note,.shade-visit-submit')})();</script>
 <script id="shade-docs-language-link">document.querySelectorAll('a[href="csr-documentation.html"]').forEach(a=>a.addEventListener('click',()=>{a.href='csr-documentation.html?lang='+(document.documentElement.lang==='ml'?'ml':'en')}));</script>
+<script id="shade-journey-observer">
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .2) continue;
+      const track = entry.target;
+      observer.unobserve(track);
+      track.querySelectorAll(':scope > li').forEach((step, index) => {
+        const wave = step.querySelector('.journey-wave');
+        step.style.setProperty('--step-start', (index * (wave ? 640 : 780)) + 'ms');
+        if (!wave) return;
+        // Trace the midpoint of each semicircle. Rotate with the vertical layout.
+        const d = 'M0 50 H10 A40 40 0 0 ' + (index % 2) + ' 90 50 H100';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox','0 0 100 100');
+        svg.setAttribute('preserveAspectRatio','none');
+        svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('class','journey-trace');
+        const group = document.createElementNS(svg.namespaceURI, 'g');
+        const line = document.createElementNS(svg.namespaceURI, 'path');
+        line.setAttribute('d', d);
+        line.setAttribute('pathLength', '1');
+        group.append(line, line.cloneNode());
+        svg.append(group);
+        wave.append(svg);
+      });
+      track.classList.add('journey-playing');
+      setTimeout(() => {
+        track.classList.remove('journey-playing');
+        track.querySelectorAll('.journey-trace').forEach(svg => svg.remove());
+        for (const step of track.children) step.style.removeProperty('--step-start');
+      }, 3500);
+    }
+  }, {threshold: .2});
+  document.querySelectorAll('#shade-journey .journey-track, #impact .impact-journey-track').forEach(track => observer.observe(track));
+})();
+</script>
 </body>
 </html>
