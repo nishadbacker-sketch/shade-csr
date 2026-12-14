@@ -232,20 +232,92 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #shade-journey .journey-heading{text-align:center;margin:0 0 26px}
 #shade-journey .journey-heading h2{font-size:clamp(1.4rem,2vw,1.8rem);font-weight:800;color:#283e31;margin:0}
 #shade-journey .journey-heading p{font-size:.82rem;color:#64705d;margin:5px 0 0}
-#shade-journey .journey-scroll{overflow-x:auto;padding:4px 1px 12px;scrollbar-width:thin;scrollbar-color:#a8b68c transparent}
-#shade-journey .journey-track{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:800px;margin:0;padding:0;position:relative;gap:0}
-#shade-journey .journey-track:before{content:"";position:absolute;top:13px;left:10%;right:10%;height:2px;background:#b6c4a0}
-#shade-journey .journey-track li{position:relative;text-align:center;padding:0 10px;min-width:0;scroll-snap-align:start;display:grid;grid-template-rows:41px auto minmax(3em,auto) 1fr;align-content:start;align-items:start}
-#shade-journey .journey-dot{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:3px solid #f8faf5;background:#70844e;color:white;border-radius:50%;margin:0 auto 13px;font-size:10px;font-weight:800;position:relative;box-shadow:0 0 0 1px #a2b38a}
-#shade-journey .journey-track li:last-child .journey-dot{background:#283e31}
-#shade-journey .journey-date{display:block;font-size:.92rem;font-weight:800;color:#536a38;margin-bottom:4px;line-height:1.4}
-#shade-journey h3{font-weight:700;color:#283e31;font-size:.86rem;line-height:1.45;margin:0 0 6px;min-height:2.9em;display:flex;align-items:flex-start;justify-content:center}
-#shade-journey .journey-description{font-size:.76rem;line-height:1.6;color:#596653;margin:0}
-#shade-journey .journey-hint{display:none;text-align:center;color:#64705d;font-size:.72rem;margin:4px 0 0}
-@media(max-width:900px){#shade-journey .journey-scroll{scroll-snap-type:x proximity}#shade-journey .journey-track{min-width:950px}#shade-journey .journey-hint{display:block}}
-@media(max-width:480px){#shade-journey{padding:28px 0}#shade-journey .journey-heading{margin-bottom:20px}#shade-journey .journey-track li{padding:0 12px}}
-
-@supports (grid-template-rows:subgrid){#shade-journey .journey-track{grid-template-rows:41px auto auto auto;row-gap:0}#shade-journey .journey-track li{grid-row:span 4;grid-template-rows:subgrid}#shade-journey h3{min-height:0}}
+#shade-journey .journey-track {
+  --art: clamp(6rem, 9vw, 8rem);
+  --axis: calc(var(--art) + 2rem);
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  list-style: none;
+  max-width: 68rem;
+  margin: auto;
+  padding: 0 4%;
+}
+#shade-journey li {
+  grid-column: span 2;
+  position: relative;
+  text-align: center;
+  padding: 0 6%;
+  overflow-wrap: anywhere;
+}
+#shade-journey li:nth-child(-n+3) { padding-bottom: 2rem; }
+#shade-journey li:nth-child(4) { grid-area: 2 / 4 / 3 / 6; }
+#shade-journey li:last-child { grid-area: 2 / 2 / 3 / 4; }
+#shade-journey li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--axis);
+  left: 50%;
+  width: 100%;
+  border-top: 4px solid #71834b;
+}
+#shade-journey li:nth-child(3)::before {
+  width: 58%;
+  height: calc(100% + 4px);
+  left: 50%;
+  box-sizing: border-box;
+  border: 4px solid #71834b;
+  border-left: 0;
+  border-radius: 0 4rem 4rem 0;
+}
+@media (min-width: 761px) {
+  #shade-journey li:nth-child(3)::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + var(--axis));
+    left: 0;
+    width: 50%;
+    border-top: 4px solid #71834b;
+  }
+}
+#shade-journey li:nth-child(4)::before { left: -50%; border-top-style: dashed; }
+#shade-journey svg { display: block; height: var(--art); width: 100%; }
+#shade-journey .journey-date {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  margin: 0 auto .65rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: #53643a;
+  color: white;
+  box-shadow: 0 0 0 4px #f8faf5;
+}
+#shade-journey li:last-child .journey-date { background: white; color: #53643a; border: 3px solid #71834b; }
+#shade-journey h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; color: #283e31; margin: 0 0 .4rem; }
+#shade-journey .journey-description { font-size: .93rem; line-height: 1.6; color: #485640; margin: 0; }
+#shade-journey .journey-proposal { display: inline-block; font-size: .82rem; font-weight: 700; padding: .15rem .65rem; border-radius: 1rem; color: #283e31; background: #dce9c9; margin-bottom: .4rem; }
+@media (max-width: 760px) {
+  #shade-journey .journey-track { display: block; padding: 0; }
+  #shade-journey li { padding: 0 0 0 4.6rem; text-align: left; }
+  #shade-journey li:not(:last-child) { padding-bottom: 1.5rem; }
+  #shade-journey li:not(:last-child)::before {
+    top: 1.75rem;
+    left: calc(1.75rem - 2px);
+    height: 100%;
+    width: 0;
+    border: 0;
+    border-left: 4px solid #71834b;
+    border-radius: 0;
+  }
+  #shade-journey li:nth-child(4)::before { border-left-style: dashed; }
+  #shade-journey .journey-date { position: absolute; top: 0; left: 0; width: 3.5rem; height: 3.5rem; font-size: 1rem; }
+  #shade-journey svg { width: 8rem; max-width: 100%; height: auto; margin-bottom: .35rem; }
+}
 </style>
 <style id="shade-healthcare-media-styles">
 #services .shade-healthcare-media{height:163px;min-height:163px;background:#fff;overflow:hidden;box-sizing:border-box;padding:8px}
@@ -669,23 +741,7 @@ header .shade-csr-header-cta{background:#3e4d30;color:#fff}
 }
 @media(max-width:359px){#services .shade-standard-card{padding:8px}#services .shade-card-grid{gap:6px!important}#services .shade-standard-card h3{font-size:13px}}
 </style>
-<style id="shade-journey-wave">
-#shade-journey .journey-scroll{overflow:visible;padding:0;min-width:0}
-#shade-journey .shade-wave-map{position:relative;width:100%;max-width:960px;margin:0 auto 8px}
-#shade-journey .shade-wave-map svg{display:block;width:100%;height:auto;overflow:visible}
-#shade-journey .shade-wave-buttons{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
-#shade-journey .shade-wave-buttons button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:44px;gap:3px;color:#53643a;background:transparent;border:0;padding:0;transform:translateY(-2%);cursor:pointer}
-#shade-journey .shade-wave-icon{display:grid;place-items:center;width:clamp(32px,8vw,76px);aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid #dce4d1;box-shadow:0 2px 7px #283e3120;font-size:clamp(13px,3vw,27px)}
-#shade-journey .shade-wave-year{font-weight:800;font-size:clamp(11px,2.5vw,16px);line-height:1.1;background:#fff;padding:2px 4px;border-radius:4px}
-#shade-journey .shade-wave-buttons button[aria-pressed=true] .shade-wave-icon{outline:2px solid #71834b;outline-offset:2px;color:#283e31}
-#shade-journey .shade-wave-buttons button:focus-visible{outline:2px solid #283e31;outline-offset:3px}
-#shade-journey .journey-track{min-width:0;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;gap:8px}
-#shade-journey .journey-track:before,#shade-journey .journey-dot,#shade-journey .journey-hint{display:none}
-#shade-journey .journey-track li{grid-row:auto;grid-template-rows:auto auto 1fr;min-width:0;padding:6px;text-align:center;overflow-wrap:anywhere}
-#shade-journey .journey-track li[hidden]{display:none!important}
-#shade-journey .journey-track li.shade-journey-selected{background:#f0f4e9;border-radius:8px}
-@media(max-width:900px){#shade-journey .journey-track{display:block}#shade-journey .journey-track li{padding:10px 12px;text-align:left;grid-template-rows:auto auto auto}#shade-journey .journey-track h3{font-size:15px;line-height:1.4;margin:2px 0 4px;min-height:0}#shade-journey .journey-description{font-size:13px;line-height:1.5}#shade-journey .journey-heading{margin-bottom:12px}#shade-journey .journey-date{font-size:14px}#shade-journey .shade-wave-map{margin-bottom:6px}}
-</style>
+
 <style id="shade-header-compact-fix">
 @media(max-width:900px){
 header>.max-w-7xl{padding-inline:12px}
@@ -1027,13 +1083,58 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <section id="shade-journey" class="shade-section" aria-labelledby="shade-journey-title">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="journey-heading"><h2 id="shade-journey-title" data-central-en="SHADE's journey" data-central-ml="ഷെയ്‌ഡിന്റെ യാത്ര">SHADE's journey</h2><p data-central-en="Milestones of compassion and community service" data-central-ml="കാരുണ്യത്തിന്റെയും സാമൂഹിക സേവനത്തിന്റെയും നാഴികക്കല്ലുകൾ">Milestones of compassion and community service</p></div>
-<div class="journey-scroll" role="region" aria-labelledby="shade-journey-title"><div class="shade-wave-map"><svg viewBox="0 0 500 110" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="shade-journey-gradient" x1="0%" x2="100%"><stop offset="0%" stop-color="#53643a"/><stop offset="55%" stop-color="#71834b"/><stop offset="100%" stop-color="#283e31"/></linearGradient></defs><path d="M 2 54 C 2 112 98 112 100 54 S 198 -4 200 54 S 298 112 300 54 S 398 -4 400 54 S 498 112 498 54" fill="none" stroke="url(#shade-journey-gradient)" stroke-width="13" stroke-linecap="round"/></svg><div class="shade-wave-buttons" role="group" aria-label="Journey milestones"><button type="button" data-journey-index="0" aria-controls="shade-milestone-0" aria-pressed="true" aria-label="2013"><span class="shade-wave-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span><span class="shade-wave-year">2013</span></button><button type="button" data-journey-index="1" aria-controls="shade-milestone-1" aria-pressed="false" aria-label="2015"><span class="shade-wave-icon"><i class="fa-solid fa-truck-medical" aria-hidden="true"></i></span><span class="shade-wave-year">2015</span></button><button type="button" data-journey-index="2" aria-controls="shade-milestone-2" aria-pressed="false" aria-label="2018"><span class="shade-wave-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span><span class="shade-wave-year">2018</span></button><button type="button" data-journey-index="3" aria-controls="shade-milestone-3" aria-pressed="false" aria-label="2024"><span class="shade-wave-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></span><span class="shade-wave-year">2024</span></button><button type="button" data-journey-index="4" aria-controls="shade-milestone-4" aria-pressed="false" aria-label="2027"><span class="shade-wave-icon"><i class="fa-solid fa-flag" aria-hidden="true"></i></span><span class="shade-wave-year">2027</span></button></div></div><ol class="journey-track">
-<li id="shade-milestone-0"><span class="journey-dot" aria-hidden="true">1</span><span class="journey-date">2013</span><h3 data-central-en="Foundation" data-central-ml="സ്ഥാപനം">Foundation</h3><p class="journey-description" data-central-en="SHADE Charity Cell was established on 10 September 2013." data-central-ml="2013 സെപ്റ്റംബർ 10-ന് ഷെയ്‌ഡ് ചാരിറ്റി സെൽ സ്ഥാപിതമായി.">SHADE Charity Cell was established on 10 September 2013.</p></li>
-<li id="shade-milestone-1"><span class="journey-dot" aria-hidden="true">2</span><span class="journey-date">2015</span><h3 data-central-en="Ambulance Service" data-central-ml="ആംബുലൻസ് സേവനം">Ambulance Service</h3><p class="journey-description" data-central-en="Launched a free emergency ambulance service." data-central-ml="സൗജന്യ അടിയന്തര ആംബുലൻസ് സേവനം ആരംഭിച്ചു.">Launched a free emergency ambulance service.</p></li>
-<li id="shade-milestone-2"><span class="journey-dot" aria-hidden="true">3</span><span class="journey-date">2018</span><h3 data-central-en="Infrastructure Development" data-central-ml="അടിസ്ഥാന സൗകര്യ വികസനം">Infrastructure Development</h3><p class="journey-description" data-central-en="Acquired 31 cents of land and began construction of Karunya Bhavan." data-central-ml="31 സെന്റ് ഭൂമി ഏറ്റെടുത്ത് കാരുണ്യ ഭവന്റെ നിർമാണം ആരംഭിച്ചു.">Acquired 31 cents of land and began construction of Karunya Bhavan.</p></li>
-<li id="shade-milestone-3"><span class="journey-dot" aria-hidden="true">4</span><span class="journey-date">2024</span><h3 data-central-en="Karunya Bhavan" data-central-ml="കാരുണ്യ ഭവൻ">Karunya Bhavan</h3><p class="journey-description" data-central-en="Completed the 8,000 sq.ft. two-storey Shihab Thangal Karunya Bhavan with the 10-bed Shade Pookoya Thangal Dialysis Center." data-central-ml="10 കിടക്കകളുള്ള പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്റർ ഉൾക്കൊള്ളുന്ന 8,000 ചതുരശ്ര അടി വിസ്തീർണമുള്ള ഇരുനില ശിഹാബ് തങ്ങൾ കാരുണ്യ ഭവൻ പൂർത്തീകരിച്ചു.">Completed the 8,000 sq.ft. two-storey Shihab Thangal Karunya Bhavan with the 10-bed Shade Pookoya Thangal Dialysis Center.</p></li>
-<li id="shade-milestone-4"><span class="journey-dot" aria-hidden="true">5</span><span class="journey-date">2027</span><h3 data-central-en="Future Vision" data-central-ml="ഭാവി ദർശനം">Future Vision</h3><p class="journey-description" data-central-en="Fund diagnostic equipment and proposed facilities, and generate permanent revenue for free dialysis through a commercial complex." data-central-ml="രോഗനിർണയ ഉപകരണങ്ങൾക്കും നിർദിഷ്ട സൗകര്യങ്ങൾക്കും ധനം സമാഹരിച്ച് വാണിജ്യ സമുച്ചയത്തിലൂടെ സൗജന്യ ഡയാലിസിസിന് സ്ഥിര വരുമാനം സൃഷ്ടിക്കുക.">Fund diagnostic equipment and proposed facilities, and generate permanent revenue for free dialysis through a commercial complex.</p></li>
-</ol></div><p class="journey-hint" data-central-en="Swipe to view all milestones" data-central-ml="എല്ലാ നാഴികക്കല്ലുകളും കാണാൻ വശത്തേക്ക് നീക്കുക">Swipe to view all milestones</p>
+<ol class="journey-track" role="list">
+<li id="shade-milestone-0">
+<svg viewBox="0 0 180 100" fill="none" stroke="#53643a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="90" cy="92" rx="74" ry="4" fill="#e3e9da" stroke="none"/>
+<path fill="#b5cc84" d="M89 47Q56 51 52 19Q84 18 89 47ZM92 36Q97 7 129 10Q126 39 92 36Z"/>
+<path d="M90 72Q88 32 115 19M90 56Q86 40 65 28"/>
+<path fill="#f8faf5" d="M21 63L47 65Q76 55 92 70L121 58Q135 56 132 64L95 85Q85 90 69 86L47 81L21 83Z"/>
+<path d="M61 72L88 76Q100 77 92 70M47 65L47 81"/>
+<path fill="#71834b" d="M18 58L40 61L39 87L17 89Z"/>
+</svg>
+<span class="journey-date">2013</span><h3 data-central-en="Foundation" data-central-ml="സ്ഥാപനം">Foundation</h3><p class="journey-description" data-central-en="SHADE Charity Cell was established on 10 September 2013." data-central-ml="2013 സെപ്റ്റംബർ 10-ന് ഷെയ്‌ഡ് ചാരിറ്റി സെൽ സ്ഥാപിതമായി.">SHADE Charity Cell was established on 10 September 2013.</p></li>
+<li id="shade-milestone-1">
+<svg viewBox="0 0 180 100" fill="none" stroke="#53643a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="90" cy="92" rx="74" ry="4" fill="#e3e9da" stroke="none"/>
+<path fill="#fff" d="M16 76V29Q16 21 24 21H110Q123 21 128 31L142 51L162 58V76Z"/>
+<path fill="#dce9c9" d="M108 29H119L134 50H108ZM74 29H99V50H74Z"/>
+<path fill="#71834b" d="M17 58H145L155 64H17ZM41 29H50V37H58V46H50V54H41V46H33V37H41Z"/>
+<path d="M104 24V74M114 55H121M157 67H164M98 21V15H115V21"/>
+<circle cx="47" cy="76" r="13" fill="#53643a"/><circle cx="132" cy="76" r="13" fill="#53643a"/>
+<circle cx="47" cy="76" r="6" fill="white"/><circle cx="132" cy="76" r="6" fill="white"/>
+</svg>
+<span class="journey-date">2015</span><h3 data-central-en="Ambulance Service" data-central-ml="ആംബുലൻസ് സേവനം">Ambulance Service</h3><p class="journey-description" data-central-en="Launched a free emergency ambulance service." data-central-ml="സൗജന്യ അടിയന്തര ആംബുലൻസ് സേവനം ആരംഭിച്ചു.">Launched a free emergency ambulance service.</p></li>
+<li id="shade-milestone-2">
+<svg viewBox="0 0 180 100" fill="none" stroke="#53643a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="90" cy="92" rx="74" ry="4" fill="#e3e9da" stroke="none"/>
+<path d="M41 88V10H51V88M41 84L51 72L41 60L51 48L41 36L51 24M16 25L46 9L112 25M16 25H145V30H16ZM124 31V43Q131 47 124 50L113 55M124 50L136 55"/>
+<path fill="#cfdeb3" d="M67 89V51H75V89ZM101 89V51H109V89ZM135 89V51H143V89ZM62 69H150V75H62ZM62 55H150V60H62Z"/>
+<path d="M76 87L100 76M109 76L135 87M25 88H157"/>
+</svg>
+<span class="journey-date">2018</span><h3 data-central-en="Infrastructure Development" data-central-ml="അടിസ്ഥാന സൗകര്യ വികസനം">Infrastructure Development</h3><p class="journey-description" data-central-en="Acquired 31 cents of land and began construction of Karunya Bhavan." data-central-ml="31 സെന്റ് ഭൂമി ഏറ്റെടുത്ത് കാരുണ്യ ഭവന്റെ നിർമാണം ആരംഭിച്ചു.">Acquired 31 cents of land and began construction of Karunya Bhavan.</p></li>
+<li id="shade-milestone-3">
+<svg viewBox="0 0 180 100" fill="none" stroke="#53643a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="90" cy="92" rx="74" ry="4" fill="#e3e9da" stroke="none"/>
+<path fill="#f8faf5" d="M32 88V40L94 25L150 41V88Z"/>
+<path fill="#c7d8a8" d="M113 36L150 41V88H113Z"/>
+<path fill="#71834b" d="M24 39L92 18L158 37V43L92 26L24 46Z"/>
+<path d="M30 62L93 49L154 59V64L93 55L30 67ZM46 86V69H63V86M75 88V62H93V88M84 62V88M125 69H140V81H125ZM125 46H140V55H125Z"/>
+<path fill="#71834b" d="M77 33H83V38H88V44H83V49H77V44H72V38H77Z"/>
+<path d="M21 87Q12 61 32 77M155 88Q172 66 150 77M22 89H160"/>
+</svg>
+<span class="journey-date">2024</span><h3 data-central-en="Karunya Bhavan" data-central-ml="കാരുണ്യ ഭവൻ">Karunya Bhavan</h3><p class="journey-description" data-central-en="Completed the 8,000 sq.ft. two-storey Shihab Thangal Karunya Bhavan with the 10-bed Shade Pookoya Thangal Dialysis Center." data-central-ml="10 കിടക്കകളുള്ള പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്റർ ഉൾക്കൊള്ളുന്ന 8,000 ചതുരശ്ര അടി വിസ്തീർണമുള്ള ഇരുനില ശിഹാബ് തങ്ങൾ കാരുണ്യ ഭവൻ പൂർത്തീകരിച്ചു.">Completed the 8,000 sq.ft. two-storey Shihab Thangal Karunya Bhavan with the 10-bed Shade Pookoya Thangal Dialysis Center.</p></li>
+<li id="shade-milestone-4">
+<svg viewBox="0 0 180 100" fill="none" stroke="#53643a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="90" cy="92" rx="74" ry="4" fill="#e3e9da" stroke="none"/>
+<path d="M78 39C119 17 141 79 99 84L88 75C121 71 114 35 82 50Z" fill="#becf9b"/>
+<path fill="#f8faf5" d="M81 15L99 25L76 60L59 49ZM86 10L99 18L95 24L82 17ZM61 51L70 57L65 64L56 58Z"/>
+<path fill="#71834b" d="M52 66H95V70H52ZM63 84H124L131 91H55Z"/>
+<circle cx="89" cy="39" r="8" fill="#eef4df"/><circle cx="89" cy="39" r="3"/>
+<path d="M69 71V84M120 9V23M113 16H127M137 27V35M133 31H141"/>
+</svg>
+<span class="journey-date">2027</span><span class="journey-proposal" data-central-en="Proposed" data-central-ml="നിർദിഷ്ടം">Proposed</span><h3 data-central-en="Future Vision" data-central-ml="ഭാവി ദർശനം">Future Vision</h3><p class="journey-description" data-central-en="Fund diagnostic equipment and proposed facilities, and generate permanent revenue for free dialysis through a commercial complex." data-central-ml="രോഗനിർണയ ഉപകരണങ്ങൾക്കും നിർദിഷ്ട സൗകര്യങ്ങൾക്കും ധനം സമാഹരിച്ച് വാണിജ്യ സമുച്ചയത്തിലൂടെ സൗജന്യ ഡയാലിസിസിന് സ്ഥിര വരുമാനം സൃഷ്ടിക്കുക.">Fund diagnostic equipment and proposed facilities, and generate permanent revenue for free dialysis through a commercial complex.</p></li>
+</ol>
 </div></section>
 <!-- ONGOING PROJECTS & CORE SERVICES -->
 <section class="py-20 bg-slate-50 shade-section" id="services">
@@ -1375,7 +1476,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <script src="assets/public-donations.js?v=csr-impact-20261212"></script><dialog id="csr-enquiry" class="shade-csr-enquiry" aria-labelledby="csr-enquiry-title"><div class="shade-partner-dialog-top"><button type="button" id="csr-partner-close" aria-label="Close" autofocus>×</button></div><div class="max-w-7xl mx-auto"><div class="shade-csr-enquiry-panel bg-gradient-to-br from-slate-900 via-shadeNavy to-slate-950"><div class="shade-csr-enquiry-copy"><p class="shade-csr-enquiry-kicker" data-central-en="CORPORATE PARTNERSHIP ENQUIRY" data-central-ml="കോർപ്പറേറ്റ് പങ്കാളിത്ത അന്വേഷണം">CORPORATE PARTNERSHIP ENQUIRY</p><h2 id="csr-enquiry-title" data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</h2><p data-central-en="Tell us about your organisation and preferred healthcare project. SHADE will discuss the proposal, documentation and applicable eligibility before any funding commitment." data-central-ml="നിങ്ങളുടെ സ്ഥാപനവും താൽപര്യമുള്ള ആരോഗ്യ പദ്ധതിയും അറിയിക്കുക. ഫണ്ടിംഗ് നൽകുന്നതിന് മുമ്പ് പദ്ധതി നിർദ്ദേശവും രേഖകളും അർഹതയും SHADE ചർച്ച ചെയ്യും.">Tell us about your organisation and preferred healthcare project. SHADE will discuss the proposal, documentation and applicable eligibility before any funding commitment.</p><p class="shade-csr-enquiry-small" data-central-en="For corporate and institutional enquiries only. Patient support remains available through the existing assistance service." data-central-ml="കോർപ്പറേറ്റ്, സ്ഥാപന അന്വേഷണങ്ങൾക്ക് മാത്രം. രോഗികൾക്കുള്ള സഹായം നിലവിലെ സേവനത്തിലൂടെ ലഭ്യമാണ്.">For corporate and institutional enquiries only. Patient support remains available through the existing assistance service.</p><a href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a><div class="shade-csr-contact-desk"><h3 data-central-en="Dedicated CSR Contact Desk" data-central-ml="പ്രത്യേക CSR സമ്പർക്ക വിഭാഗം">Dedicated CSR Contact Desk</h3><strong>Sareena Banu <span data-central-en="(CSR Nodal Officer)" data-central-ml="(CSR നോഡൽ ഓഫീസർ)">(CSR Nodal Officer)</span></strong><span data-central-en="Institutional Support" data-central-ml="സ്ഥാപന പിന്തുണ">Institutional Support</span><a href="mailto:shadekadappadi@gmail.com">shadekadappadi@gmail.com</a></div></div><form id="csr-enquiry-form" class="shade-csr-enquiry-form" method="post" action="#csr-enquiry" onsubmit="return false"><div class="shade-csr-enquiry-grid"><label class="shade-field-wide"><span data-central-en="Company / organisation name *" data-central-ml="കമ്പനി / സ്ഥാപനത്തിന്റെ പേര് *">Company / organisation name *</span><input name="organisation" type="text" required maxlength="140" autocomplete="organization"></label><label><span data-central-en="Contact person *" data-central-ml="ബന്ധപ്പെടേണ്ട വ്യക്തി *">Contact person *</span><input name="contact" type="text" required maxlength="100" autocomplete="name"></label><label><span data-central-en="Designation" data-central-ml="പദവി">Designation</span><input name="designation" type="text"  maxlength="100" autocomplete="organization-title"></label><label><span data-central-en="Corporate email *" data-central-ml="സ്ഥാപന ഇമെയിൽ *">Corporate email *</span><input name="email" type="email" required maxlength="150" autocomplete="email"></label><label><span data-central-en="Contact number *" data-central-ml="ബന്ധപ്പെടാനുള്ള നമ്പർ *">Contact number *</span><input name="phone" type="tel" required maxlength="35" autocomplete="tel"></label><label class="shade-field-wide"><span data-central-en="Preferred CSR project *" data-central-ml="താൽപര്യമുള്ള CSR പദ്ധതി *">Preferred CSR project *</span><select name="project" required><option value="" disabled selected data-central-en="Select project" data-central-ml="പദ്ധതി തിരഞ്ഞെടുക്കുക">Select project</option><option value="Complete Diagnostic Wing" data-central-en="Complete Diagnostic Wing" data-central-ml="പൂർണ്ണ രോഗനിർണ്ണയ വിഭാഗം">Complete Diagnostic Wing</option><option value="Imaging Equipment" data-central-en="Imaging Equipment" data-central-ml="ഇമേജിംഗ് ഉപകരണങ്ങൾ">Imaging Equipment</option><option value="Cardiac Diagnostics" data-central-en="Cardiac Diagnostics" data-central-ml="ഹൃദ്രോഗ പരിശോധന">Cardiac Diagnostics</option><option value="Laboratory Equipment &amp; Supplies" data-central-en="Laboratory Equipment &amp; Supplies" data-central-ml="ലബോറട്ടറി ഉപകരണങ്ങളും സാമഗ്രികളും">Laboratory Equipment &amp; Supplies</option><option value="Individual Equipment Sponsorship" data-central-en="Individual Equipment Sponsorship" data-central-ml="വ്യക്തിഗത ഉപകരണ സ്പോൺസർഷിപ്പ്">Individual Equipment Sponsorship</option><option value="Permanent Revenue Project (separate eligibility assessment)" data-central-en="Permanent Revenue Project (separate eligibility assessment)" data-central-ml="സ്ഥിര വരുമാന പദ്ധതി (പ്രത്യേക അർഹതാ പരിശോധന)">Permanent Revenue Project (separate eligibility assessment)</option><option value="Other / discuss with SHADE" data-central-en="Other / discuss with SHADE" data-central-ml="മറ്റുള്ളവ / SHADE-നുമായി ചർച്ച ചെയ്യുക">Other / discuss with SHADE</option></select></label><label><span data-central-en="Indicative funding budget (optional)" data-central-ml="നിർദ്ദേശിക്കുന്ന ഫണ്ടിംഗ് ബജറ്റ് (ഐച്ഛികം)">Indicative funding budget (optional)</span><input name="budget" type="text"  maxlength="100"></label><label><span data-central-en="Additional information (optional)" data-central-ml="അധിക വിവരങ്ങൾ (ഐച്ഛികം)">Additional information (optional)</span><textarea name="message" maxlength="600" rows="2"></textarea></label></div><label class="shade-csr-enquiry-consent"><input type="checkbox" name="consent" required><span data-central-en="I agree to share these details with SHADE for this enquiry and to be contacted about it." data-central-ml="ഈ അന്വേഷണത്തിനായി വിവരങ്ങൾ SHADE-നുമായി പങ്കിടാനും ഇതുസംബന്ധിച്ച് ബന്ധപ്പെടാനും സമ്മതിക്കുന്നു.">I agree to share these details with SHADE for this enquiry and to be contacted about it.</span></label><p class="shade-csr-enquiry-privacy" data-central-en="Continue to WhatsApp to review and send your enquiry yourself. This form does not store submissions on the website or initiate any payment." data-central-ml="വിവരങ്ങൾ പരിശോധിച്ച് സ്വയം അയയ്ക്കാൻ വാട്‌സ്ആപ്പിലേക്ക് തുടരുക. ഈ ഫോം വെബ്സൈറ്റിൽ വിവരങ്ങൾ സൂക്ഷിക്കുകയോ പണമിടപാട് ആരംഭിക്കുകയോ ചെയ്യുന്നില്ല.">Continue to WhatsApp to review and send your enquiry yourself. This form does not store submissions on the website or initiate any payment.</p><div class="shade-csr-enquiry-actions"><button type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-central-en="Continue to WhatsApp" data-central-ml="വാട്‌സ്ആപ്പിലേക്ക് തുടരുക">Continue to WhatsApp</span></button><a class="shade-csr-enquiry-email" href="mailto:shadekadappadi@gmail.com?subject=CSR%20Enquiry%20%E2%80%94%20SHADE%20Charity%20Cell"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-central-en="Email CSR Enquiry" data-central-ml="CSR അന്വേഷണത്തിന് ഇമെയിൽ അയയ്ക്കുക">Email CSR Enquiry</span></a></div><noscript><p>JavaScript is required for this form. Contact SHADE at +91 90488 24545.</p></noscript></form></div></div></dialog>
 <script id="shade-csr-enquiry-script">
 (function(){'use strict';const form=document.getElementById('csr-enquiry-form');if(!form)return;form.addEventListener('input',e=>{if(typeof e.target.setCustomValidity==='function')e.target.setCustomValidity('');});form.addEventListener('submit',function(event){event.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const get=key=>String(d.get(key)||'').trim();for(const name of ['organisation','contact','email','phone','project']){const field=form.elements.namedItem(name);if(!get(name)){field.setCustomValidity(document.documentElement.lang==='ml'?'ഈ വിവരം നൽകുക':'Please enter this information.');field.reportValidity();return;}}if(!d.get('consent'))return;const message=['Hello SHADE, our organisation would like to discuss a corporate partnership.','','Organisation: '+get('organisation'),'Contact person: '+get('contact'),'Designation: '+(get('designation')||'Not specified'),'Email: '+get('email'),'Contact number: '+get('phone'),'Preferred project: '+get('project'),'Indicative budget: '+(get('budget')||'To discuss'),'Additional information: '+(get('message')||'None'),'','I agree to be contacted about this enquiry.'].join('\n');window.location.assign('https://wa.me/919048824545?text='+encodeURIComponent(message));});})();
-</script><script id="shade-journey-wave-script">(()=>{const root=document.getElementById('shade-journey');if(!root)return;const buttons=[...root.querySelectorAll('[data-journey-index]')],items=[...root.querySelectorAll('.journey-track>li')];const mq=matchMedia('(max-width:900px)');let active=0;function render(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));items.forEach((el,i)=>{el.hidden=mq.matches&&i!==active;el.classList.toggle('shade-journey-selected',i===active);});}buttons.forEach((b,i)=>b.addEventListener('click',()=>renderAfter(i)));function renderAfter(i){active=i;render();}if(mq.addEventListener)mq.addEventListener('change',render);else mq.addListener(render);render();})();</script>
+</script>
 <script id="shade-mobile-nav-behavior">(()=>{const b=document.getElementById('shade-mobile-menu'),n=document.getElementById('shade-main-navigation'),r=b?.closest('.shade-header-row');if(!b||!n||!r)return;const mq=matchMedia('(max-width:900px)');function label(){b.setAttribute('aria-label',document.documentElement.lang==='ml'?(b.getAttribute('aria-expanded')==='true'?'മെനു അടയ്ക്കുക':'മെനു തുറക്കുക'):(b.getAttribute('aria-expanded')==='true'?'Close navigation':'Open navigation'))}function set(open){r.dataset.menuOpen=String(open);b.setAttribute('aria-expanded',String(open));label()}r.dataset.menuReady='true';set(false);b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)set(false)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mq.matches&&r.dataset.menuOpen==='true'){set(false);b.focus()}});document.addEventListener('click',e=>{if(mq.matches&&r.dataset.menuOpen==='true'&&!r.contains(e.target))set(false)});if(mq.addEventListener)mq.addEventListener('change',()=>set(false));else mq.addListener(()=>set(false));new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 <dialog id="csr-visit-dialog" aria-labelledby="csr-visit-title"><div class="shade-visit-inner"><div class="shade-visit-heading"><h2 id="csr-visit-title"><span data-central-en="Schedule a Corporate Visit" data-central-ml="കോർപ്പറേറ്റ് സന്ദർശനം ക്രമീകരിക്കുക">Schedule a Corporate Visit</span></h2><button type="button" id="csr-visit-close" aria-label="Close" autofocus>×</button></div><p><span data-central-en="Request a visit to SHADE. Dates and times are subject to confirmation." data-central-ml="SHADE സന്ദർശനത്തിന് അപേക്ഷിക്കുക. തീയതിയും സമയവും സ്ഥിരീകരണത്തിന് വിധേയമാണ്.">Request a visit to SHADE. Dates and times are subject to confirmation.</span></p><form id="csr-visit-form"><div class="shade-visit-grid"><label><span data-central-en="Company / organisation *" data-central-ml="കമ്പനി / സ്ഥാപനം *">Company / organisation *</span><input name="company" type="text" required maxlength="140" autocomplete="organization"></label><label><span data-central-en="Representative name *" data-central-ml="പ്രതിനിധിയുടെ പേര് *">Representative name *</span><input name="name" type="text" required maxlength="100" autocomplete="name"></label><label><span data-central-en="Designation *" data-central-ml="പദവി *">Designation *</span><input name="designation" type="text" required maxlength="100"></label><label><span data-central-en="Corporate email *" data-central-ml="സ്ഥാപന ഇമെയിൽ *">Corporate email *</span><input name="email" type="email" required maxlength="150"></label><label><span data-central-en="Contact number *" data-central-ml="ഫോൺ നമ്പർ *">Contact number *</span><input name="phone" type="tel" required maxlength="35"></label><label><span data-central-en="Preferred date *" data-central-ml="താൽപര്യമുള്ള തീയതി *">Preferred date *</span><input name="date" type="date" required></label><label><span data-central-en="Preferred time (IST) *" data-central-ml="താൽപര്യമുള്ള സമയം (IST) *">Preferred time (IST) *</span><input name="time" type="time" required></label><label><span data-central-en="Number of delegates *" data-central-ml="പ്രതിനിധികളുടെ എണ്ണം *">Number of delegates *</span><input name="delegates" type="number" required min="1" max="100" value="1"></label><label><span data-central-en="Project of interest" data-central-ml="താൽപര്യമുള്ള പദ്ധതി">Project of interest</span><select name="project"><option value="General CSR discussion" data-central-en="General CSR discussion" data-central-ml="പൊതുവായ CSR ചർച്ച">General CSR discussion</option><option value="Diagnostic Wing" data-central-en="Diagnostic Wing" data-central-ml="രോഗനിർണ്ണയ വിഭാഗം">Diagnostic Wing</option><option value="Imaging Equipment" data-central-en="Imaging Equipment" data-central-ml="ഇമേജിംഗ് ഉപകരണങ്ങൾ">Imaging Equipment</option><option value="Cardiac Diagnostics" data-central-en="Cardiac Diagnostics" data-central-ml="ഹൃദ്രോഗ പരിശോധന">Cardiac Diagnostics</option><option value="Laboratory Equipment" data-central-en="Laboratory Equipment" data-central-ml="ലബോറട്ടറി ഉപകരണങ്ങൾ">Laboratory Equipment</option><option value="Permanent Revenue Project" data-central-en="Permanent Revenue Project" data-central-ml="സ്ഥിര വരുമാന പദ്ധതി">Permanent Revenue Project</option></select></label><label><span data-central-en="Special requirements (optional)" data-central-ml="പ്രത്യേക ആവശ്യങ്ങൾ (ഐച്ഛികം)">Special requirements (optional)</span><textarea name="notes" maxlength="500" rows="2"></textarea></label></div><label class="shade-visit-consent"><input type="checkbox" required> <span data-central-en="I agree to share these details with SHADE and be contacted about this visit." data-central-ml="ഈ സന്ദർശനത്തിനായി വിവരങ്ങൾ SHADE-നുമായി പങ്കിടാനും ബന്ധപ്പെടാനും സമ്മതിക്കുന്നു.">I agree to share these details with SHADE and be contacted about this visit.</span></label><p class="shade-visit-note"><span data-central-en="Review and send your request in WhatsApp. This is not a confirmed booking. No details are stored on this website." data-central-ml="വാട്‌സ്ആപ്പിൽ അപേക്ഷ പരിശോധിച്ച് അയയ്ക്കുക. ഇത് സ്ഥിരീകരിച്ച ബുക്കിംഗ് അല്ല. വിവരങ്ങൾ വെബ്സൈറ്റിൽ സൂക്ഷിക്കില്ല.">Review and send your request in WhatsApp. This is not a confirmed booking. No details are stored on this website.</span></p><button type="submit" class="shade-visit-submit"><span data-central-en="Continue to WhatsApp" data-central-ml="വാട്‌സ്ആപ്പിലേക്ക് തുടരുക">Continue to WhatsApp</span></button></form></div></dialog>
 <script id="shade-csr-visit-script">(()=>{const d=document.getElementById('csr-visit-dialog'),b=document.getElementById('csr-visit-open'),f=document.getElementById('csr-visit-form');if(!d||!b||!f)return;b.addEventListener('click',()=>{const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(today.map(x=>[x.type,x.value]));f.elements.date.min=p.year+'-'+p.month+'-'+p.day;d.showModal()});document.getElementById('csr-visit-close').addEventListener('click',()=>d.close());d.addEventListener('close',()=>b.focus());f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const data=new FormData(f);const labels={company:'Company',name:'Representative',designation:'Designation',email:'Email',phone:'Phone',date:'Preferred date',time:'Preferred time (IST)',delegates:'Delegates',project:'Project',notes:'Requirements'};const message='SHADE Corporate Visit Request\n'+Object.keys(labels).map(k=>labels[k]+': '+String(data.get(k)||'').trim()).join('\n')+'\nPlease confirm availability.';window.location.href='https://wa.me/919048824545?text='+encodeURIComponent(message)})})();</script>
