@@ -304,38 +304,74 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 @media (max-width: 760px) {
   #shade-journey { padding-block: 1.25rem; }
   #shade-journey .journey-heading { margin-bottom: 1rem; }
-  #shade-journey .journey-track { display: block; padding: 0; }
+  #shade-journey .journey-track {
+    --year-size: 2.75rem;
+    --turn: calc(var(--year-size) / 2 - 1px);
+    display: block;
+    padding: 0;
+  }
   #shade-journey li {
     display: flow-root;
-    min-height: 2.75rem;
+    min-height: var(--year-size);
     padding: 0 0 0 3.5rem;
     text-align: left;
   }
-  #shade-journey li:not(:last-child) { padding-bottom: .9rem; }
-  #shade-journey li:not(:last-child)::before {
-    top: 1.375rem;
-    left: calc(1.375rem - 1px);
-    height: 100%;
-    width: 0;
-    border: 0;
-    border-left: 2px solid #71834b;
-    border-radius: 0;
+  #shade-journey li:nth-child(even) {
+    padding-inline: 0 3.5rem;
+    text-align: right;
   }
-  #shade-journey li:nth-child(4)::before { border-left-style: dashed; }
+  #shade-journey li:not(:last-child) { padding-bottom: 1.75rem; }
+  /* Turn below the text, then meet the opposite year on the next row. */
+  #shade-journey li:not(:last-child)::before,
+  #shade-journey li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: calc(50% - var(--turn));
+    border: 0 solid #71834b;
+    pointer-events: none;
+  }
+  #shade-journey li:not(:last-child)::before {
+    top: var(--turn);
+    bottom: .875rem;
+    left: var(--turn);
+    height: auto;
+    border-width: 0 0 2px 2px;
+    border-radius: 0 0 0 1rem;
+  }
+  #shade-journey li:not(:last-child)::after {
+    top: calc(100% - .875rem - 2px);
+    right: var(--turn);
+    height: 2.25rem;
+    border-width: 2px 2px 0 0;
+    border-radius: 0 1rem 0 0;
+  }
+  #shade-journey li:nth-child(even)::before {
+    left: 50%;
+    transform: scaleX(-1);
+  }
+  #shade-journey li:nth-child(even)::after {
+    right: 50%;
+    transform: scaleX(-1);
+  }
+  #shade-journey li:nth-child(4)::before,
+  #shade-journey li:nth-child(4)::after { border-style: dashed; }
   #shade-journey .journey-date {
     position: absolute;
     top: 0;
     left: 0;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--year-size);
+    height: var(--year-size);
     font-size: .85rem;
   }
+  #shade-journey li:nth-child(even) .journey-date { left: auto; right: 0; }
   #shade-journey svg {
     float: right;
     width: clamp(3rem, 16vw, 4.5rem);
     height: auto;
     margin: 0 0 .15rem .45rem;
   }
+  #shade-journey li:nth-child(even) svg { float: left; margin-inline: 0 .45rem; }
   #shade-journey h3 { font-size: 1rem; margin-bottom: .15rem; }
   #shade-journey .journey-description { font-size: .875rem; line-height: 1.5; }
   #shade-journey .journey-proposal { padding: 0 .45rem; margin-bottom: .15rem; }
