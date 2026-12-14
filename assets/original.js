@@ -72,7 +72,7 @@
                     btn_assistance: { en: 'Request Patient Support', ml: 'സേവനങ്ങൾക്ക് ബന്ധപ്പെടുക' },
                     hero_card_sub: { en: 'Vallikkunnu Constituency 1st Free Dialysis Center', ml: 'വള്ളിക്കുന്ന് മണ്ഡലത്തിലെ ആദ്യത്തെ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം' },
                     hero_card_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
-                    hero_point1: { en: 'Opened as a 10-bed free dialysis unit. SHADE now reports 13 dialysis machines.', ml: '10 കിടക്കകളുള്ള സൗജന്യ ഡയാലിസിസ് യൂണിറ്റായി ആരംഭിച്ചു. നിലവിൽ 13 ഡയാലിസിസ് മെഷീനുകളുണ്ടെന്ന് SHADE റിപ്പോർട്ട് ചെയ്യുന്നു.' },
+                    hero_point1: { en: 'Providing free dialysis to approximately 40 patients through 13 dialysis machines.', ml: '13 ഡയാലിസിസ് മെഷീനുകളിലൂടെ ഏകദേശം 40 രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ് നൽകുന്നു.' },
                     hero_point2: { en: '8,000 Sq.Ft 2-story building on 31 cents land', ml: '8000 സ്‌ക്വയർ ഫീറ്റ് ഇരുനില കെട്ടിടം (31 സെന്റ് ഭൂമി)' },
                     hero_point3: { en: 'Free Alto car pick-up & drop for kidney patients', ml: 'രോഗികൾക്കായി പ്രത്യേക വാഹന സൗകര്യം (Alto)' },
                     hero_learn_more: { en: 'View Dialysis Center Details', ml: 'ഡയാലിസിസ് സെന്റർ വിവരങ്ങൾ' },
@@ -197,12 +197,12 @@
                     dialysis_modal_sub: { en: 'Shihab Thangal Karunya Bhavan', ml: 'ശിഹാബ് തങ്ങൾ കാരുണ്യ ഭവൻ' },
                     dialysis_modal_title: { en: 'Shade Pookoya Thangal Dialysis Center', ml: 'ഷെയ്ഡ് പൂക്കോയ തങ്ങൾ ഡയാലിസിസ് സെന്റർ' },
                     dialysis_modal_p1: {
-                        en: 'Kidney dialysis requires expensive and continuous medical procedures. Needy patients often struggle to afford weekly treatment. Opened as a 10-bed free dialysis unit. SHADE now reports 13 dialysis machines.',
+                        en: 'Kidney dialysis requires expensive and continuous medical procedures. Needy patients often struggle to afford weekly treatment. Providing free dialysis to approximately 40 patients through 13 dialysis machines.',
                         ml: 'കിഡ്നി രോഗികൾ അനുദിനം വർദ്ധിക്കുമ്പോൾ ഭീമമായ ചെലവാണ് ഡയാലിസിസിന് വരുന്നത്. ഈ സാഹചര്യത്തിലാണ് നിർധനരായ രോഗികൾക്കായി വള്ളിക്കുന്ന് മണ്ഡലത്തിൽ സൗജന്യ ഡയാലിസിസ് കേന്ദ്രം ആരംഭിക്കുന്നത്.'
                     },
                     dialysis_modal_p2: {
                         en: 'Equipped with state-of-the-art dialysis machines and expert healthcare staff, the facility ensures safety, dignity, and free transport for every registered patient.',
-                        ml: '10 കിടക്കകളുള്ള സൗജന്യ ഡയാലിസിസ് യൂണിറ്റായി ആരംഭിച്ചു. നിലവിൽ 13 ഡയാലിസിസ് മെഷീനുകളുണ്ടെന്ന് SHADE റിപ്പോർട്ട് ചെയ്യുന്നു. ഡയാലിസിസ് രോഗികൾക്കായി പ്രത്യേക ആൾട്ടോ വാഹനം വഴി സൗജന്യ ട്രാൻസ്പോർട്ടേഷനും നൽകുന്നു.'
+                        ml: '13 ഡയാലിസിസ് മെഷീനുകളിലൂടെ ഏകദേശം 40 രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ് നൽകുന്നു. ഡയാലിസിസ് രോഗികൾക്കായി പ്രത്യേക ആൾട്ടോ വാഹനം വഴി സൗജന്യ ട്രാൻസ്പോർട്ടേഷനും നൽകുന്നു.'
                     }
                 },
 
