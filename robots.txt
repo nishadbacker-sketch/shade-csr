@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /donations.php
+Disallow: /shade-private/
+Sitemap: https://csr.crownstun.com/sitemap.xml
