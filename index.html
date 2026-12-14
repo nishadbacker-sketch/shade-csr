@@ -296,16 +296,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #shade-journey h3 { margin: .25rem 0; font-size: 1.05rem; line-height: 1.3; font-weight: 700; }
 #shade-journey .journey-description { margin: 0; font-size: .93rem; line-height: 1.45; color: #485640; }
 @media (min-width: 851px) {
-  #shade-journey { padding-block: 1rem; }
-  #shade-journey .journey-heading { margin-bottom: .625rem; }
-  #shade-journey .journey-heading h2 { font-size: 1.75rem; }
-  #shade-journey .journey-heading p { margin-top: .125rem; }
-  /* Flatten the wave and its animated trace together, keeping the icons round. */
-  #shade-journey .journey-wave { height: clamp(6rem, 9vw, 7.5rem); aspect-ratio: auto; }
-  #shade-journey .journey-icon { width: clamp(3.25rem, 4.8vw, 4rem); }
-  #shade-journey .journey-wave::after { bottom: -.2rem; }
-  #shade-journey .journey-copy { padding-top: .35rem; }
-  #shade-journey h3 { margin: .125rem 0 .25rem; font-size: 1rem; }
+  #shade-journey > div { width: 88%; zoom: .88; }
 }
 @media (max-width: 850px) {
   #shade-journey { padding: .6rem .55rem; }
