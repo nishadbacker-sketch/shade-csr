@@ -273,13 +273,81 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #impact .impact-journey-heading h3{font-size:clamp(1.45rem,2.3vw,2rem);font-weight:800;color:#283e31;line-height:1.25;margin:0}
 #impact .impact-journey-heading>p:not(.shade-impact-kicker){margin:9px 0 0;color:#596653;font-size:.9rem;line-height:1.55}
 #impact .impact-journey-accent{display:block;width:64px;height:4px;border-radius:8px;background:linear-gradient(90deg,#71834b,#b1bd61);margin:16px auto 0}
-#impact .impact-journey-scroll{overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin;scrollbar-color:#b0be97 transparent}
-#impact .impact-journey-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;list-style:none;min-width:480px;margin:0;padding:0;gap:0}
-#impact .impact-journey-track:before{position:absolute;content:"";top:24px;left:12.5%;right:12.5%;border-top:2px dashed #bac7a5}
-#impact .impact-journey-track li{position:relative;min-width:0;text-align:center;padding:0 10px}
-#impact .impact-journey-marker{position:relative;display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;margin:0 auto 11px;background:#f7f9f3;border:1.5px solid #b0be97;border-radius:50%;color:#71834b;font-size:.85rem;font-weight:800}
-#impact .impact-journey-track h4{font-size:.92rem;font-weight:750;color:#283e31;margin:0;line-height:1.45}
-#impact .impact-journey-track p{font-size:.78rem;color:#596653;margin:5px 0 0;line-height:1.5}
+#impact .impact-journey-track {
+  --marker: 3.25rem;
+  --radius: calc(var(--marker) / 2);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 58rem;
+}
+#impact .impact-journey-track li {
+  position: relative;
+  text-align: center;
+  padding: 0 12%;
+  overflow-wrap: anywhere;
+  color: #53643a;
+}
+#impact .impact-journey-track li:nth-child(2) { color: #386455; }
+#impact .impact-journey-track li:nth-child(3) { grid-area: 2 / 2; color: #637222; }
+#impact .impact-journey-track li:last-child { grid-area: 2 / 1; color: #283e31; }
+#impact .impact-journey-track li:nth-child(-n+2) { padding-bottom: 2rem; }
+#impact .impact-journey-track li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--radius);
+  left: 50%;
+  width: 100%;
+  border-top: 3px dashed #8fa66b;
+}
+#impact .impact-journey-track li:nth-child(2)::before {
+  width: 48%;
+  height: calc(100% + 3px);
+  box-sizing: border-box;
+  border: 3px solid #8fa66b;
+  border-left: 0;
+  border-radius: 0 2.5rem 2.5rem 0;
+}
+#impact .impact-journey-track li:nth-child(3)::before { left: -50%; }
+#impact .impact-journey-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  margin: 0 auto .8rem;
+  background: currentColor;
+  box-shadow: 0 0 0 5px #f7f9f3;
+}
+#impact .impact-journey-marker b { color: white; font-size: 1.45rem; line-height: 1; }
+#impact .impact-journey-track i { font-size: 1.45rem; }
+#impact .impact-journey-track h4 { font-size: 1.05rem; font-weight: 700; color: #283e31; margin: .35rem 0 0; line-height: 1.45; }
+#impact .impact-journey-track p { font-size: .92rem; color: #485640; margin: .2rem auto 0; line-height: 1.55; max-width: 32ch; }
+@media (max-width: 680px) {
+  #impact .impact-journey-track { display: block; --marker: 2.6rem; }
+  #impact .impact-journey-track li {
+    text-align: left;
+    padding: 0 0 0 calc(var(--marker) + 1rem);
+    min-height: var(--marker);
+  }
+  #impact .impact-journey-track li:not(:last-child) { padding-bottom: 1.6rem; }
+  #impact .impact-journey-track li:not(:last-child)::before {
+    left: var(--radius);
+    width: 0;
+    height: 100%;
+    border: 0;
+    border-left: 3px dashed #8fa66b;
+    border-radius: 0;
+  }
+  #impact .impact-journey-marker { position: absolute; top: 0; left: 0; }
+  #impact .impact-journey-track i { float: left; margin: .13rem .55rem 0 0; font-size: 1.15rem; }
+  #impact .impact-journey-track h4 { margin: 0; }
+  #impact .impact-journey-track p { margin-left: 0; max-width: none; }
+}
 #impact.shade-impact-journey .shade-impact-results{margin:18px 0 0;background:#fff;border:1px solid #dfe6d5;border-radius:14px;padding:18px 22px}
 #impact .shade-impact-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px;margin:0;border-bottom:1px solid #edf0e8}
 #impact .shade-impact-results-heading h4{font-size:1.05rem;font-weight:750;color:#283e31}
@@ -295,7 +363,7 @@ html[lang=ml] #eqcards .eq-card-body{grid-template-rows:auto minmax(52px,auto) m
 #impact .impact-journey-assurance{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 0 0;color:#596653;text-align:center}
 #impact .impact-journey-assurance i{color:#71834b;flex-shrink:0}
 #impact .impact-journey-assurance p{font-size:.75rem;line-height:1.5;margin:0}
-@media(max-width:639px){#impact.shade-impact-journey{padding:20px 14px}#impact .impact-journey-track{min-width:500px}#impact.shade-impact-journey .shade-impact-results{padding:15px}#impact .shade-impact-empty{padding:18px 4px}}
+@media(max-width:639px){#impact.shade-impact-journey{padding:20px 14px}#impact.shade-impact-journey .shade-impact-results{padding:15px}#impact .shade-impact-empty{padding:18px 4px}}
 </style>
 <style id="shade-dual-header-brand">
 header .shade-header-brand{display:flex;align-items:center;gap:12px;min-width:0}
@@ -1106,13 +1174,32 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <p data-central-en="From your contribution to meaningful healthcare." data-central-ml="നിങ്ങളുടെ സംഭാവനയിൽ നിന്ന് ഫലപ്രദമായ ആരോഗ്യപരിചരണത്തിലേക്ക്.">From your contribution to meaningful healthcare.</p>
 <span class="impact-journey-accent" aria-hidden="true"></span>
 </div>
-<div class="impact-journey-scroll" role="region" aria-labelledby="shade-impact-title" tabindex="0">
-<ol class="impact-journey-track" aria-label="Planned reporting milestones">
-<li><span class="impact-journey-marker" aria-hidden="true">01</span><h4 data-central-en="Funding" data-central-ml="ധനസമാഹരണം">Funding</h4><p data-central-en="Verified contributions" data-central-ml="സ്ഥിരീകരിച്ച സംഭാവനകൾ">Verified contributions</p></li>
-<li><span class="impact-journey-marker" aria-hidden="true">02</span><h4 data-central-en="Procurement" data-central-ml="ഉപകരണങ്ങൾ വാങ്ങൽ">Procurement</h4><p data-central-en="Equipment purchase" data-central-ml="ഉപകരണങ്ങളുടെ വാങ്ങൽ">Equipment purchase</p></li>
-<li><span class="impact-journey-marker" aria-hidden="true">03</span><h4 data-central-en="Documentation" data-central-ml="രേഖകൾ">Documentation</h4><p data-central-en="Confirmed invoices" data-central-ml="സ്ഥിരീകരിച്ച ഇൻവോയ്സുകൾ">Confirmed invoices</p></li>
-<li><span class="impact-journey-marker" aria-hidden="true">04</span><h4 data-central-en="Installation" data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിക്കൽ">Installation</h4><p data-central-en="Installation and readiness" data-central-ml="സ്ഥാപിക്കലും സേവന സജ്ജതയും">Installation and readiness</p></li>
-</ol></div>
+<ol class="impact-journey-track" role="list">
+  <li>
+    <span class="impact-journey-marker"><b>1</b></span>
+    <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+    <h4 data-central-en="Funding" data-central-ml="ധനസമാഹരണം">Funding</h4>
+    <p data-central-en="SHADE verifies each contribution before updating the total." data-central-ml="സംഭാവന സ്ഥിരീകരിച്ച ശേഷം ആകെ തുക പുതുക്കുന്നു.">SHADE verifies each contribution before updating the total.</p>
+  </li>
+  <li>
+    <span class="impact-journey-marker"><b>2</b></span>
+    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+    <h4 data-central-en="Procurement" data-central-ml="ഉപകരണങ്ങൾ വാങ്ങൽ">Procurement</h4>
+    <p data-central-en="SHADE purchases the approved equipment." data-central-ml="അംഗീകരിച്ച ഉപകരണങ്ങൾ വാങ്ങുന്നു.">SHADE purchases the approved equipment.</p>
+  </li>
+  <li>
+    <span class="impact-journey-marker"><b>3</b></span>
+    <i class="fa-solid fa-file-invoice" aria-hidden="true"></i>
+    <h4 data-central-en="Documentation" data-central-ml="രേഖകൾ">Documentation</h4>
+    <p data-central-en="SHADE checks invoices and records the purchase." data-central-ml="ഇൻവോയ്സുകൾ പരിശോധിച്ച് വാങ്ങൽ വിവരങ്ങൾ രേഖപ്പെടുത്തുന്നു.">SHADE checks invoices and records the purchase.</p>
+  </li>
+  <li>
+    <span class="impact-journey-marker"><b>4</b></span>
+    <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
+    <h4 data-central-en="Installation" data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിക്കൽ">Installation</h4>
+    <p data-central-en="The team installs the equipment and checks it is ready for use." data-central-ml="ഉപകരണങ്ങൾ സ്ഥാപിച്ച് ഉപയോഗത്തിന് സജ്ജമാണെന്ന് ഉറപ്പാക്കുന്നു.">The team installs the equipment and checks it is ready for use.</p>
+  </li>
+</ol>
 <div class="shade-impact-results"><div class="shade-impact-results-heading"><h4 data-central-en="Equipment Progress" data-central-ml="ഉപകരണങ്ങളുടെ പുരോഗതി">Equipment Progress</h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><div id="eqcompleted" aria-live="polite"></div><div class="shade-impact-empty"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><div><strong id="impact-empty-title">Verified equipment updates are currently unavailable</strong><p id="impact-empty-description">Only confirmed funding and documented equipment updates will be published here.</p></div></div></div>
 <div class="impact-journey-assurance"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p data-central-en="Verified contributions. Documented purchases. Transparent reporting." data-central-ml="സ്ഥിരീകരിച്ച സംഭാവനകൾ. രേഖപ്പെടുത്തിയ വാങ്ങലുകൾ. സുതാര്യമായ റിപ്പോർട്ടിംഗ്.">Verified contributions. Documented purchases. Transparent reporting.</p></div>
 </section><p class="text-xs text-slate-500 mt-6"><span data-shade-i18n="Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.">Proposed equipment selection from supplier quotations dated 2024–2025. Alternative models are excluded from the proposed collection. Current prices, quantities, vendor selection and approvals must be confirmed. Supplier photos used where available; other devices are clearly marked awaiting approved photos.</span></p></div></section>
