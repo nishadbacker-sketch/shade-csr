@@ -1,5 +1,19 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /donations.php
+Disallow: /shade-private/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /donations.php
+Disallow: /shade-private/
+Disallow: /csr-documentation.html
+Disallow: /*.pdf$
+Disallow: /*.pdf?
+
 User-agent: *
 Allow: /
 Disallow: /donations.php
 Disallow: /shade-private/
+
 Sitemap: https://csr.crownstun.com/sitemap.xml
