@@ -59,11 +59,11 @@
 
                     // Hero
                     hero_badge: { en: '13+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി 13+ വർഷം' },
-                    hero_title1: { en: 'Over a Decade of Holding Hands', ml: 'നിരാലംബരായ മനുഷ്യരെ' },
-                    hero_title2: { en: 'With the Helpless — Moving Forward', ml: 'ചേർത്തുപിടിച്ച ഒരു പതിറ്റാണ്ടിലേറെ, ഇനിയും മുന്നോട്ട്' },
+                    hero_title1: { en: 'Care close to home', ml: 'വീടിനടുത്ത് ആരോഗ്യപരിചരണം' },
+                    hero_title2: { en: 'starts with you.', ml: 'നിങ്ങളിൽ നിന്ന് തുടങ്ങുന്നു.' },
                     hero_desc: { 
-                        en: 'Shihab Thangal Alliance for Development and Empowerment (SHADE) Charity Cell is the parent charitable organisation serving underprivileged communities in Peruvallur, Kadappadi. Its healthcare initiatives include the Shade Pookoya Thangal Dialysis Center at Shihab Thangal Karunya Bhavan.',
-                        ml: 'സമൂഹത്തിലെ പിന്നോക്ക ജനവിഭാഗത്തിന്റെ ആരോഗ്യ, വിദ്യാഭ്യാസ, തൊഴിൽ പുരോഗതിക്ക് ആവശ്യമായ പദ്ധതികൾ ആവിഷ്കരിച്ച് നടപ്പാക്കുന്നതിലൂടെ അവർക്ക് മെച്ചപ്പെട്ട ജീവിത നിലവാരം ഉറപ്പുവരുത്താൻ ഷെയ്‌ഡ് പ്രവർത്തിക്കുന്നു.'
+                        en: 'Around 40 patients receive free dialysis at our Kadappadi centre. Our next step is to bring essential diagnostic and laboratory services closer to the communities we serve.',
+                        ml: 'കടപ്പാടിയിലെ ഞങ്ങളുടെ കേന്ദ്രത്തിൽ ഏകദേശം 40 രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ് നൽകുന്നു. അവശ്യ രോഗനിർണയ, ലബോറട്ടറി സേവനങ്ങൾ സമൂഹത്തിന് കൂടുതൽ അടുത്തെത്തിക്കുകയാണ് അടുത്ത ലക്ഷ്യം.'
                     },
                     badge_beds: { en: 'Dialysis Machines', ml: 'ഡയാലിസിസ് മെഷീനുകൾ' },
                     badge_ambulance: { en: 'Free Emergency Ambulance', ml: 'സൗജന്യ ആംബുലൻസ്' },
