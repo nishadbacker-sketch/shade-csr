@@ -59,11 +59,11 @@
 
                     // Hero
                     hero_badge: { en: '13+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി 13+ വർഷം' },
-                    hero_title1: { en: 'Care close to home', ml: 'വീടിനടുത്ത് ആരോഗ്യപരിചരണം' },
-                    hero_title2: { en: 'starts with you.', ml: 'നിങ്ങളിൽ നിന്ന് തുടങ്ങുന്നു.' },
+                    hero_title1: { en: 'Where Hope Begins,', ml: 'പ്രതീക്ഷ തുടങ്ങുന്നിടത്ത്,' },
+                    hero_title2: { en: 'Healing Follows.', ml: 'സാന്ത്വനം വിരിയുന്നു.' },
                     hero_desc: { 
-                        en: 'Around 40 patients receive free dialysis at our Kadappadi centre. Our next step is to bring essential diagnostic and laboratory services closer to the communities we serve.',
-                        ml: 'കടപ്പാടിയിലെ ഞങ്ങളുടെ കേന്ദ്രത്തിൽ ഏകദേശം 40 രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ് നൽകുന്നു. അവശ്യ രോഗനിർണയ, ലബോറട്ടറി സേവനങ്ങൾ സമൂഹത്തിന് കൂടുതൽ അടുത്തെത്തിക്കുകയാണ് അടുത്ത ലക്ഷ്യം.'
+                        en: 'Behind every dialysis session is a life, a family and a hope for tomorrow. At SHADE, approximately 40 patients receive free dialysis at our Kadappadi centre, finding care, comfort and dignity in their journey. Our dream is to extend this circle of care through a modern diagnostic and laboratory wing, bringing essential medical tests closer to those who need them most.',
+                        ml: 'ഓരോ ഡയാലിസിസ് ചികിത്സയ്ക്കു പിന്നിലും ഒരു ജീവിതവും കുടുംബവും നാളെയെക്കുറിച്ചുള്ള പ്രതീക്ഷയുമുണ്ട്. കടപ്പാടിയിലെ ഷെയ്‌ഡ് കേന്ദ്രത്തിൽ ഏകദേശം 40 രോഗികൾക്ക് സൗജന്യ ഡയാലിസിസ് ലഭിക്കുന്നു; അവരുടെ യാത്രയിൽ പരിചരണവും ആശ്വാസവും അന്തസ്സും ഉറപ്പാക്കുകയാണ് ഞങ്ങളുടെ ലക്ഷ്യം. ആധുനിക രോഗനിർണയ, ലബോറട്ടറി വിഭാഗത്തിലൂടെ ഈ പരിചരണം കൂടുതൽ വിപുലമാക്കി, അവശ്യ പരിശോധനകൾ ഏറ്റവും ആവശ്യമുള്ളവരുടെ അടുത്തെത്തിക്കുകയാണ് ഞങ്ങളുടെ സ്വപ്നം.'
                     },
                     badge_beds: { en: 'Dialysis Machines', ml: 'ഡയാലിസിസ് മെഷീനുകൾ' },
                     badge_ambulance: { en: 'Free Emergency Ambulance', ml: 'സൗജന്യ ആംബുലൻസ്' },
