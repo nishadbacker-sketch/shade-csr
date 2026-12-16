@@ -1101,6 +1101,48 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
   #home .space-y-6>h1,#home .space-y-6>.shade-pledge-intro{margin-top:9px}
 }
 </style>
+<style id="shade-services-fit-screen">
+/* Compact services only; retain content, palette, slideshow and dialogs. */
+@media(min-width:851px){
+#services.shade-section{padding-block:16px}
+#services .bar{margin-bottom:12px}
+#services h2{font-size:clamp(26px,2.5vw,34px);margin-top:4px}
+#services .care-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+#services article{grid-column:span 6;grid-row:span 2}
+#services .ride{grid-column:span 6;min-height:112px}
+#services #slides{min-height:145px}
+#services .care-grid [data-s]{padding:12px 16px}
+#services .care-grid strong{font-size:18px;margin:4px 0}
+#services .care-grid article strong{font-size:clamp(19px,1.8vw,23px)!important}
+#services .ride img{height:78px;width:32%;margin-right:20px}
+#services .summary{font-size:13px;line-height:1.35}
+#services .help{min-height:0;padding-right:42px}
+#services .symbol{width:34px;height:34px;margin-bottom:5px;border-radius:10px}
+#services .symbol svg{width:25px}
+#services .facts{margin-top:7px;flex-wrap:wrap;padding-right:28px}
+#services .facts b{font-size:11px;padding:3px 8px}
+#services .care-grid .arr{top:10px;right:10px;width:25px;height:25px}
+#services .care-grid article .arr{top:auto;bottom:10px}
+#services .care-grid .ride .arr{top:10px;bottom:auto;right:10px}
+}
+@media(min-width:851px) and (max-height:800px){
+#services.shade-section{padding-block:12px}
+#services .bar{margin-bottom:9px}
+#services #slides{min-height:118px}
+#services .care-grid{gap:8px}
+#services .ride{min-height:100px}
+#services .ride img{height:65px}
+#services .care-grid [data-s]{padding-block:9px}
+#services .symbol{width:30px;height:30px;margin-bottom:4px}
+#services .symbol svg{width:22px}
+}
+@media(max-width:850px){
+#services .care-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#services .care-grid>*{min-width:0}
+#services .facts{flex-wrap:wrap}
+#services .bar{gap:8px}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
