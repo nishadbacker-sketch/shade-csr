@@ -1340,14 +1340,14 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <style id="shade-project-community-motion">
 /* Keep entrance animation from holding the transform and blocking card hover. */
 @media(prefers-reduced-motion:no-preference){
- #eqfilters>article.shade-motion-enter,.shade-integrated-grid>.shade-integrated-tile.shade-motion-enter{animation-fill-mode:backwards}
+ #eqfilters>article.shade-motion-enter,#eqcards>.eq-card.shade-motion-enter,.shade-integrated-grid>.shade-integrated-tile.shade-motion-enter{animation-fill-mode:backwards}
 }
 #services .shade-community-links .shade-integrated-tile:focus-visible{border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  #services .shade-community-links .shade-integrated-tile:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){
- #eqfilters>article,.shade-integrated-grid>.shade-integrated-tile{animation:none!important;transition:none!important;transform:none!important}
+ #eqfilters>article,#eqcards>.eq-card,.shade-integrated-grid>.shade-integrated-tile{animation:none!important;transition:none!important;transform:none!important}
 }
 </style>
 <style id="shade-integrated-homepage">
@@ -2244,6 +2244,36 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
    el.addEventListener('animationend',e=>{if(e.animationName==='shade-card-enter'&&e.target.parentElement===el)clear(e.target)});
    observer.observe(el);
  });
+ // Equipment catalogue can be taller than the viewport and is rebuilt by filters.
+ // Observe individual cards so even the last row animates on small screens.
+ const catalogue=document.getElementById('eqcards');
+ if(catalogue){
+   const seen=new WeakSet(),active=new WeakSet();
+   const equipmentObserver=new IntersectionObserver(entries=>{
+     for(const e of entries){
+       const card=e.target;
+       if(!e.isIntersecting){active.delete(card);clear(card);continue}
+       if(active.has(card))continue;
+       active.add(card);clear(card);
+       card.style.setProperty('--shade-enter-delay',0+'ms');
+       card.classList.add('shade-motion-enter');
+     }
+   },{threshold:0});
+   function scan(){
+     for(const card of catalogue.children){
+       if(!card.matches('.eq-card')||seen.has(card))continue;
+       seen.add(card);equipmentObserver.observe(card);
+     }
+   }
+   catalogue.addEventListener('animationend',e=>{if(e.animationName==='shade-card-enter'&&e.target.parentElement===catalogue)clear(e.target)});
+   new MutationObserver(records=>{
+     for(const record of records)for(const card of record.removedNodes){
+       if(card.nodeType===1&&card.matches('.eq-card')){equipmentObserver.unobserve(card);active.delete(card);seen.delete(card)}
+     }
+     scan();
+   }).observe(catalogue,{childList:true});
+   scan();
+ }
 })();
 </script>
 <script id="shade-dialysis-popup-script">
