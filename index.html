@@ -1828,11 +1828,21 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <script id="shade-journey-observer">
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const timers = new WeakMap();
+  function reset(track) {
+    clearTimeout(timers.get(track));
+    timers.delete(track);
+    track.classList.remove("journey-playing");
+    track.querySelectorAll(".journey-trace").forEach(svg => svg.remove());
+    for (const step of track.children) step.style.removeProperty("--step-start");
+  }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .2) continue;
       const track = entry.target;
-      observer.unobserve(track);
+      if (!entry.isIntersecting) { reset(track); track.dataset.journeyPlayed = ""; continue; }
+      if (entry.intersectionRatio < .2 || track.dataset.journeyPlayed === "1") continue;
+      track.dataset.journeyPlayed = "1";
+      reset(track);
       track.querySelectorAll(':scope > li').forEach((step, index) => {
         const wave = step.querySelector('.journey-wave');
         step.style.setProperty('--step-start', (index * (wave ? 640 : 780)) + 'ms');
@@ -1853,13 +1863,9 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
         wave.append(svg);
       });
       track.classList.add('journey-playing');
-      setTimeout(() => {
-        track.classList.remove('journey-playing');
-        track.querySelectorAll('.journey-trace').forEach(svg => svg.remove());
-        for (const step of track.children) step.style.removeProperty('--step-start');
-      }, 3500);
+      timers.set(track, setTimeout(() => reset(track), 3500));
     }
-  }, {threshold: .2});
+  }, {threshold: [0, .2]});
   document.querySelectorAll('#shade-journey .journey-track, #impact .impact-journey-track').forEach(track => observer.observe(track));
 })();
 </script>
@@ -1927,9 +1933,12 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 (function(){
  const section=document.getElementById('healthcare-statistics');
  if(!section||!('IntersectionObserver' in window)||!('requestAnimationFrame' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let played=false,raf=0,cleanup=()=>{};
  const observer=new IntersectionObserver(entries=>{
- if(!entries.some(e=>e.isIntersecting))return;
- observer.disconnect();
+ const entry=entries[entries.length-1];
+ if(!entry.isIntersecting){played=false;cancelAnimationFrame(raf);cleanup();cleanup=()=>{};return;}
+ if(played||entry.intersectionRatio<.2)return;
+ played=true;
  const counters=Array.from(section.querySelectorAll('[data-impact-counter]')).map(el=>{
  const label=el.textContent.trim(),match=label.match(/^([^0-9]*)([0-9]+)([^0-9]*)$/);
  if(!match||label.startsWith('Since'))return null;
@@ -1939,14 +1948,15 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
  }).filter(Boolean);
  let start;
  function restore(){counters.forEach(({el,originalLabel})=>{el.removeAttribute('data-count-animating');if(originalLabel===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',originalLabel);});}
+ cleanup=restore;
  function frame(t){
  if(start===undefined)start=t;
  const p=Math.min(1,(t-start)/1400),eased=1-Math.pow(1-p,3);
  counters.forEach(x=>x.el.setAttribute('data-count-animating',x.prefix+Math.round(x.value*eased)+x.suffix));
- if(p<1)requestAnimationFrame(frame);else restore();
+ if(p<1)raf=requestAnimationFrame(frame);else {restore();cleanup=()=>{};}
  }
- if(counters.length)requestAnimationFrame(frame);
- },{threshold:.2});
+ if(counters.length)raf=requestAnimationFrame(frame);
+ },{threshold:[0,.2]});
  observer.observe(section);
 })();
 </script>
