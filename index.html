@@ -1305,6 +1305,27 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #future .shade-building-visual img{background:transparent!important;filter:none;mix-blend-mode:normal;border:0!important;box-shadow:none!important;padding:0}
 #future .shade-building-visual .text-center p{color:#53643a!important}
 </style>
+<style id="shade-expansion-display-fix">
+/* Consistent photo boxes without conflicting aspect-ratio and max-height rules. */
+#shade-project-followup .shade-expansion-panel .shade-expansion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;margin-top:12px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo-card{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0;padding:12px;gap:8px;border:1px solid #dfe6d5;border-radius:12px;text-align:center;overflow:visible}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;height:clamp(145px,17vw,200px);max-height:none;min-height:0;min-width:0;width:100%;overflow:hidden}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;filter:none}
+#shade-project-followup .shade-expansion-panel .shade-expansion-copy{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-copy h4{font-size:16px;line-height:1.35;margin:0}
+#shade-project-followup .shade-expansion-panel .shade-expansion-copy p{margin:0;line-height:1.45}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo-note{font-size:11px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-credit{display:inline-block;margin-left:3px}
+@media(max-width:639px){
+#shade-project-followup .shade-expansion-panel .shade-expansion-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo-card{grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-rows:auto;align-items:center;text-align:left;padding:10px;gap:10px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo{height:clamp(100px,29vw,145px)}
+}
+@media(max-width:340px){
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo-card{grid-template-columns:minmax(0,1fr);text-align:center}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo{height:130px}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
