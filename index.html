@@ -1271,6 +1271,34 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 }
 @media(max-width:850px){#future .shade-building-visual{grid-row:2}#future .shade-building-visual img{max-height:200px}}
 </style>
+<style id="shade-building-screen-fit">
+/* Fit typical desktop viewports without clipping content or reducing touch targets. */
+#future.shade-section{padding-block:clamp(10px,1.5vh,20px)}
+#future>.max-w-7xl>.grid{gap:clamp(8px,1.4vh,14px)}
+#future .shade-building-intro>h2{font-size:clamp(24px,2.7vw,34px)}
+#future .shade-building-calculator,#future .shade-building-tracker,#future .shade-building-visual>.rounded-3xl{padding:clamp(10px,1.4vh,16px)}
+#future .shade-building-calculator>*+*,#future .shade-building-tracker>*+*{margin-top:7px}
+#future .shade-building-visual img{max-height:clamp(110px,23vh,210px)}
+#future .shade-building-visual>.rounded-3xl{gap:5px}
+#future .shade-building-tracker>p{line-height:1.4}
+#future .shade-building-calculator>.flex>div{min-width:0}
+#future .shade-building-calculator>.flex>div:last-child{overflow-wrap:anywhere}
+@media(min-width:851px) and (max-height:800px){
+#future .shade-building-intro>h2{font-size:clamp(23px,2.35vw,30px)}
+#future .shade-building-intro>p{font-size:14px;line-height:1.4}
+#future .shade-building-visual img{max-height:clamp(90px,19vh,155px)}
+#future .shade-building-calculator>.flex{padding:8px;gap:8px}
+#future .shade-building-calculator>*+*,#future .shade-building-tracker>*+*{margin-top:5px}
+#future .shade-building-tracker .text-3xl{font-size:24px}
+#future .shade-building-calculator>button{padding-block:8px}
+}
+@media(max-width:850px){
+#future .shade-building-visual img{max-height:clamp(100px,21vh,180px)}
+#future .shade-building-calculator,#future .shade-building-tracker{padding:12px}
+#future .shade-building-intro>h2{font-size:clamp(23px,5vw,30px)}
+#future .shade-building-calculator>.flex{gap:8px}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
