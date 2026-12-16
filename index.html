@@ -1117,28 +1117,13 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <div class="lg:col-span-7 space-y-6">
 <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs md:text-sm font-semibold px-3.5 py-1.5 rounded-full">
 <span class="w-2 h-2 rounded-full bg-shadeEmerald animate-ping"></span>
-<span x-text="t('hero_badge')">Humanitarian Service in Malappuram since 2013</span>
+<span x-text="lang === 'en' ? 'Serving Malappuram since 2013' : '2013 മുതൽ മലപ്പുറത്ത് സേവനമനുഷ്ഠിക്കുന്നു'">Serving Malappuram since 2013</span>
 </div>
 <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight">
 <span class="block text-shadeNavy" x-text="t('hero_title1')">Where Hope Begins,</span>
 <span class="block bg-gradient-to-r from-shadeNavy via-shadeCyan to-shadeEmerald bg-clip-text text-transparent" x-text="t('hero_title2')">Healing Follows.</span>
 </h1>
 <p class="text-slate-600 text-base md:text-lg max-w-2xl leading-relaxed font-normal" x-text="t('hero_desc')">Behind every dialysis session is a life, a family and a hope for tomorrow. At SHADE, approximately 40 patients receive free dialysis at our Kadappadi centre, finding care, comfort and dignity in their journey. Our dream is to extend this circle of care through a modern diagnostic and laboratory wing, bringing essential medical tests closer to those who need them most.</p>
-<!-- Key Feature Badges Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold">13</div>
-<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_beds')">Dialysis Machines</div>
-</div>
-<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold">24/7</div>
-<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_ambulance')">Free Emergency Ambulance</div>
-</div>
-<div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center gap-3 col-span-2 sm:col-span-1">
-<div class="w-10 h-10 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center text-lg font-bold" x-text="serviceYears + '+'"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></div>
-<div class="text-xs font-semibold text-slate-700 leading-tight" x-text="t('badge_years')">Years of Service</div>
-</div>
-</div>
 <!-- CTA Buttons -->
 <p class="shade-csr-hero-message" data-central-en="Your organisation has the opportunity to be part of this journey. By sponsoring a single medical device or supporting the entire project, you can help ease financial burdens, enable timely diagnosis and bring renewed hope to countless families." data-central-ml="ഈ യാത്രയുടെ ഭാഗമാകാൻ നിങ്ങളുടെ സ്ഥാപനത്തിനും അവസരമുണ്ട്. ഒരു മെഡിക്കൽ ഉപകരണം സ്പോൺസർ ചെയ്യുകയോ സമ്പൂർണ പദ്ധതിയെ പിന്തുണയ്ക്കുകയോ ചെയ്യുന്നതിലൂടെ സാമ്പത്തിക ഭാരം കുറയ്ക്കാനും സമയബന്ധിതമായ രോഗനിർണയം സാധ്യമാക്കാനും നിരവധി കുടുംബങ്ങൾക്ക് പുതുപ്രതീക്ഷ നൽകാനും കഴിയും.">Your organisation has the opportunity to be part of this journey. By sponsoring a single medical device or supporting the entire project, you can help ease financial burdens, enable timely diagnosis and bring renewed hope to countless families.</p>
 <p class="shade-csr-hero-message"><strong data-central-en="Together, let us build more than a healthcare facility. Let us build a future where compassion knows no boundaries and care is within everyone's reach." data-central-ml="ഒരുമിച്ച് ഒരു ആരോഗ്യപരിചരണ കേന്ദ്രത്തിനപ്പുറം കരുണയ്ക്ക് അതിരുകളില്ലാത്തതും പരിചരണം എല്ലാവർക്കും ലഭ്യമാകുന്നതുമായ ഒരു ഭാവി നമുക്ക് സൃഷ്ടിക്കാം.">Together, let us build more than a healthcare facility. Let us build a future where compassion knows no boundaries and care is within everyone's reach.</strong></p>
@@ -1169,10 +1154,6 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 </div>
 <!-- Summary points -->
 <div class="space-y-2.5 text-xs text-slate-600">
-<div class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
-<span x-text="t('hero_point1')">Providing free dialysis to approximately 40 patients through 13 dialysis machines.</span>
-</div>
 <div class="flex items-start gap-2.5">
 <i class="fa-solid fa-circle-check text-shadeEmerald mt-0.5"></i>
 <span x-text="t('hero_point2')">8,000 Sq.Ft 2-story building on 31 cents land</span>
