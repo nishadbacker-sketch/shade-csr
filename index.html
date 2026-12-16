@@ -1079,7 +1079,29 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #pledge-sheet button:disabled{opacity:.5;cursor:default}
 #pledge-sheet [hidden]{display:none!important}
 #pledge-sheet a{display:block;text-align:center;margin:12px 0;text-decoration:underline}
-</style></head>
+</style><style id="shade-compact-spacing">
+/* Keep vertical spacing compact without changing the horizontal gutters. */
+#home.shade-section{padding-block:clamp(14px,1.6vw,22px) clamp(18px,2vw,28px)}
+#home>.max-w-7xl>.grid{align-items:start;row-gap:18px}
+#home>.max-w-7xl>.grid>.space-y-6>*{margin-bottom:0}
+#home .space-y-6>h1,#home .space-y-6>.shade-pledge-intro,#home .space-y-6>.shade-csr-hero-actions{margin-top:12px}
+#home #individual-pledge{margin-top:14px;padding-top:12px}
+#about.shade-section,#future.shade-section{padding-block:clamp(20px,2.2vw,30px)}
+#about.shade-section>.max-w-7xl>.text-center.max-w-3xl{margin-bottom:clamp(16px,1.6vw,22px)}
+#about>.max-w-7xl>.grid,#future>.max-w-7xl>.grid{row-gap:20px}
+#healthcare-statistics.shade-section{padding-block:clamp(16px,1.7vw,24px)}
+#healthcare-statistics .shade-health-statistics-heading{margin-bottom:12px}
+#shade-journey.shade-section,#services.shade-section{padding-block:clamp(16px,2vw,24px)}
+#corporate-sponsorship.shade-section,#shade-faq.shade-section{padding-block:clamp(16px,1.6vw,22px)}
+#corporate-sponsorship.shade-section,#sponsor-equipment.shade-section{padding-bottom:0}
+#sponsor-equipment.shade-section,#shade-project-followup.shade-section{padding-top:clamp(14px,1.6vw,22px)}
+@media(max-width:767px){
+  #services.shade-section{padding-block:16px}
+  #shade-journey.shade-section{padding-block:10px}
+  #home .space-y-6>h1,#home .space-y-6>.shade-pledge-intro{margin-top:9px}
+}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
 <div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
