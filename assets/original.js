@@ -1,7 +1,34 @@
 
+        // SHADE was founded on 10 September 2013 in Kerala.
+        function shadeServiceYears(now = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-IN', {
+                timeZone: 'Asia/Kolkata', year: 'numeric', month: 'numeric', day: 'numeric'
+            }).formatToParts(now);
+            const get = type => Number(parts.find(part => part.type === type).value);
+            const beforeAnniversary = get('month') * 100 + get('day') < 910;
+            return Math.max(0, get('year') - 2013 - Number(beforeAnniversary));
+        }
+
         function shadeApp() {
             return {
                 lang: 'en',
+                serviceYears: shadeServiceYears(),
+                init() {
+                    // Refresh open pages at midnight IST and on return from a suspended tab.
+                    const refresh = () => {
+                        this.serviceYears = shadeServiceYears();
+                        const day = 86400000;
+                        clearTimeout(this.serviceTimer);
+                        this.serviceTimer = setTimeout(refresh, day - ((Date.now() + 330 * 60000) % day) + 50);
+                    };
+                    this.refreshServiceYears = refresh;
+                    window.addEventListener('pageshow', refresh);
+                    refresh();
+                },
+                destroy() {
+                    clearTimeout(this.serviceTimer);
+                    window.removeEventListener('pageshow', this.refreshServiceYears);
+                },
                 mobileMenuOpen: false,
                 modalOpen: false,
                 modalDialysisOpen: false,
@@ -58,7 +85,7 @@
                     cta_donate: { en: 'Support & Donate', ml: 'സഹായിക്കാം' },
 
                     // Hero
-                    hero_badge: { en: '13+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി 13+ വർഷം' },
+                    hero_badge: { en: '{years}+ Years of Humanitarian Service in Malappuram', ml: 'നിരാലംബർക്ക് തണലായി {years}+ വർഷം' },
                     hero_title1: { en: 'Where Hope Begins,', ml: 'പ്രതീക്ഷ തുടങ്ങുന്നിടത്ത്,' },
                     hero_title2: { en: 'Healing Follows.', ml: 'സാന്ത്വനം വിരിയുന്നു.' },
                     hero_desc: { 
@@ -92,8 +119,8 @@
                         ml: '2013 സെപ്റ്റംബർ 10-ന് മലപ്പുറം ജില്ലയിലെ വള്ളിക്കുന്ന് നിയോജക മണ്ഡലത്തിൽ പെരുവള്ളൂർ കാടപ്പടി ആസ്ഥാനമായി സ്ഥാപിതമായ ചാരിറ്റി ഓർഗനൈസേഷനാണ് ഷെയ്‌ഡ് ചാരിറ്റി സെൽ.'
                     },
                     history_p2: {
-                        en: 'Over more than 13 years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.',
-                        ml: 'ഷെയ്‌ഡ് സ്ഥാപിതമായി 13 വർഷങ്ങൾ പിന്നിടുമ്പോൾ അനേകം ജീവകാരുണ്യ പ്രവർത്തനങ്ങൾ സാധ്യമാക്കി. 2015ൽ ആരംഭിച്ച സൗജന്യ ആംബുലൻസ് സർവീസും, കിഡ്നി രോഗികൾക്കുള്ള വാഹന സൗകര്യവും, പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്ററും ഇതിൽ പ്രമുഖമാണ്.'
+                        en: 'Over the past {years} years, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.',
+                        ml: 'ഷെയ്‌ഡ് സ്ഥാപിതമായി {years} വർഷങ്ങൾ പിന്നിടുമ്പോൾ അനേകം ജീവകാരുണ്യ പ്രവർത്തനങ്ങൾ സാധ്യമാക്കി. 2015ൽ ആരംഭിച്ച സൗജന്യ ആംബുലൻസ് സർവീസും, കിഡ്നി രോഗികൾക്കുള്ള വാഹന സൗകര്യവും, പൂക്കോയ തങ്ങൾ സൗജന്യ ഡയാലിസിസ് സെന്ററും ഇതിൽ പ്രമുഖമാണ്.'
                     },
                     legacy_title: { en: 'Values of Empathy & Self-Reliance', ml: 'കാരുണ്യത്തിന്റെ വഴികാട്ടി' },
                     legacy_desc: {
@@ -208,7 +235,7 @@
 
                 t(key) {
                     if (this.translations[key] && this.translations[key][this.lang]) {
-                        return this.translations[key][this.lang];
+                        return this.translations[key][this.lang].replace('{years}', this.serviceYears);
                     }
                     return '';
                 }
