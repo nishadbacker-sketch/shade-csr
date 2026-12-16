@@ -1302,7 +1302,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 </style>
 <style id="shade-building-illustration-white">
 #future .shade-building-visual>.rounded-3xl{background:#fff!important;border-color:#fff;isolation:isolate}
-#future .shade-building-visual img{background:transparent!important;filter:none;mix-blend-mode:multiply;border:0!important;box-shadow:none!important;padding:0}
+#future .shade-building-visual img{background:transparent!important;filter:none;mix-blend-mode:normal;border:0!important;box-shadow:none!important;padding:0}
 #future .shade-building-visual .text-center p{color:#53643a!important}
 </style>
 </head>
@@ -1971,6 +1971,34 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
    for(const record of records){if(record.type==='attributes'&&record.target.id==='fundbarouter'&&!played.has('fundbarouter')){bars.unobserve(record.target);bars.observe(record.target);}}
  });
  ['eqsummary','eqfilters','eqcards','fundbarouter'].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,attributes:id==='fundbarouter',attributeFilter:['aria-valuenow']});});
+})();
+</script>
+<script id="shade-building-alpha-conversion">
+(function(){
+ const img=document.querySelector('#future .shade-building-visual img');
+ if(!img)return;
+ function convert(){
+   if(!img.naturalWidth||img.dataset.alphaConverted)return;
+   try{
+     const canvas=document.createElement('canvas');
+     canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+     const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+     ctx.drawImage(img,0,0);
+     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),d=pixels.data;
+     // Unmatte the white paper. Re-compositing on white reproduces the source colors.
+     for(let i=0;i<d.length;i+=4){
+       const low=Math.min(d[i],d[i+1],d[i+2]),alpha=255-low;
+       if(alpha===0){d[i]=d[i+1]=d[i+2]=d[i+3]=0;continue;}
+       for(let k=0;k<3;k++)d[i+k]=Math.round((d[i+k]-low)*255/alpha);
+       d[i+3]=Math.round(d[i+3]*alpha/255);
+     }
+     ctx.putImageData(pixels,0,0);
+     const png=canvas.toDataURL('image/png');
+     if(!png.startsWith('data:image/png;base64,'))return;
+     img.dataset.alphaConverted='true';img.src=png;
+   }catch(error){/* Retain original drawing on white if conversion is unavailable. */}
+ }
+ if(img.complete&&img.naturalWidth)convert();else img.addEventListener('load',convert,{once:true});
 })();
 </script>
 </body>
