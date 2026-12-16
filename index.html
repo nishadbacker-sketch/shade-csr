@@ -1426,6 +1426,44 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #shade-trust .shade-trust-collapse[open]>summary .shade-trust-minus{display:block}
 #shade-trust .shade-trust-collapse>summary:hover .shade-trust-toggle-symbol{background:#dfe9ce}
 </style>
+<style id="shade-compact-support-standard">
+/* Compact supporting sections: shared spacing, readable type, no fixed-height clipping. */
+:root{--shade-support-gap:10px;--shade-support-panel:12px;--shade-support-title:20px;--shade-support-toggle:36px}
+#shade-latest.shade-section,#shade-trust.shade-section,#shade-faq.shade-section{padding-block:5px!important;min-height:0!important}
+#shade-latest .shade-integrated-panel{padding:var(--shade-support-panel);border-radius:14px}
+#shade-latest .shade-integrated-panel h2{font-size:var(--shade-support-title);line-height:1.25;margin:0 0 8px}
+#shade-latest .shade-news-grid{gap:8px}
+#shade-latest .shade-news-tile{padding:8px 10px;gap:4px;min-height:76px}
+#shade-latest .shade-news-tile strong{font-size:13px;line-height:1.35}
+#shade-latest .shade-news-tile time{font-size:11px;line-height:1.25}
+#shade-latest .shade-news-all{margin-top:7px;font-size:12px;line-height:1.4}
+#shade-trust .shade-trust-collapse>summary,#shade-faq .shade-faq-collapse>.shade-faq-master-summary{box-sizing:border-box;min-height:58px;padding:9px 13px;gap:10px}
+#shade-trust .shade-trust-collapse>summary h2,#shade-faq .shade-faq-master-summary h2{font-size:var(--shade-support-title);line-height:1.25;margin:0}
+#shade-trust .shade-trust-toggle-symbol,#shade-faq .shade-faq-toggle-symbol{width:var(--shade-support-toggle);height:var(--shade-support-toggle);flex-basis:var(--shade-support-toggle)}
+#shade-faq .shade-faq-master-summary .shade-faq-kicker{font-size:10px;line-height:1.1;margin-bottom:2px}
+#shade-trust .shade-trust-content,#shade-faq .shade-faq-master-content{padding:0 13px 12px}
+#contact{margin-top:var(--shade-support-gap);padding-block:14px 10px!important}
+#contact>.max-w-7xl>.grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1.4fr);gap:12px 20px;padding-bottom:10px;align-items:start;border-bottom:0}
+#contact>.max-w-7xl>.grid>div{grid-column:auto;min-width:0}
+#contact>.max-w-7xl>.grid>div:first-child{grid-row:1 / span 2}
+#contact>.max-w-7xl>.grid>div:nth-child(2){grid-row:1 / span 2}
+#contact>.max-w-7xl>.grid>div:nth-child(3){grid-column:3;grid-row:1}
+#contact>.max-w-7xl>.grid>.shade-footer-desk{grid-column:3;grid-row:2}
+#contact>.max-w-7xl>.grid>div>*+*{margin-top:4px}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child>div{height:64px;padding:4px}
+#contact>.max-w-7xl>.grid>div:first-child>.flex:nth-of-type(2)>a{width:32px;height:32px}
+#contact .shade-footer-links{gap:1px}
+#contact .shade-footer-links a{padding:2px 0}
+#contact h4,#contact .shade-csr-contact-desk h3{font-size:12px;line-height:1.3;margin:0 0 5px}
+#contact .shade-csr-contact-desk{padding:7px 0 0;border-top:1px solid #334155;gap:3px}
+#contact .shade-footer-desk-row{gap:7px}
+#contact .shade-footer-hours{line-height:1.4}
+#contact>.max-w-7xl>nav{padding-top:8px;gap:5px 14px}
+#contact>.max-w-7xl>div:last-child{padding-top:7px;gap:5px}
+@media(min-width:1000px){#contact>.max-w-7xl>.grid>div:nth-child(3)>.space-y-2\.5{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}#contact>.max-w-7xl>.grid>div:nth-child(3)>.space-y-2\.5>p{margin:0}#contact>.max-w-7xl>.grid>div:nth-child(3)>.space-y-2\.5>p:first-child,#contact>.max-w-7xl>.grid>div:nth-child(3)>.space-y-2\.5>.shade-footer-hours{grid-column:1/-1}}
+@media(max-width:767px){:root{--shade-support-title:18px;--shade-support-panel:10px}#contact>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#contact>.max-w-7xl>.grid>div:nth-child(n){grid-row:auto;grid-column:auto}#shade-latest .shade-news-tile{min-height:0}}
+@media(max-width:480px){#contact>.max-w-7xl>.grid{grid-template-columns:1fr}#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{max-width:300px}#contact .shade-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}#shade-trust .shade-trust-collapse>summary,#shade-faq .shade-faq-collapse>.shade-faq-master-summary{padding:10px;min-height:58px}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
