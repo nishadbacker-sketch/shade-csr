@@ -1219,6 +1219,17 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
   }
 }
 </style>
+<style id="shade-service-hover-highlight">
+#services .care-grid>article,#services .care-grid>button{transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+#services .care-grid>article:focus-within,#services .care-grid>button:focus-visible{background:#f0f5e5;border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
+@media(hover:hover) and (pointer:fine){
+#services .care-grid>article:hover,#services .care-grid>button:hover{background:#f0f5e5;border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
+#services .care-grid>article:hover .arr,#services .care-grid>button:hover .arr{background:#a7d94a;color:#283e31}
+#services .care-grid>article:hover [data-s]{background:transparent}
+}
+#services .care-grid [data-s]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){#services .care-grid>article,#services .care-grid>button{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
