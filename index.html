@@ -1058,7 +1058,28 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 }
 
 </style>
-</head>
+<style>
+#home .shade-pledge-intro{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:#465443}
+#home #individual-pledge{margin-top:19px;padding-top:14px;border-top:1px solid #d8ddce}
+#individual-pledge h2{font-size:18px;font-weight:700;color:#20372b;line-height:1.4}
+#individual-pledge p{font-size:13px;color:#536350;margin-top:9px}
+.pledge-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:11px}
+.pledge-options button,#pledge-sheet button{font-size:14px;font-weight:700;color:#20372b;min-height:44px;padding:10px 3px;background:white;border:1px solid #d8dace;border-radius:11px}
+.pledge-options button:last-child{background:#a7d94a;border-color:#a7d94a}
+.pledge-options button:hover,#pledge-sheet button:hover{background:#20372b;color:white}
+@media(max-width:550px){.pledge-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pledge-options button:last-child{grid-column:1/-1}}
+#pledge-sheet{margin:0 0 0 auto;background:#fcfcf7;color:#20372b;height:100dvh;max-height:100dvh;width:min(470px,100%);max-width:100%;padding:clamp(18px,5vw,28px);border:0;overflow:auto;overscroll-behavior:contain}
+#pledge-sheet::backdrop{background:#12231699}
+#pledge-sheet h2{font-size:24px;line-height:1.3;margin:20px 0 14px;font-weight:700}
+#pledge-sheet label{display:block;margin:18px 0 6px;font-weight:700}
+#pledge-sheet :is(select,input,textarea){background:white;color:#20372b;width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid #c8d2b9}
+#pledge-sheet p{font-size:14px;margin-top:14px}
+#pledge-sheet button{padding-inline:12px}
+#pledge-sheet .pledge-primary{background:#495a30;color:white;width:100%;margin:15px 0 10px}
+#pledge-sheet button:disabled{opacity:.5;cursor:default}
+#pledge-sheet [hidden]{display:none!important}
+#pledge-sheet a{display:block;text-align:center;margin:12px 0;text-decoration:underline}
+</style></head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
 <div class="bg-shadeNavy text-white py-2 px-4 text-xs md:text-sm font-medium">
@@ -1123,10 +1144,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <span class="block text-shadeNavy" x-text="t('hero_title1')">Where Hope Begins,</span>
 <span class="block bg-gradient-to-r from-shadeNavy via-shadeCyan to-shadeEmerald bg-clip-text text-transparent" x-text="t('hero_title2')">Healing Follows.</span>
 </h1>
-<p class="text-slate-600 text-base md:text-lg max-w-2xl leading-relaxed font-normal" x-text="t('hero_desc')">Behind every dialysis session is a life, a family and a hope for tomorrow. At SHADE, approximately 40 patients receive free dialysis at our Kadappadi centre, finding care, comfort and dignity in their journey. Our dream is to extend this circle of care through a modern diagnostic and laboratory wing, bringing essential medical tests closer to those who need them most.</p>
-<!-- CTA Buttons -->
-<p class="shade-csr-hero-message" data-central-en="Your organisation has the opportunity to be part of this journey. By sponsoring a single medical device or supporting the entire project, you can help ease financial burdens, enable timely diagnosis and bring renewed hope to countless families." data-central-ml="ഈ യാത്രയുടെ ഭാഗമാകാൻ നിങ്ങളുടെ സ്ഥാപനത്തിനും അവസരമുണ്ട്. ഒരു മെഡിക്കൽ ഉപകരണം സ്പോൺസർ ചെയ്യുകയോ സമ്പൂർണ പദ്ധതിയെ പിന്തുണയ്ക്കുകയോ ചെയ്യുന്നതിലൂടെ സാമ്പത്തിക ഭാരം കുറയ്ക്കാനും സമയബന്ധിതമായ രോഗനിർണയം സാധ്യമാക്കാനും നിരവധി കുടുംബങ്ങൾക്ക് പുതുപ്രതീക്ഷ നൽകാനും കഴിയും.">Your organisation has the opportunity to be part of this journey. By sponsoring a single medical device or supporting the entire project, you can help ease financial burdens, enable timely diagnosis and bring renewed hope to countless families.</p>
-<p class="shade-csr-hero-message"><strong data-central-en="Together, let us build more than a healthcare facility. Let us build a future where compassion knows no boundaries and care is within everyone's reach." data-central-ml="ഒരുമിച്ച് ഒരു ആരോഗ്യപരിചരണ കേന്ദ്രത്തിനപ്പുറം കരുണയ്ക്ക് അതിരുകളില്ലാത്തതും പരിചരണം എല്ലാവർക്കും ലഭ്യമാകുന്നതുമായ ഒരു ഭാവി നമുക്ക് സൃഷ്ടിക്കാം.">Together, let us build more than a healthcare facility. Let us build a future where compassion knows no boundaries and care is within everyone's reach.</strong></p>
+<p class="shade-pledge-intro" data-central-en="SHADE provides free dialysis to around 40 patients in Kadappadi. Help us bring essential tests closer to home through our proposed Diagnostic &amp; Laboratory Wing." data-central-ml="കടപ്പാടിയിൽ ഏകദേശം 40 രോഗികൾക്ക് ഷെയ്‌ഡ് സൗജന്യ ഡയാലിസിസ് നൽകുന്നു. നിർദിഷ്ട രോഗനിർണയ, ലബോറട്ടറി വിഭാഗത്തിലൂടെ അവശ്യ പരിശോധനകൾ വീടിനടുത്ത് ലഭ്യമാക്കാൻ ഞങ്ങളെ സഹായിക്കൂ.">SHADE provides free dialysis to around 40 patients in Kadappadi. Help us bring essential tests closer to home through our proposed Diagnostic &amp; Laboratory Wing.</p>
 <div class="flex flex-wrap gap-4 pt-4 shade-csr-hero-actions">
 <a class="shade-csr-hero-primary" href="#corporate-sponsorship"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-central-en="Become a CSR Partner" data-central-ml="CSR പങ്കാളിയാകൂ">Become a CSR Partner</span></a>
 <a class="shade-csr-hero-secondary bg-white text-shadeNavy font-bold rounded-xl transition flex items-center gap-3" href="#sponsor-equipment">
@@ -1138,6 +1156,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <span x-text="t('btn_assistance')">Request Patient Support</span>
 </button>
 </div>
+<div id="individual-pledge"><h2  data-central-en="Start a direct pledge" data-central-ml="സംഭാവന വാഗ്ദാനം ചെയ്യാം">Start a direct pledge</h2><div class="pledge-options"><button type="button" aria-haspopup="dialog" value="100">₹100</button><button type="button" aria-haspopup="dialog" value="500">₹500</button><button type="button" aria-haspopup="dialog" value="1000">₹1,000</button><button type="button" aria-haspopup="dialog" value="5000">₹5,000</button><button type="button" aria-haspopup="dialog" value="" data-central-en="Custom ₹" data-central-ml="മറ്റൊരു തുക ₹">Custom ₹</button></div><p  data-central-en="Choose an amount, then select one item to support." data-central-ml="തുകയും തുടർന്ന് സഹായിക്കേണ്ട ഒരു ഇനവും തിരഞ്ഞെടുക്കുക.">Choose an amount, then select one item to support.</p></div>
 </div>
 <!-- Right Hero Visual Card -->
 <div class="lg:col-span-5">
@@ -1596,5 +1615,61 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
   document.querySelectorAll('#shade-journey .journey-track, #impact .impact-journey-track').forEach(track => observer.observe(track));
 })();
 </script>
-</body>
+<dialog id="pledge-sheet" aria-labelledby="pledge-title"><button id="pledge-close" style="float:right" data-central-en="Close" data-central-ml="അടയ്ക്കുക">Close</button><small  data-central-en="Individual donor" data-central-ml="വ്യക്തിഗത ദാതാവ്">Individual donor</small><h2 id="pledge-title" data-central-en="Start a direct pledge" data-central-ml="സംഭാവന വാഗ്ദാനം ചെയ്യാം">Start a direct pledge</h2><form id="pledge-form"><p  data-central-en="Your pledge joins other gifts for the item you choose." data-central-ml="നിങ്ങൾ തിരഞ്ഞെടുത്ത ഇനത്തിനുള്ള മറ്റ് സംഭാവനകളോടൊപ്പം ഈ തുകയും ചേർക്കും.">Your pledge joins other gifts for the item you choose.</p><label for="pledge-item" data-central-en="Choose one item" data-central-ml="ഒരു ഇനം തിരഞ്ഞെടുക്കുക">Choose one item</label><select id="pledge-item" required></select><label for="pledge-value" data-central-en="Your pledge (₹)" data-central-ml="വാഗ്ദാനം ചെയ്യുന്ന തുക (₹)">Your pledge (₹)</label><input id="pledge-value" inputmode="numeric" required maxlength="9" autocomplete="off"><p role="status" id="pledge-status"></p><button class="pledge-primary" id="pledge-prepare" disabled data-central-en="Prepare pledge message" data-central-ml="സന്ദേശം തയ്യാറാക്കുക">Prepare pledge message</button></form><div id="pledge-brief" hidden><label for="pledge-text" data-central-en="Your message to SHADE" data-central-ml="ഷെയ്‌ഡിനുള്ള സന്ദേശം">Your message to SHADE</label><textarea id="pledge-text" rows="7" readonly></textarea><button class="pledge-primary" id="pledge-copy" data-central-en="Copy message" data-central-ml="സന്ദേശം പകർത്തുക">Copy message</button><button id="pledge-edit" data-central-en="Edit pledge" data-central-ml="തിരുത്തുക">Edit pledge</button><a id="pledge-mail">shadekadappadi@gmail.com</a></div><p  data-central-en="No payment or reservation is made here. Send your message to SHADE to confirm availability and payment instructions." data-central-ml="ഇവിടെ പണം സ്വീകരിക്കുകയോ തുക മാറ്റിവയ്ക്കുകയോ ചെയ്യുന്നില്ല. ലഭ്യതയും പണമടയ്ക്കുന്ന രീതിയും സ്ഥിരീകരിക്കാൻ ഷെയ്‌ഡിന് സന്ദേശം അയയ്ക്കുക.">No payment or reservation is made here. Send your message to SHADE to confirm availability and payment instructions.</p></dialog>
+<script>
+(()=>{
+  const get=id=>document.getElementById('pledge-'+id);
+  const sheet=get('sheet'), item=get('item'), amount=get('value'), form=get('form'), brief=get('brief');
+  const balanceFor=id=>publicState&&!publicStale?fund(id)?.available:null;
+  const value=()=>/^[0-9]+$/.test(amount.value)?Number(amount.value):0;
+  function validate(){
+    const left=balanceFor(item.value), n=value();
+    const ready=Number.isSafeInteger(left)&&left>0;
+    get('prepare').disabled=!ready||n<=0||n>left;
+    get('status').textContent=!ready?L('No confirmed balance available. Please check again later.','ലഭ്യമായ തുക സ്ഥിരീകരിച്ചിട്ടില്ല. പിന്നീട് വീണ്ടും പരിശോധിക്കുക.'):
+      n>left?L('Maximum available: ','പരമാവധി തുക: ')+fmt(left):
+      amount.value&&!n?L('Enter a positive amount in whole rupees.','പൂർണ്ണ രൂപയിൽ തുക നൽകുക.'):
+      L('Still needed: ','ഇനിയും വേണ്ടത്: ')+fmt(left);
+    return !get('prepare').disabled;
+  }
+  function edit(){
+    form.hidden=false;brief.hidden=true;
+    get('copy').textContent=L('Copy message','സന്ദേശം പകർത്തുക');
+    validate();
+  }
+  document.querySelectorAll('.pledge-options button').forEach(btn=>btn.onclick=()=>{
+    const list=eqItems.slice().sort((a,b)=>a.target-b.target);
+    item.replaceChildren(...list.map(e=>{
+      const opt=new Option(tr(e.name),e.id);
+      opt.disabled=balanceFor(e.id)===0;
+      return opt;
+    }));
+    item.selectedIndex=list.findIndex(e=>balanceFor(e.id)!==0);
+    amount.value=btn.value;
+    edit();sheet.showModal();
+    clearInterval(timer);
+    timer=setInterval(()=>{if(!form.hidden)validate()},2000);
+    (btn.value?item:amount).focus();
+  });
+  let timer;
+  sheet.addEventListener('close',()=>clearInterval(timer));
+  get('close').onclick=()=>sheet.close();
+  get('edit').onclick=()=>{edit();item.focus()};
+  amount.oninput=item.onchange=validate;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!validate())return;
+    const name=item.selectedOptions[0].text, gift=fmt(value());
+    const message=L('Hello SHADE, I would like to pledge '+gift+' toward '+name+' for the Diagnostic & Laboratory Wing at Karunya Bhavan, Kadappadi. Please confirm the remaining requirement and share the approved payment instructions.',
+      'ഷെയ്‌ഡ്, നമസ്കാരം. കടപ്പാടി കാരുണ്യ ഭവനിലെ രോഗനിർണയ, ലബോറട്ടറി വിഭാഗത്തിലേക്ക് '+name+' എന്ന ഇനത്തിനായി '+gift+' നൽകാൻ ആഗ്രഹിക്കുന്നു. ബാക്കി ആവശ്യമായ തുകയും പണമടയ്ക്കുന്ന രീതിയും അറിയിക്കാമോ?');
+    get('text').value=message;
+    get('mail').href='mailto:shadekadappadi@gmail.com?subject='+encodeURIComponent(L('Equipment pledge','ഉപകരണ സഹായം'))+'&body='+encodeURIComponent(message);
+    form.hidden=true;brief.hidden=false;get('copy').focus();
+  };
+  get('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(get('text').value);get('copy').textContent=L('Copied','പകർത്തി')}
+    catch{get('text').select();get('copy').textContent=L('Copy the selected text','തിരഞ്ഞെടുത്ത സന്ദേശം പകർത്തുക')}
+  };
+})();
+</script></body>
 </html>
