@@ -1509,6 +1509,23 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 }
 @media print{#about{break-inside:avoid}#about>.max-w-7xl>.grid{display:block}#about .about-message{margin-top:14px;print-color-adjust:exact}}
 </style>
+<style id="shade-building-motion">
+/* Animation only; existing grid, artwork, typography and colors remain intact. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes shade-building-rise{from{opacity:.2;transform:translateY(24px) scale(.97);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+ #future .shade-building-visual img.shade-building-rise{animation:shade-building-rise 1.15s cubic-bezier(.2,.8,.2,1) backwards}
+ #future .shade-building-intro.shade-motion-enter,#future .shade-building-calculator.shade-motion-enter,#future .shade-building-tracker.shade-motion-enter{animation-fill-mode:backwards}
+ #future :is(.shade-building-calculator,.shade-building-tracker,.shade-building-visual>.rounded-3xl){transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
+ #future .shade-building-calculator button{transition:background-color .2s,transform .15s,box-shadow .2s}
+ #future .shade-building-calculator button:active{transform:scale(.96)}
+ @media(hover:hover) and (pointer:fine){
+  #future :is(.shade-building-calculator,.shade-building-tracker,.shade-building-visual>.rounded-3xl):hover{transform:translateY(-2px);box-shadow:0 0 0 1px #a7d94a,0 8px 24px #0003}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #future :is(.shade-building-intro,.shade-building-calculator,.shade-building-tracker,.shade-building-visual img,.shade-building-visual>.rounded-3xl){animation:none!important;transition:none!important;transform:none!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -2295,6 +2312,36 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
  a.classList.remove('shade-motion-enter');a.style.removeProperty('--shade-enter-delay');return a;
  });grid.replaceChildren(...replacements);
  }catch(e){/* Last published HTML remains visible if synchronization is unavailable. */}
+})();
+</script>
+<script id="shade-building-motion-script">
+(function(){
+ const section=document.getElementById('future');
+ if(!section||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const elements=Array.from(section.querySelectorAll('.shade-building-intro,.shade-building-visual img,.shade-building-calculator,.shade-building-tracker'));
+ const active=new WeakSet();
+ function clear(el){el.classList.remove('shade-motion-enter','shade-building-rise');el.style.removeProperty('--shade-enter-delay')}
+ const observer=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   const el=e.target;
+   if(!e.isIntersecting){active.delete(el);clear(el);continue}
+   if(active.has(el))continue;
+   active.add(el);clear(el);
+   el.classList.add(el.matches('img')?'shade-building-rise':'shade-motion-enter');
+  }
+ },{threshold:0});
+ elements.forEach(el=>{observer.observe(el);el.addEventListener('animationend',e=>{if(e.target===el&&['shade-building-rise','shade-card-enter'].includes(e.animationName))clear(el)})});
+ const total=section.querySelector('.shade-building-calculator [x-text*="sqft * 2500"]');
+ if(total&&typeof total.animate==='function'){
+  let last=total.textContent;let effect;
+  new MutationObserver(()=>{
+   const next=total.textContent;if(next===last)return;last=next;
+   if(!next.trim()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   if(effect)effect.cancel();
+   effect=total.animate([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+  }).observe(total,{childList:true,characterData:true,subtree:true});
+ }
+ // Existing ledger-controlled progress animation remains unchanged.
 })();
 </script>
 </body>
