@@ -1321,10 +1321,10 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <div class="max-w-7xl mx-auto">
 <div class="shade-health-statistics-heading"><p data-central-en="OUR IMPACT IN NUMBERS" data-central-ml="ഞങ്ങളുടെ സേവനം കണക്കുകളിൽ">OUR IMPACT IN NUMBERS</p><h2 id="health-statistics-title" data-central-en="Transforming Lives Through Care" data-central-ml="പരിചരണത്തിലൂടെ ജീവിതങ്ങൾ മാറ്റുന്നു">Transforming Lives Through Care</h2></div>
 <div class="shade-health-statistics-grid">
-<article><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><strong x-text="serviceYears + '+'">Since 2013</strong><h3 data-central-en="Years of Humanitarian Service" data-central-ml="ജീവകാരുണ്യ സേവന വർഷങ്ങൾ">Years of Humanitarian Service</h3><p data-central-en="Serving since 2013" data-central-ml="2013 മുതൽ സേവന രംഗത്ത്">Serving since 2013</p></article>
-<article><i class="fa-solid fa-hospital" aria-hidden="true"></i><strong>13</strong><h3 data-central-en="Dialysis Machines" data-central-ml="ഡയാലിസിസ് മെഷീനുകൾ">Dialysis Machines</h3><p data-central-en="Delivering free dialysis care" data-central-ml="സൗജന്യ ഡയാലിസിസ് സേവനം നൽകുന്നു">Delivering free dialysis care</p></article>
-<article><i class="fa-solid fa-users" aria-hidden="true"></i><strong>~40</strong><h3 data-central-en="Patients Receiving Free Dialysis" data-central-ml="സൗജന്യ ഡയാലിസിസ് ലഭിക്കുന്ന രോഗികൾ">Patients Receiving Free Dialysis</h3><p data-central-en="Approximately 40 patients" data-central-ml="ഏകദേശം 40 രോഗികൾ">Approximately 40 patients</p></article>
-<article><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><strong>100%</strong><h3 data-central-en="Free Dialysis Treatment" data-central-ml="സൗജന്യ ഡയാലിസിസ് ചികിത്സ">Free Dialysis Treatment</h3><p data-central-en="For eligible patients in need" data-central-ml="അർഹരായ നിർധന രോഗികൾക്ക്">For eligible patients in need</p></article>
+<article><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><strong x-text="serviceYears + '+'" data-impact-counter data-count-dynamic>Since 2013</strong><h3 data-central-en="Years of Humanitarian Service" data-central-ml="ജീവകാരുണ്യ സേവന വർഷങ്ങൾ">Years of Humanitarian Service</h3><p data-central-en="Serving since 2013" data-central-ml="2013 മുതൽ സേവന രംഗത്ത്">Serving since 2013</p></article>
+<article><i class="fa-solid fa-hospital" aria-hidden="true"></i><strong data-impact-counter>13</strong><h3 data-central-en="Dialysis Machines" data-central-ml="ഡയാലിസിസ് മെഷീനുകൾ">Dialysis Machines</h3><p data-central-en="Delivering free dialysis care" data-central-ml="സൗജന്യ ഡയാലിസിസ് സേവനം നൽകുന്നു">Delivering free dialysis care</p></article>
+<article><i class="fa-solid fa-users" aria-hidden="true"></i><strong data-impact-counter>~40</strong><h3 data-central-en="Patients Receiving Free Dialysis" data-central-ml="സൗജന്യ ഡയാലിസിസ് ലഭിക്കുന്ന രോഗികൾ">Patients Receiving Free Dialysis</h3><p data-central-en="Approximately 40 patients" data-central-ml="ഏകദേശം 40 രോഗികൾ">Approximately 40 patients</p></article>
+<article><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i><strong data-impact-counter>100%</strong><h3 data-central-en="Free Dialysis Treatment" data-central-ml="സൗജന്യ ഡയാലിസിസ് ചികിത്സ">Free Dialysis Treatment</h3><p data-central-en="For eligible patients in need" data-central-ml="അർഹരായ നിർധന രോഗികൾക്ക്">For eligible patients in need</p></article>
 </div>
 </div>
 </section>
@@ -1793,5 +1793,36 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
     catch{get('text').select();get('copy').textContent=L('Copy the selected text','തിരഞ്ഞെടുത്ത സന്ദേശം പകർത്തുക')}
   };
 })();
-</script></body>
+</script><style id="shade-impact-countup-style">
+#healthcare-statistics strong[data-count-animating]{position:relative;color:transparent!important}
+#healthcare-statistics strong[data-count-animating]::after{content:attr(data-count-animating);position:absolute;inset:0;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
+</style>
+<script id="shade-impact-countup">
+(function(){
+ const section=document.getElementById('healthcare-statistics');
+ if(!section||!('IntersectionObserver' in window)||!('requestAnimationFrame' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const observer=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ observer.disconnect();
+ const counters=Array.from(section.querySelectorAll('[data-impact-counter]')).map(el=>{
+ const label=el.textContent.trim(),match=label.match(/^([^0-9]*)([0-9]+)([^0-9]*)$/);
+ if(!match||label.startsWith('Since'))return null;
+ const originalLabel=el.getAttribute('aria-label');
+ el.setAttribute('aria-label',label);
+ return {el,originalLabel,prefix:match[1],value:Number(match[2]),suffix:match[3]};
+ }).filter(Boolean);
+ let start;
+ function restore(){counters.forEach(({el,originalLabel})=>{el.removeAttribute('data-count-animating');if(originalLabel===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',originalLabel);});}
+ function frame(t){
+ if(start===undefined)start=t;
+ const p=Math.min(1,(t-start)/1400),eased=1-Math.pow(1-p,3);
+ counters.forEach(x=>x.el.setAttribute('data-count-animating',x.prefix+Math.round(x.value*eased)+x.suffix));
+ if(p<1)requestAnimationFrame(frame);else restore();
+ }
+ if(counters.length)requestAnimationFrame(frame);
+ },{threshold:.2});
+ observer.observe(section);
+})();
+</script>
+</body>
 </html>
