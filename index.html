@@ -1230,6 +1230,24 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #services .care-grid [data-s]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){#services .care-grid>article,#services .care-grid>button{transition:none!important;transform:none!important}}
 </style>
+<style id="shade-standard-selection-motion">
+/* Match healthcare card interaction across actionable homepage elements. */
+:is(#eqfilters article,#eqcards .eq-card,#shade-faq details,#home .pledge-options button,#home .shade-csr-hero-actions>a,#home .shade-csr-hero-actions>button,#corporate-sponsorship .shade-corporate-actions>a,#corporate-sponsorship .shade-corporate-actions>button,#future .shade-custom-fund button){transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+:is(#eqfilters article,#eqcards .eq-card,#shade-faq details):focus-within{border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
+:is(#home .pledge-options button,#home .shade-csr-hero-actions>a,#home .shade-csr-hero-actions>button,#corporate-sponsorship .shade-corporate-actions>a,#corporate-sponsorship .shade-corporate-actions>button,#future .shade-custom-fund button):focus-visible{outline:2px solid #a7d94a;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){
+#eqfilters article:hover,#eqcards .eq-card:hover,#shade-faq details:hover{background:#f0f5e5;border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
+#eqfilters article:hover .shade-category-filter:not([aria-pressed="true"]){background:#f0f5e5}
+#eqcards .eq-card:hover .eq-card-body,#eqcards .eq-card:hover .eq-category-label{background:#f0f5e5}
+#home .pledge-options button:hover,#home .shade-csr-hero-actions>a:hover,#home .shade-csr-hero-actions>button:hover,#corporate-sponsorship .shade-corporate-actions>a:hover,#corporate-sponsorship .shade-corporate-actions>button:hover,#future .shade-custom-fund button:hover{box-shadow:0 0 0 2px #a7d94a,0 5px 14px #283e3126}
+@media(prefers-reduced-motion:no-preference){
+#eqfilters article:hover,#eqcards .eq-card:hover,#shade-faq details:hover,#home .pledge-options button:hover,#home .shade-csr-hero-actions>a:hover,#home .shade-csr-hero-actions>button:hover,#corporate-sponsorship .shade-corporate-actions>a:hover,#corporate-sponsorship .shade-corporate-actions>button:hover,#future .shade-custom-fund button:hover{transform:translateY(-2px)}
+}
+}
+@media(prefers-reduced-motion:reduce){
+:is(#eqfilters article,#eqcards .eq-card,#shade-faq details,#home .pledge-options button,#home .shade-csr-hero-actions>a,#home .shade-csr-hero-actions>button,#corporate-sponsorship .shade-corporate-actions>a,#corporate-sponsorship .shade-corporate-actions>button,#future .shade-custom-fund button){transition:none!important;transform:none!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
