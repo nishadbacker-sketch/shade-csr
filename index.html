@@ -1464,6 +1464,57 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 @media(max-width:767px){:root{--shade-support-title:18px;--shade-support-panel:10px}#contact>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#contact>.max-w-7xl>.grid>div:nth-child(n){grid-row:auto;grid-column:auto}#shade-latest .shade-news-tile{min-height:0}}
 @media(max-width:480px){#contact>.max-w-7xl>.grid{grid-template-columns:1fr}#contact>.max-w-7xl>.grid>div:first-child>.flex:first-child{max-width:300px}#contact .shade-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}#shade-trust .shade-trust-collapse>summary,#shade-faq .shade-faq-collapse>.shade-faq-master-summary{padding:10px;min-height:58px}}
 </style>
+<style id="shade-about-compact">
+#about.shade-section{padding-block:clamp(14px,2.2vh,26px);scroll-margin-top:0}
+#about.shade-section>.max-w-7xl>.text-center.max-w-3xl{max-width:62rem;margin-bottom:clamp(12px,2vh,20px)}
+#about .text-center>span{margin-bottom:4px}
+#about h2{font-size:clamp(24px,2.55vw,36px);line-height:1.2;text-wrap:balance}
+#about .text-center>div{margin-top:9px;height:4px}
+#about .about-choice,#about .about-picker{display:none}
+#about>.max-w-7xl>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:center}
+#about .about-history,#about .about-message{grid-column:auto;min-width:0}
+#about .space-y-6>*+*{margin-block:12px 0}
+#about h3{font-size:clamp(19px,1.6vw,23px);line-height:1.28;text-wrap:balance}
+#about .leading-relaxed{font-size:clamp(15px,1.12vw,16px);line-height:1.52}
+#about .about-history>.border-l-4{padding:12px 16px}
+#about .about-history .italic{margin-top:4px;line-height:1.45}
+#about .about-message>.rounded-3xl{padding:clamp(16px,1.5vw,22px)}
+#about .about-message .backdrop-blur-md{padding:12px 16px}
+#about .about-message .w-16{width:52px;height:52px}
+#about .about-message .border-t{gap:12px;line-height:1.4}
+#about .about-message .border-t>span:last-child{text-align:right}
+#about .about-message .shade-leadership-links{margin-top:12px}
+@media screen and (max-width:899px){
+ #about.shade-section{padding-block:12px}
+ #about>.max-w-7xl{max-width:640px}
+ #about>.max-w-7xl>.grid{display:block}
+ #about .about-choice{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px}
+ #about .about-picker{display:grid;grid-template-columns:2fr 3fr;border-radius:13px;padding:3px;background:#eff3e8;margin-bottom:12px}
+ #about .about-picker label{display:grid;place-items:center;min-height:42px;text-align:center;cursor:pointer;font-size:14px;line-height:1.25;font-weight:700;color:#3e4d30;border-radius:10px}
+ #about-history:checked~.about-picker label:first-child,#about-message:checked~.about-picker label:last-child{background:#3e4d30;color:white}
+ #about-history:focus-visible~.about-picker label:first-child,#about-message:focus-visible~.about-picker label:last-child{outline:3px solid #819848;outline-offset:2px}
+ #about-history:checked~.grid .about-message,#about-message:checked~.grid .about-history{display:none}
+ #about .space-y-6>*+*{margin-block:10px 0}
+ #about .about-message>.rounded-3xl,#about .about-history>.border-l-4{padding:12px}
+ #about .about-message .backdrop-blur-md{padding:10px}
+ #about .about-message .gap-4{gap:10px}
+ #about h4{font-size:17px;line-height:1.25}
+ #about .about-message .shade-integrated-tile{gap:5px;padding:6px}
+ #about .about-message .shade-integrated-tile strong{font-size:12px}
+ #about .about-message .shade-integrated-tile .fa-arrow-right{display:none}
+}
+@media screen and (max-width:480px) and (max-height:790px){
+ #about .text-center>span{display:none}
+ #about.shade-section{padding-block:8px}
+ #about .about-picker{margin-bottom:8px}
+ #about .leading-relaxed{font-size:14px;line-height:1.42}
+ #about h2{font-size:22px}
+ #about h3{font-size:18px}
+ #about .text-center>div{display:none}
+ #about .space-y-6>*+*{margin-top:8px}
+}
+@media print{#about{break-inside:avoid}#about>.max-w-7xl>.grid{display:block}#about .about-message{margin-top:14px;print-color-adjust:exact}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1599,9 +1650,15 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('about_title')">Empowering Communities with Compassion</h2>
 <div class="w-20 h-1.5 bg-gradient-to-r from-shadeLime via-shadeCyan to-shadeEmerald mx-auto mt-4 rounded-full"></div>
 </div>
+<input class="about-choice" type="radio" id="about-history" name="about-panel" checked>
+<input class="about-choice" type="radio" id="about-message" name="about-panel">
+<div class="about-picker">
+<label for="about-history" data-central-en="History" data-central-ml="ചരിത്രം">History</label>
+<label for="about-message" data-central-en="Chairman’s Message" data-central-ml="ചെയർമാന്റെ സന്ദേശം">Chairman’s Message</label>
+</div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 <!-- Left: History & Organization Overview -->
-<div class="lg:col-span-6 space-y-6">
+<div class="lg:col-span-6 space-y-6 about-history">
 <h3 class="text-2xl font-bold text-shadeNavy" x-text="t('history_heading')">Founded in Memory of Sayyid Muhammedali Shihab Thangal</h3>
 <p class="text-slate-600 leading-relaxed" x-text="t('history_p1')">Established on September 10, 2013 at Kadappadi, Peruvallur (Malappuram Dt), SHADE Charity Cell was formed to ensure better living standards and healthcare access for marginalized sections of society.</p>
 <p class="text-slate-600 leading-relaxed" x-text="t('history_p2')">Since 2013, SHADE has launched free 24/7 ambulance services, dedicated dialysis transport, healthcare equipment banks, blood donation networks, and completed an 8,000 sq.ft building hosting Vallikkunnu’s first free dialysis center.</p>
@@ -1611,7 +1668,7 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 </div>
 </div>
 <!-- Right: Chairman's Message Card -->
-<div class="lg:col-span-6">
+<div class="lg:col-span-6 about-message">
 <div class="bg-gradient-to-br from-slate-900 to-shadeNavy text-white rounded-3xl p-8 shadow-xl relative overflow-hidden">
 <!-- Decorative Watermark SVG -->
 <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
