@@ -1143,6 +1143,64 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #services .bar{gap:8px}
 }
 </style>
+<style id="shade-homepage-compact-standard">
+/* Final scoped layout rhythm. Existing colors, content and behavior unchanged. */
+:root{--shade-home-section:24px;--shade-home-gap:12px}
+#home.shade-section,#about.shade-section,#future.shade-section,#healthcare-statistics.shade-section,#shade-journey.shade-section,#shade-faq.shade-section{padding-block:22px}
+#corporate-sponsorship.shade-section{padding-block:20px 0}
+#sponsor-equipment.shade-section,#shade-project-followup.shade-section{padding-block:16px}
+#home>.max-w-7xl>.grid,#about>.max-w-7xl>.grid,#future>.max-w-7xl>.grid{gap:clamp(16px,2.2vw,28px)}
+#home .shade-csr-hero-actions{gap:8px}
+#home .shade-csr-hero-actions>:is(a,button){min-height:44px}
+#home #individual-pledge{margin-top:12px;padding-top:10px}
+#healthcare-statistics .shade-health-statistics-heading{margin-bottom:10px}
+#healthcare-statistics article{gap:5px;padding-block:8px}
+#healthcare-statistics article strong{font-size:clamp(1.75rem,3.4vw,2.65rem)}
+#about.shade-section>.max-w-7xl>.text-center.max-w-3xl{margin-bottom:14px}
+#about .lg\:col-span-6>.rounded-3xl{padding:clamp(14px,2vw,22px)}
+#shade-journey .journey-heading{margin-bottom:10px}
+#corporate-sponsorship .shade-merged-csr{padding:clamp(14px,1.8vw,22px)}
+#corporate-sponsorship .shade-merged-diagnostic{gap:14px;margin-top:10px;padding-top:10px}
+#corporate-sponsorship .shade-merged-csr .shade-corporate-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;padding-top:10px}
+#corporate-sponsorship .shade-merged-csr .shade-corporate-actions>:is(a,button){min-width:0;min-height:44px;padding:8px;white-space:normal;overflow-wrap:anywhere;font-size:.8rem;line-height:1.35}
+#sponsor-equipment .shade-merged-equipment-panel{padding:clamp(12px,1.6vw,20px)}
+#csr-funding-categories #eqfilters .shade-category-filter{gap:5px;padding:11px 10px}
+#csr-funding-categories #eqfilters article>a{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+#sponsor-equipment .shade-merged-catalogue{margin-top:12px;padding:10px}
+#eqcards .eq-card-body .eq-name{min-height:2.6em}
+#eqcards .eq-card-body .eq-model{min-height:2.6em}
+#shade-project-followup .shade-expansion.shade-expansion-panel{padding:clamp(12px,1.6vw,20px)}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo{max-height:135px}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo-card{padding:10px;gap:6px}
+#impact.shade-impact-journey{padding:clamp(12px,1.5vw,20px)}
+#impact .impact-journey-heading{margin-bottom:10px}
+#impact .impact-journey-accent{margin-top:9px}
+#impact .impact-journey-assurance{margin-top:8px}
+#future .lg\:col-span-7>.rounded-2xl,#future .lg\:col-span-5>.rounded-3xl{padding:clamp(14px,1.8vw,20px)}
+#contact{padding-block:18px 12px}
+@media(min-width:851px){
+#shade-journey>div{width:100%;zoom:1}
+#shade-journey .journey-track{max-width:860px}
+#shade-journey .journey-heading h2{font-size:clamp(26px,2.4vw,32px)}
+#shade-journey .journey-copy{padding-top:6px}
+}
+@media(max-width:850px){
+#corporate-sponsorship .shade-merged-csr .shade-corporate-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px){
+:root{--shade-home-section:16px;--shade-home-gap:8px}
+#home.shade-section,#about.shade-section,#future.shade-section,#healthcare-statistics.shade-section,#shade-faq.shade-section{padding-block:16px}
+#shade-journey.shade-section{padding-block:12px}
+#corporate-sponsorship.shade-section{padding-block:16px 0}
+#sponsor-equipment.shade-section,#shade-project-followup.shade-section{padding-block:12px}
+#home>.max-w-7xl>.grid,#about>.max-w-7xl>.grid,#future>.max-w-7xl>.grid{gap:14px}
+#healthcare-statistics .shade-health-statistics-grid{row-gap:8px}
+#corporate-sponsorship .shade-merged-csr .shade-corporate-actions>:is(a,button){font-size:.75rem;min-height:44px;flex-direction:row}
+#eqcards .eq-card-body .eq-name,#eqcards .eq-card-body .eq-model{min-height:0}
+#shade-project-followup .shade-expansion-panel .shade-expansion-photo{max-height:110px}
+#contact{padding-block:14px 10px}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
