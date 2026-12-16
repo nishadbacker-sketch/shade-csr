@@ -1201,6 +1201,24 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #contact{padding-block:14px 10px}
 }
 </style>
+<style id="shade-gentle-motion">
+@media(prefers-reduced-motion:no-preference){
+  @keyframes shade-card-enter{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes shade-verified-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes shade-pledge-tap{0%,100%{transform:none}45%{transform:translateY(-2px)}}
+  .shade-motion-enter{animation:shade-card-enter .48s ease-out both;animation-delay:var(--shade-enter-delay,0ms)}
+  .shade-motion-fill{transform-origin:left center;animation:shade-verified-fill .95s cubic-bezier(.2,.7,.2,1) both}
+  #home .pledge-options button{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s}
+  #home .pledge-options button.shade-pledge-selected{box-shadow:0 0 0 2px #71834b inset;animation:shade-pledge-tap .23s ease}
+  #eqcards .eq-card{transition:box-shadow .2s ease,border-color .2s ease}
+  #eqcards .eq-card:focus-within{box-shadow:0 3px 12px #283e3122}
+  @media(hover:hover) and (pointer:fine){
+    #eqcards .eq-card:hover{box-shadow:0 5px 16px #283e3126}
+    #services .care-grid>article,#services .care-grid>button{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    #services .care-grid>article:hover,#services .care-grid>button:hover{transform:translateY(-2px)}
+  }
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1822,6 +1840,50 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
  if(counters.length)requestAnimationFrame(frame);
  },{threshold:.2});
  observer.observe(section);
+})();
+</script>
+<script id="shade-gentle-motion-script">
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const pledge=document.querySelector('#individual-pledge .pledge-options');
+ if(pledge)pledge.addEventListener('click',event=>{
+   const button=event.target.closest('button');if(!button||!pledge.contains(button))return;
+   pledge.querySelectorAll('.shade-pledge-selected').forEach(el=>el.classList.remove('shade-pledge-selected'));
+   button.classList.add('shade-pledge-selected');
+ });
+ const sheet=document.getElementById('pledge-sheet');
+ if(sheet&&pledge)sheet.addEventListener('close',()=>pledge.querySelectorAll('.shade-pledge-selected').forEach(el=>el.classList.remove('shade-pledge-selected')));
+ if(!('IntersectionObserver' in window))return;
+ const groups=document.querySelectorAll('#services .care-grid,#shade-project-followup .shade-expansion-grid');
+ const reveal=new IntersectionObserver(entries=>{
+   for(const entry of entries){if(!entry.isIntersecting)continue;reveal.unobserve(entry.target);
+     Array.from(entry.target.children).forEach((el,i)=>{el.style.setProperty('--shade-enter-delay',Math.min(i,5)*70+'ms');el.classList.add('shade-motion-enter');el.addEventListener('animationend',()=>{el.classList.remove('shade-motion-enter');el.style.removeProperty('--shade-enter-delay')},{once:true});});
+   }
+ },{threshold:.12});
+ groups.forEach(el=>reveal.observe(el));
+ // Only animate verified fills with a real positive ledger value; never animate reserved/pending segments.
+ const barSelector='#eqsummary [role="progressbar"],#eqfilters [role="progressbar"],#eqcards .eq-progress[role="progressbar"],#fundbarouter';
+ const played=new Set(),watched=new WeakSet();
+ function key(bar){if(bar.id)return bar.id;const card=bar.closest('.eq-card');if(card)return card.id;const category=bar.closest('article')?.querySelector('[data-equipment-category]');if(category)return 'category-'+category.dataset.equipmentCategory;return 'equipment-total';}
+ const bars=new IntersectionObserver(entries=>{
+   for(const entry of entries){if(!entry.isIntersecting)continue;const bar=entry.target;
+     const fill=bar.firstElementChild,raw=bar.getAttribute('aria-valuenow'),id=key(bar);
+     if(!fill||raw===null||!Number.isFinite(Number(raw))||Number(raw)<=0||!(parseFloat(fill.style.width)>0))continue;
+     bars.unobserve(bar);if(played.has(id))continue;played.add(id);
+     fill.classList.add('shade-motion-fill');fill.addEventListener('animationend',()=>fill.classList.remove('shade-motion-fill'),{once:true});
+   }
+ },{threshold:.15});
+ function scan(){document.querySelectorAll(barSelector).forEach(bar=>{
+   if(watched.has(bar)||played.has(key(bar)))return;watched.add(bar);bars.observe(bar);
+ });}
+ scan();
+ // Public donation rendering replaces nodes; attach only to new bars, not animation mutations.
+ const observer=new MutationObserver(records=>{
+   if(records.some(r=>r.type==='childList'))scan();
+   // A persistent building bar can gain a verified value after its initial render.
+   for(const record of records){if(record.type==='attributes'&&record.target.id==='fundbarouter'&&!played.has('fundbarouter')){bars.unobserve(record.target);bars.observe(record.target);}}
+ });
+ ['eqsummary','eqfilters','eqcards','fundbarouter'].forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,attributes:id==='fundbarouter',attributeFilter:['aria-valuenow']});});
 })();
 </script>
 </body>
