@@ -1337,6 +1337,19 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #eqcards .eq-category-label{padding-bottom:2px}
 @media(max-width:767px){#eqcards .eq-card-body,html[lang=ml] #eqcards .eq-card-body{padding:5px 7px 8px;gap:2px}}
 </style>
+<style id="shade-project-community-motion">
+/* Keep entrance animation from holding the transform and blocking card hover. */
+@media(prefers-reduced-motion:no-preference){
+ #eqfilters>article.shade-motion-enter,.shade-integrated-grid>.shade-integrated-tile.shade-motion-enter{animation-fill-mode:backwards}
+}
+#services .shade-community-links .shade-integrated-tile:focus-visible{border-color:#71834b;box-shadow:0 0 0 2px #71834b,0 5px 14px #283e311a}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #services .shade-community-links .shade-integrated-tile:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #eqfilters>article,.shade-integrated-grid>.shade-integrated-tile{animation:none!important;transition:none!important;transform:none!important}
+}
+</style>
 <style id="shade-integrated-homepage">
 .shade-integrated-section{padding-block:clamp(12px,2vh,22px);background:#fff}
 .shade-integrated-panel{padding:clamp(12px,1.7vw,22px);background:#f5f7f0;border:1px solid #dfe6d5;border-radius:16px;color:#3e4d30}
@@ -2213,7 +2226,25 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 })();
 </script>
 <script id="shade-integrated-replay">
-(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const played=new WeakSet();const observer=new IntersectionObserver(entries=>{for(const e of entries){const el=e.target;if(!e.isIntersecting){played.delete(el);el.querySelectorAll(':scope > .shade-integrated-tile').forEach(x=>{x.classList.remove('shade-motion-enter');x.style.removeProperty('--shade-enter-delay')});continue}if(e.intersectionRatio<.15||played.has(el))continue;played.add(el);el.querySelectorAll(':scope > .shade-integrated-tile').forEach((x,i)=>{x.style.setProperty('--shade-enter-delay',Math.min(i,5)*70+'ms');x.classList.add('shade-motion-enter')})}},{threshold:[0,.15]});document.querySelectorAll('.shade-integrated-grid').forEach(el=>observer.observe(el));})();
+(function(){
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const played=new WeakSet();
+ const cards=el=>Array.from(el.children).filter(x=>x.matches('.shade-integrated-tile')||(el.id==='eqfilters'&&x.matches('article')));
+ function clear(x){x.classList.remove('shade-motion-enter');x.style.removeProperty('--shade-enter-delay')}
+ const observer=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     const el=e.target;
+     if(!e.isIntersecting){played.delete(el);cards(el).forEach(clear);continue}
+     if(e.intersectionRatio<.15||played.has(el))continue;
+     played.add(el);
+     cards(el).forEach((x,i)=>{clear(x);x.style.setProperty('--shade-enter-delay',Math.min(i,5)*70+'ms');x.classList.add('shade-motion-enter')});
+   }
+ },{threshold:[0,.15]});
+ document.querySelectorAll('.shade-integrated-grid,#eqfilters').forEach(el=>{
+   el.addEventListener('animationend',e=>{if(e.animationName==='shade-card-enter'&&e.target.parentElement===el)clear(e.target)});
+   observer.observe(el);
+ });
+})();
 </script>
 <script id="shade-dialysis-popup-script">
 (function(){const d=document.getElementById('shade-dialysis-popup'),f=document.getElementById('shade-dialysis-form'),k=document.getElementById('shade-kit-count'),a=document.getElementById('shade-session-amount'),total=document.getElementById('shade-dialysis-total');if(!d||!f)return;let fund='KIT',trigger;const amount=()=>fund==='KIT'?Number(k.value)*900:Number(a.value);function render(){const n=amount();total.textContent=Number.isSafeInteger(n)&&n>0?'₹'+n.toLocaleString('en-IN'):'—';document.querySelectorAll('[data-dialysis-amount]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.dialysisAmount)===Number(a.value))))}document.querySelectorAll('[data-dialysis-fund]').forEach(b=>b.addEventListener('click',()=>{trigger=b;fund=b.dataset.dialysisFund;const kit=fund==='KIT',ml=document.documentElement.lang==='ml';document.getElementById('shade-dialysis-title').textContent=kit?(ml?'ഡയാലിസിസ് കിറ്റ് സ്പോൺസർഷിപ്പ്':'Sponsor a Dialysis Kit'):(ml?'ഡയാലിസിസ് സെഷൻ സ്പോൺസർഷിപ്പ്':'Sponsor a Dialysis Session');document.getElementById('shade-kit-input').hidden=!kit;document.getElementById('shade-session-input').hidden=kit;k.disabled=!kit;a.disabled=kit;k.value='1';a.value='';render();d.showModal()}));document.getElementById('shade-kit-minus').onclick=()=>{k.value=Math.max(1,(Number(k.value)||1)-1);render()};document.getElementById('shade-kit-plus').onclick=()=>{k.value=Math.min(111111,(Number(k.value)||1)+1);render()};document.querySelectorAll('[data-dialysis-amount]').forEach(b=>b.onclick=()=>{a.value=b.dataset.dialysisAmount;render()});f.addEventListener('input',render);document.getElementById('shade-dialysis-close').onclick=()=>d.close();d.addEventListener('close',()=>trigger?.focus());f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const n=amount();if(!Number.isSafeInteger(n)||n<1||n>100000000)return;d.close();if(typeof contribution==='function')contribution(fund,n);else location.hash='contact'});})();
