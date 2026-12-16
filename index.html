@@ -2128,5 +2128,23 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 <script id="shade-dialysis-popup-script">
 (function(){const d=document.getElementById('shade-dialysis-popup'),f=document.getElementById('shade-dialysis-form'),k=document.getElementById('shade-kit-count'),a=document.getElementById('shade-session-amount'),total=document.getElementById('shade-dialysis-total');if(!d||!f)return;let fund='KIT',trigger;const amount=()=>fund==='KIT'?Number(k.value)*900:Number(a.value);function render(){const n=amount();total.textContent=Number.isSafeInteger(n)&&n>0?'₹'+n.toLocaleString('en-IN'):'—';document.querySelectorAll('[data-dialysis-amount]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.dialysisAmount)===Number(a.value))))}document.querySelectorAll('[data-dialysis-fund]').forEach(b=>b.addEventListener('click',()=>{trigger=b;fund=b.dataset.dialysisFund;const kit=fund==='KIT',ml=document.documentElement.lang==='ml';document.getElementById('shade-dialysis-title').textContent=kit?(ml?'ഡയാലിസിസ് കിറ്റ് സ്പോൺസർഷിപ്പ്':'Sponsor a Dialysis Kit'):(ml?'ഡയാലിസിസ് സെഷൻ സ്പോൺസർഷിപ്പ്':'Sponsor a Dialysis Session');document.getElementById('shade-kit-input').hidden=!kit;document.getElementById('shade-session-input').hidden=kit;k.disabled=!kit;a.disabled=kit;k.value='1';a.value='';render();d.showModal()}));document.getElementById('shade-kit-minus').onclick=()=>{k.value=Math.max(1,(Number(k.value)||1)-1);render()};document.getElementById('shade-kit-plus').onclick=()=>{k.value=Math.min(111111,(Number(k.value)||1)+1);render()};document.querySelectorAll('[data-dialysis-amount]').forEach(b=>b.onclick=()=>{a.value=b.dataset.dialysisAmount;render()});f.addEventListener('input',render);document.getElementById('shade-dialysis-close').onclick=()=>d.close();d.addEventListener('close',()=>trigger?.focus());f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const n=amount();if(!Number.isSafeInteger(n)||n<1||n>100000000)return;d.close();if(typeof contribution==='function')contribution(fund,n);else location.hash='contact'});})();
 </script>
+<script id="shade-native-news-sync">
+(async function(){
+ const grid=document.querySelector('#shade-latest .shade-news-grid');if(!grid)return;
+ try{
+ const response=await fetch('shade-news.php',{cache:'no-cache',credentials:'same-origin'});if(!response.ok)return;
+ const data=await response.json();if(!Array.isArray(data.articles)||data.articles.length!==3)return;
+ const cards=[...grid.querySelectorAll('.shade-news-tile')];if(cards.length!==3)return;
+ const items=data.articles;if(new Set(items.map(x=>x.url)).size!==3||!items.every(x=>typeof x.title==='string'&&x.title.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&/^https:\/\/shadekadappadi\.org\/news\/[a-z0-9-]+$/.test(x.url)))return;
+ const oldTranslations=new Map(cards.map(a=>[a.href,a.querySelector('strong span')?.dataset.centralMl]));
+ const replacements=items.map((item,i)=>{
+ const a=cards[i].cloneNode(true);a.href=item.url;
+ const time=a.querySelector('time');time.dateTime=item.date;time.textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(item.date+'T00:00:00Z'));
+ const title=a.querySelector('strong span');title.dataset.centralEn=item.title;title.dataset.centralMl=oldTranslations.get(item.url)||item.title;title.textContent=document.documentElement.lang==='ml'?title.dataset.centralMl:item.title;
+ a.classList.remove('shade-motion-enter');a.style.removeProperty('--shade-enter-delay');return a;
+ });grid.replaceChildren(...replacements);
+ }catch(e){/* Last published HTML remains visible if synchronization is unavailable. */}
+})();
+</script>
 </body>
 </html>
