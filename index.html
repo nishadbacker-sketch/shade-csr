@@ -1300,6 +1300,11 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 #future .shade-building-calculator>.flex{gap:8px}
 }
 </style>
+<style id="shade-building-illustration-blend">
+/* Render the original monochrome sketch as light linework on the existing olive panel. */
+#future .shade-building-visual>.rounded-3xl{background:rgba(255,255,255,.06);isolation:isolate}
+#future .shade-building-visual img{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;filter:grayscale(1) invert(1);mix-blend-mode:screen;border-radius:0}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
