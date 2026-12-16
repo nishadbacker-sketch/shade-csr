@@ -1301,7 +1301,9 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 }
 </style>
 <style id="shade-building-illustration-white">
-#future .shade-building-visual img{background:#fff!important;filter:none;mix-blend-mode:normal}
+#future .shade-building-visual>.rounded-3xl{background:#fff!important;border-color:#fff;isolation:isolate}
+#future .shade-building-visual img{background:transparent!important;filter:none;mix-blend-mode:multiply;border:0!important;box-shadow:none!important;padding:0}
+#future .shade-building-visual .text-center p{color:#53643a!important}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
