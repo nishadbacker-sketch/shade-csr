@@ -978,6 +978,86 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
   #eqfilters .shade-item-count { left:33px; padding-inline:4px; font-size:10px }
 }
 </style>
+<style id="shade-service-bento">
+#services{background:#f8f9f4;color:#20372b;padding-block:32px}
+#services .bar{display:flex;align-items:center;justify-content:space-between;position:relative;margin-bottom:22px}
+#services h2{font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.16;letter-spacing:-.035em;margin-top:9px}
+#services small{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#53643a;display:block}
+#services .call{display:flex;align-items:center;gap:7px;border:1px solid #b1c29d;border-radius:35px;padding:9px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+#services button:focus-visible{outline:3px solid #739336;outline-offset:-4px}
+#services dialog{margin:auto;padding:25px;border:0;color:#20372b;border-radius:20px;width:min(92vw,480px);background:white}
+#services dialog::backdrop{background:#0a201bb3}
+#services dialog h3{font-size:22px;font-weight:700;margin:14px 0 8px}
+#services dialog .request{background:#344c29;color:white;font-weight:700;border-radius:25px;padding:10px 18px;margin-top:18px}
+#services dialog .dismiss{float:right;width:36px;height:36px;font-size:24px;background:#eff4e5;border-radius:100%}
+#services dialog img{width:100%;height:175px;object-fit:contain;margin:10px 0;border-radius:12px}
+#services dialog .gallery-nav{display:flex;align-items:center;justify-content:center;gap:15px}
+#services dialog .gallery-nav button{padding:6px 12px;background:#eff4e5;border-radius:18px}
+@media(max-width:850px){#services .call{position:absolute;right:0;top:-7px;font-size:12px;padding:5px 9px}
+#services h2{margin-top:16px}}
+#services .care-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+#services article,#services .ride,#services .help{border:1px solid #dfe5d8;border-radius:20px;background:white;overflow:hidden;box-shadow:0 3px 8px #20372b08;transition:border-color .2s,box-shadow .2s}
+#services article:hover,#services .ride:hover,#services .help:hover{border-color:#8eab68;box-shadow:0 4px 15px #28431f16}
+#services article{grid-column:span 7;grid-row:span 2;display:flex;flex-direction:column}
+#services #slides{position:relative;flex:1;min-height:206px}
+#services #slides img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 57%}
+#services .controls{position:absolute;bottom:12px;right:14px;display:flex;align-items:center;color:white;background:#172e23db;border-radius:30px;font-size:12px;font-weight:700}
+#services .controls button{width:35px;height:34px;font-size:23px;line-height:1}
+#services #pause{font-size:12px;border-left:1px solid #ffffff55}
+#services .care-grid [data-s]{text-align:left;position:relative;padding:19px 22px;width:100%}
+#services .care-grid strong{display:block;font-size:20px;letter-spacing:-.035em;line-height:1.17;margin:6px 0}
+#services .care-grid small{font-size:10px;letter-spacing:.1em}
+#services .care-grid small:before{display:none}
+#services article strong{font-size:clamp(19px,2.12vw,26px)!important}
+#services .facts{display:flex;gap:7px;margin-top:12px}
+#services .facts b{background:#eff4e5;color:#45612e;border-radius:20px;font-size:12px;padding:4px 11px}
+#services .ride{grid-column:span 5;min-height:162px}
+#services .ride img{width:36%;float:right;height:112px;object-fit:contain;margin-left:8px}
+#services .summary{display:block;font-size:14px;color:#536353;line-height:1.45}
+#services .help{grid-column:span 4}
+#services .symbol{display:grid;place-items:center;width:44px;height:44px;background:#eaf2dc;border-radius:14px;color:#516e36;margin-bottom:13px}
+#services .symbol svg{width:31px}
+#services .care-grid .arr{position:absolute;right:17px;top:19px;color:#526a37;background:#f5f8ee;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+#services .care-grid .arr svg{width:17px}
+#services .care-grid .ride .arr{top:auto;bottom:10px;right:12px}
+#services .care-grid article .arr{top:auto;bottom:18px}
+#services .care-grid button:hover .arr{background:#a7d94a}@media(max-width:850px){#services .care-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#services article,#services .care-grid [data-s="5"]{grid-column:span 2}
+#services .ride,#services .help{grid-column:span 1}
+#services .ride img{float:none;width:85%;display:block;margin:auto;height:85px}
+#services .ride small,#services .ride .summary{display:none!important}
+#services .care-grid .ride .arr{top:8px;right:8px}
+#services .care-grid [data-s="5"] .symbol{float:left;margin:0 12px 0 0}}@media(max-width:600px){#services .bar{margin-bottom:15px}
+#services .bar h2{font-size:26px;max-width:340px}
+#services #slides{min-height:155px}
+#services .care-grid [data-s]{padding:12px}
+#services .care-grid strong{font-size:15px;margin:4px 0 0}
+#services .care-grid article strong{font-size:18px!important;max-width:88%}
+#services .care-grid .arr,#services .care-grid article .arr{top:11px;right:10px;width:24px;height:24px}
+#services .facts{gap:4px;margin-top:9px;flex-wrap:wrap}
+#services .facts b{font-size:10px;padding:3px 7px}
+#services .summary{display:none}
+#services .ride{min-height:0}
+#services .ride img{height:68px}
+#services .symbol{width:35px;height:35px;margin-bottom:8px}
+#services .symbol svg{width:24px}
+#services .care-grid [data-s="5"] strong{margin:8px 0}
+#services article,#services .ride,#services .help{border-radius:15px}
+#services .care-grid small{font-size:9px}
+#services .controls{bottom:8px;right:8px}}#services .care-grid strong{font-weight:700}
+#services .care-grid .arr{font-size:19px;line-height:1}
+#services .controls button{color:white}
+#services .gallery-nav button{font-size:22px}
+@media(max-width:600px){
+#services{padding-block:20px}
+#services .care-grid [data-s="5"]{padding-right:38px}
+#services .care-grid article small{padding-right:24px}
+#services .care-grid .ride img{height:62px}
+#services .care-grid .ride,#services .care-grid .help{padding:10px}
+#services .care-grid .facts b{font-size:10px;padding:3px 6px}
+}
+
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-shadeCyan selection:text-white" x-data="shadeApp()">
 <!-- Top Emergency Announcement Bar -->
@@ -1240,119 +1320,30 @@ header .shade-header-row[data-menu-open=true] .shade-nav a{font-size:13px;min-he
 </ol>
 </div></section>
 <!-- ONGOING PROJECTS & CORE SERVICES -->
-<section class="py-20 bg-slate-50 shade-section" id="services">
+<section id="services" class="shade-section" x-data="{item:1, photo:0, paused:window.matchMedia('(prefers-reduced-motion: reduce)').matches, photos:['assets/shade-ward-new.webp', 'assets/shade-dialysis-ward-20261211.webp', 'assets/dialysis-building.webp', 'assets/shade-ambulance-illustration.webp', 'assets/shade-alto-illustration.webp'], slide(step){this.paused=true;this.photo=(this.photo+step+3)%3}}" >
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-16">
-<span class="text-xs font-bold text-shadeEmerald uppercase tracking-widest block mb-2" x-text="t('services_sub')">What We Do</span>
-<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900" x-text="t('services_title')">Ongoing Projects &amp; Healthcare Services</h2>
-<p class="text-slate-600 mt-3 text-base" x-text="t('services_desc')">Direct, free, and accessible support systems serving thousands across Malappuram.</p>
-<div class="w-20 h-1.5 bg-gradient-to-r from-shadeNavy to-shadeCyan mx-auto mt-4 rounded-full"></div>
+<div class="bar"><div><small x-text="t('services_sub')">What We Do</small><h2 x-text="t('services_title')">Ongoing Projects &amp; Healthcare Services</h2></div>
+<a class="call" href="tel:+919846217070"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="" x-text="lang==='en' ? '24/7 Helpline' : '24/7 ഹെൽപ്പ് ലൈൻ'">24/7 Helpline</span></a></div>
+<div class="care-grid">
+<article>
+<div id="slides" x-init="setInterval(()=>{if(!paused &amp;&amp; !document.hidden &amp;&amp; !$refs.details.open &amp;&amp; $el.getBoundingClientRect().bottom>0 &amp;&amp; $el.getBoundingClientRect().top&lt;innerHeight) photo=(photo+1)%3},6000)">
+<img src="assets/shade-ward-new.webp" loading="lazy" :src="photos[photo]" :alt="t('srv1_title')" alt="Shade Pookoya Thangal Dialysis Center">
+<div class="controls"><button :aria-label="lang==='en' ? 'Previous photo' : 'മുൻ ചിത്രം'" @click="slide(-1)">‹</button><span x-text="(photo+1)+' / 3'">1 / 3</span><button :aria-label="lang==='en' ? 'Next photo' : 'അടുത്ത ചിത്രം'" @click="slide(1)">›</button><button id="pause" :aria-label="paused?(lang==='en'?'Play slideshow':'തുടരുക'):(lang==='en'?'Pause slideshow':'നിർത്തുക')" @click="paused=!paused" x-text="paused?'▶':'Ⅱ'"></button></div></div>
+<button class="" data-s="0" aria-haspopup="dialog" @click="item=1; $nextTick(()=>$refs.details.showModal())"><small class="" x-text="lang==='en' ? 'Free dialysis · Kadappadi' : 'സൗജന്യ ഡയാലിസിസ് · കടപ്പാടി'">Free dialysis · Kadappadi</small><strong x-text="t('srv1_title')">Shade Pookoya Thangal Dialysis Center</strong><div class="facts"><b class="" x-text="lang==='en' ? '10 beds' : '10 കിടക്കകൾ'">10 beds</b><b class="" x-text="lang==='en' ? '13 dialysis machines' : '13 ഡയാലിസിസ് യന്ത്രങ്ങൾ'">13 dialysis machines</b><b class="" x-text="lang==='en' ? '8,000 sq ft' : '8,000 ച. അടി'">8,000 sq ft</b></div><span class="arr" aria-hidden="true">→</span></button></article>
+<button class="ride" data-s="1" aria-haspopup="dialog" @click="item=2; $nextTick(()=>$refs.details.showModal())"><img src="assets/shade-ambulance-illustration.webp" alt="" loading="lazy"><small class="" x-text="lang==='en' ? 'Since 2015' : '2015 മുതൽ'">Since 2015</small><strong x-text="t('srv2_title')">24/7 Free Ambulance Service</strong><span class="summary" x-text="lang==='en' ? 'Free emergency transport in Peruvallur Panchayat.' : 'പെരുവള്ളൂർ പഞ്ചായത്തിൽ സൗജന്യ അടിയന്തര യാത്ര.'">Free emergency transport in Peruvallur Panchayat.</span><span class="arr" aria-hidden="true">→</span></button>
+<button class="ride" data-s="2" aria-haspopup="dialog" @click="item=3; $nextTick(()=>$refs.details.showModal())"><img src="assets/shade-alto-illustration.webp" alt="" loading="lazy"><small class="" x-text="lang==='en' ? 'Pick-up &amp; drop' : 'വീട്ടിൽ നിന്ന് യാത്ര'">Pick-up &amp; drop</small><strong x-text="t('srv3_title')">Alto Dialysis Patient Transport</strong><span class="summary" x-text="lang==='en' ? 'Free rides to dialysis and back home.' : 'ഡയാലിസിസിന് വീട്ടിൽ നിന്ന് സൗജന്യ യാത്രയും മടക്കയാത്രയും.'">Free rides to dialysis and back home.</span><span class="arr" aria-hidden="true">→</span></button>
+<button class="help" data-s="3" aria-haspopup="dialog" @click="item=4; $nextTick(()=>$refs.details.showModal())"><span class="symbol"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M23 15v12h11l5 11h5M23 20h10M17 20a12 12 0 1 0 12 13"/></svg></span><strong x-text="t('srv4_title')">Medical Equipment Bank</strong><span class="summary" x-text="lang==='en' ? 'Borrow wheelchairs, beds and oxygen cylinders.' : 'വീൽചെയർ, കിടക്ക, ഓക്സിജൻ സിലിണ്ടർ എന്നിവ സൗജന്യമായി ലഭിക്കും.'">Borrow wheelchairs, beds and oxygen cylinders.</span><span class="arr" aria-hidden="true">→</span></button>
+<button class="help" data-s="4" aria-haspopup="dialog" @click="item=5; $nextTick(()=>$refs.details.showModal())"><span class="symbol"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3Q9 23 10 29a14 14 0 0 0 28 0Q39 23 24 3ZM17 29q0 6 6 7"/></svg></span><strong x-text="t('srv5_title')">Blood Donation Support</strong><span class="summary" x-text="lang==='en' ? 'Find a blood donor through SHADE’s volunteer network.' : 'സന്നദ്ധ പ്രവർത്തകരുടെ സഹായത്തോടെ രക്തദാതാവിനെ കണ്ടെത്താം.'">Find a blood donor through SHADE’s volunteer network.</span><span class="arr" aria-hidden="true">→</span></button>
+<button class="help" data-s="5" aria-haspopup="dialog" @click="item=6; $nextTick(()=>$refs.details.showModal())"><span class="symbol"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L24 4 44 22M10 17V41H38V17M24 35L18 29Q15 20 24 25Q33 20 30 29Z"/></svg></span><strong x-text="t('srv6_title')">Education &amp; Housing Aid</strong><span class="summary" x-text="lang==='en' ? 'Support for school expenses and housing.' : 'പഠനത്തിനും ഭവനത്തിനും സഹായം.'">Support for school expenses and housing.</span><span class="arr" aria-hidden="true">→</span></button>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 shade-card-grid">
-<!-- Service 1: Dialysis Center -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card" id="dialysis">
-<div>
-<div class="rounded-xl bg-white border border-emerald-100 mb-5 flex items-center justify-center shade-healthcare-media shade-ward-photo">
-<img alt="Actual dialysis ward at Shade Pookoya Thangal Dialysis Center, Karunya Bhavan, Kadappadi" decoding="async" height="534" loading="lazy" src="assets/shade-ward-new.webp" width="800"/>
-</div>
-<span class="text-xs font-bold text-shadeCyan uppercase tracking-wider block mb-1">Healthcare initiative of SHADE Charity Cell</span>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv1_title')">Shade Pookoya Thangal Dialysis Center</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv1_desc')">Free dialysis for eligible patients at Karunya Bhavan, Kadappadi.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md"><span data-central-en="13 Dialysis Machines • 8,000 Sq.Ft" data-central-ml="13 ഡയാലിസിസ് മെഷീനുകൾ • 8,000 ചതുരശ്ര അടി">13 Dialysis Machines • 8,000 Sq.Ft</span></span>
-<button @click="openModal('request', 'dialysis')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<!-- Service 2: 24/7 Ambulance -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
-<div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media shade-vehicle-media">
-<img src="assets/shade-ambulance-illustration.webp" alt="Illustrative recreation of SHADE ambulance based on the brochure" class="w-full object-contain shade-vehicle-illustration" width="400" height="286" loading="lazy" decoding="async"/>
-</div>
-<span class="text-xs font-bold text-shadeEmerald uppercase tracking-wider block mb-1">Since 2015</span>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv2_title')">24/7 Free Ambulance Service</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv2_desc')">Emergency ambulance operating 24 hours in Peruvallur Panchayat since 2015 for free transport of patients in critical need.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="24/7 Emergency">24/7 Emergency</span></span>
-<button @click="openModal('request', 'ambulance')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<!-- Service 3: Alto Dedicated Transport -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
-<div>
-<div class="rounded-xl bg-white border border-emerald-100 p-2 mb-5 flex items-center justify-center shade-healthcare-media shade-vehicle-media">
-<img src="assets/shade-alto-illustration.webp" alt="Illustrative recreation of SHADE Alto patient transport based on the brochure" class="w-full object-contain shade-vehicle-illustration" width="400" height="295" loading="lazy" decoding="async"/>
-</div>
-<span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Free Pickup &amp; Drop">Free Pickup &amp; Drop</span></span>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv3_title')">Alto Dialysis Patient Transport</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv3_desc')">Dedicated Alto car for picking up kidney patients from home to the dialysis center and safely returning them.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Dedicated Alto Vehicle">Dedicated Alto Vehicle</span></span>
-<button @click="openModal('request', 'transport')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<!-- Service 4: Health Care Support (Equipment Bank) -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
-<div>
-<div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-<i class="fa-solid fa-wheelchair"></i>
-</div>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv4_title')">Medical Equipment Bank</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv4_desc')">Free availability of wheelchairs, walkers, air beds, water beds, and oxygen cylinders for bedridden and disabled patients.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Oxygen • Wheelchairs">Oxygen • Wheelchairs</span></span>
-<button @click="openModal('request', 'equipment')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<!-- Service 5: Blood Donor Network -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
-<div>
-<div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-<i class="fa-solid fa-droplet"></i>
-</div>
-<span class="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Emergency Donor Registry">Emergency Donor Registry</span></span>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv5_title')">Blood Donation Support</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv5_desc')">Maintains an active emergency blood donor directory and volunteer network to provide instant blood matching.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="24/7 Donor Matching">24/7 Donor Matching</span></span>
-<button @click="openModal('request', 'blood')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-<!-- Service 6: Community Welfare -->
-<div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shade-standard-card">
-<div>
-<div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-<i class="fa-solid fa-hands-holding-child"></i>
-</div>
-<span class="text-xs font-bold text-teal-600 uppercase tracking-wider block mb-1"><span data-shade-i18n="Holistic Empowerment">Holistic Empowerment</span></span>
-<h3 class="text-xl font-bold text-slate-900 mb-3" x-text="t('srv6_title')">Education &amp; Housing Aid</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6" x-text="t('srv6_desc')">Financial aid and rehabilitation programs for vulnerable families, students, and livelihoods in the region.</p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-<span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md"><span data-shade-i18n="Education &amp; Housing">Education &amp; Housing</span></span>
-<button @click="openModal('request', 'general')" class="text-xs font-bold text-shadeNavy hover:text-shadeCyan transition flex items-center gap-1">
-<span x-text="t('srv_btn')">Request Service</span> <i class="fa-solid fa-arrow-right"></i>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
+<dialog x-ref="details" aria-labelledby="service-title" @click.self="$refs.details.close()"><div>
+<button class="dismiss" :aria-label="lang==='en' ? 'Close' : 'അടയ്ക്കുക'" @click="$refs.details.close()">×</button>
+<template x-if="item<=3"><img :src="photos[item===1?photo:item+1]" :alt="t('srv'+item+'_title')"></template>
+<template x-if="item===1"><div class="gallery-nav"><button :aria-label="lang==='en' ? 'Previous photo' : 'മുൻ ചിത്രം'" @click="slide(-1)">‹</button><span x-text="(photo+1)+' / 3'">1 / 3</span><button :aria-label="lang==='en' ? 'Next photo' : 'അടുത്ത ചിത്രം'" @click="slide(1)">›</button></div></template>
+<h3 id="service-title" x-text="t('srv'+item+'_title')"></h3>
+<p x-text="t('srv'+item+'_desc')"></p>
+<button class="request" x-text="t('srv_btn')" @click="$refs.details.close();openModal('request',['dialysis','ambulance','transport','equipment','blood','general'][item-1])"></button>
+</div></dialog></div></section>
 <!-- CSR PARTNERSHIPS, FUNDING AND DOCUMENTATION -->
 <section id="corporate-sponsorship" class="shade-section shade-corporate-section" aria-labelledby="corporate-sponsorship-title">
 <div class="max-w-7xl mx-auto"><div class="shade-corporate-panel shade-merged-csr bg-gradient-to-br from-slate-900 via-shadeNavy to-slate-950">
